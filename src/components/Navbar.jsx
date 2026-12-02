@@ -9,3 +9,29 @@ const links = [
 {label: "Support", href: "#support"},
 
 ];
+
+export default function Navbar () {
+    const [open, setopen] = useState (false);
+return (
+    <header>
+        <nav>
+            
+        </nav>
+    </header>
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+}
