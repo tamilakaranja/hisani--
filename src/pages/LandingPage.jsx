@@ -24,6 +24,29 @@ const steps = [
 
 
 
+// features 
+
+const features = [
+  {
+    title: "A social feed with stories",
+    text: "Post photos, videos and updates, like, comment and message the people you follow.",
+  },
+  {
+    title: "Verified charity pages",
+    text: "Charities share their mission, activities and campaigns on a dedicated page.",
+  },
+  {
+    title: "Linked causes",
+    text: "Attach a charity or campaign to your profile or any post so followers can give in one tap.",
+  },
+  {
+    title: "Impact tracking",
+    text: "Charities post progress reports and proof of how contributions were used.",
+  },
+];
+
+
+
 
 
 
