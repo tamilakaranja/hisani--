@@ -23,10 +23,10 @@ export default function GalleryPage() {
 
 
 return (
-    <div>
+    <div className="min-h-screen bg0page text-ink">
       <Navbar />
 
-      <main>
+      <main className="mx-auto max-w-5xl px-5 md:py-16">
         <section>
           <p>Gallery</p>
           <h1>Giving in action</h1>
