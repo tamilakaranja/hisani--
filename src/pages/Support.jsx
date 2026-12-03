@@ -18,3 +18,12 @@ const options = [
     text: "Get verified, then run campaigns and post progress reports.",
   },
 ];
+
+// Steps for paying with M-Pesa 
+const paySteps = [
+  "Open M-Pesa and choose Lipa na M-Pesa",
+  "Choose Paybill",
+  "Enter the business number and account name shown here",
+  "Enter your amount and your M-Pesa PIN",
+];
+
