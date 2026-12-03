@@ -7,3 +7,38 @@ const slides = [
   { src: kenyans, caption: "Kenyans giving together" },
   { src: kidsSmiling, caption: "Smiling kids" },
 ];
+
+export default function GalleryPage() {
+  const [index, setIndex] = useState(0);
+
+  const prev = () => setIndex((index - 1 + slides.length) % slides.length);
+  const next = () => setIndex((index + 1) % slides.length);
+
+// This React component tracks the current image position in a slideshow and uses modulo math to smoothly loop forward and backward through the slides
+
+
+
+return (
+    <div>
+      <Navbar />
+
+      <main>
+        <section>
+          <p>Gallery</p>
+          <h1>Giving in action</h1>
+          <p>Moments from campaigns on Hisani.</p>
+
+          {/* current slide */}
+          <div>
+            <img src={slides[index].src} alt={slides[index].caption} />
+            <p>{slides[index].caption}</p>
+          </div>
+
+
+
+
+
+
+
+
+}
