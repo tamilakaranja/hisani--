@@ -50,7 +50,28 @@ const features = [
 ];
 
 
+// testimonials
 
+const testimonials = [
+  {
+    quote:
+      "I used to wonder where my donations went. Now I get a progress report with photos. It feels like giving to a friend's project.",
+    name: "Wanjiru M.",
+    role: "Donor, Nairobi",
+  },
+  {
+    quote:
+      "Our library campaign reached its goal in weeks. Followers shared our updates and could give in one tap.",
+    name: "Brian O.",
+    role: "Charity founder, Kisumu",
+  },
+  {
+    quote:
+      "The verified badge gave my friends confidence to donate. Paying with M-Pesa took seconds.",
+    name: "Fatuma A.",
+    role: "Volunteer, Mombasa",
+  },
+];
 
 
 
@@ -106,7 +127,7 @@ export default function LandingPage() {
         <TrustStrip/>
 
 {/* how it works */}
-   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24">
+   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24 mb-1">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">How it works</p>
           <h2 className="mx-auto mt-3 max-w-2xl text-center font-serif text-3xl font-bold leading-tight lg:text-5xl">Three steps from caring to making a difference</h2>
 
@@ -122,19 +143,54 @@ export default function LandingPage() {
         </section>
 
         {/* Features section */}
-        <section id="features" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">Features</p>
-          <h2 className="mt-3 text-center font-serif text-3xl font-bold lg:text-5xl">Everything in one place</h2>
+      <section
+          id="features"
+          className="mt-1mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24"
+        >
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">
+            Features
+          </p>
+          <h2 className="mt-3 text-center font-serif text-3xl font-bold lg:text-5xl">
+            Everything in one place
+          </h2>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {features.map((feature) => (
-              <div key={feature.title} className="{`rounded-3xl p-8 lg:p-10 ${feature.style}`}">
-                <h3 className="font-serif text-2xl font-bold">{feature.title}</h3>
+              <div
+                key={feature.title}
+                className={`rounded-3xl p-8 lg:p-10 ${feature.style}`}
+              >
+                <h3 className="font-serif text-2xl font-bold">
+                  {feature.title}
+                </h3>
                 <p className="mt-3 opacity-80">{feature.text}</p>
               </div>
             ))}
           </div>
         </section>
+
+{/* testimonials  */}
+
+
+<section id="testimonials">
+          <p>Testimonials</p>
+          <h2>Kind words from our community</h2>
+
+          <div>
+            {testimonials.map((item) => (
+              <div key={item.name}>
+                <p>“{item.quote}”</p>
+
+                <div>
+                  <p>{item.name}</p>
+                  <p>{item.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+
       </main>
     </div>
   );
