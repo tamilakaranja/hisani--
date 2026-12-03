@@ -33,38 +33,66 @@ return (
           <h1 className="font-serif text-4xl font-bold tracking-tight text-navy sm:text-5xl">Giving in action</h1>
           <p className="mt-4 text-sm text-ink/70 sm:text-base">Moments from campaigns on Hisani.</p>
 
-          {/* current slide */}
+                    {/* Current Slide Stage */}
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
-            <img src={slides[index].src} alt={slides[index].caption} className="h-full w-full object-cover transition-all duration-300" />
-            <p>{slides[index].caption} </p>
+            <img
+              src={slides[index].src}
+              alt={slides[index].caption}
+              className="h-full w-full object-cover transition-all duration-300"
+            />
+
+            {/* Left Arrow on Photo */}
+            <button
+              onClick={prev}
+              aria-label="Previous slide"
+              className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface/85 text-xl text-ink shadow-md backdrop-blur-sm transition hover:scale-105 hover:bg-surface sm:h-11 sm:w-11"
+            >
+              ‹
+            </button>
+
+            {/* Right Arrow on Photo */}
+            <button
+              onClick={next}
+              aria-label="Next slide"
+              className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-surface/85 text-xl text-ink shadow-md backdrop-blur-sm transition hover:scale-105 hover:bg-surface sm:h-11 sm:w-11"
+            >
+              ›
+            </button>
+
+            {/* Bottom-left dark caption pill */}
+            <div className="absolute bottom-5 left-5 rounded-full bg-navy px-4 py-2 text-xs font-medium text-white shadow-md sm:text-sm">
+              {slides[index].caption}
+            </div>
           </div>
 
-          
-
-    {/* arrows */}
-          <div className="mt-5 flex items-center justify-between px-1">
-            <button onClick={prev} aria-label="Previous slide">‹</button>
-            <button onClick={next} aria-label="Next slide" className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-lg text-ink/80 shadow-xs transition hover:bg-page hover:text-ink">›</button>
-          </div>
-
-          {/* dots */}
-          <div>
+          {/* Indicator Dots (Centered below the photo) */}
+          <div className="mt-5 flex items-center justify-center gap-2">
             {slides.map((slide, i) => (
               <button
                 key={slide.caption}
                 onClick={() => setIndex(i)}
                 aria-label={`Go to ${slide.caption}`}
-              >
-                {i === index ? "." : "."}
-              </button>
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === index
+                    ? "w-6 bg-gold"
+                    : "w-2 bg-ink/20 hover:bg-ink/40"
+                }`}
+              />
             ))}
           </div>
 
+
           {/* thumbnails */}
-          <div>
+          <div className="mt-6 grid grid-cols-4 gap-3 sm:gap-5">
             {slides.map((slide, i) => (
-              <button key={slide.caption} onClick={() => setIndex(i)}>
-                <img src={slide.src} alt={slide.caption} />
+              <button key={slide.caption} onClick={() => setIndex(i)} className={`group relative aspect-[16/10] overflow-hidden rounded-2xl border-2 transition-all ${
+                
+                   i === index
+                    ? "border-gold ring-2 ring-gold/30"
+                    : "border-transparent opacity-65 hover:opacity-100"
+                }`}
+                >
+                <img src={slide.src} alt={slide.caption} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"/>
               </button>
             ))}
           </div>
