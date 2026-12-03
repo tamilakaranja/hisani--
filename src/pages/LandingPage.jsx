@@ -1,6 +1,6 @@
 import Navbar from "../components/Navbar";
 import heroImage from "../assets/man.jpg";
-
+import TrustStrip from "../components/TrustStrip";
 export default function LandingPage() {
   return (
     <div>
@@ -31,7 +31,7 @@ export default function LandingPage() {
           </div>
 
           <div>
-            <img src={heroImage} alt="An elderly man recieving donation" />
+            <img src={heroImage} alt="An elderly man recieving donation" className="h-80 w-full rounded-3xl object-cover lg:h-[460px]" />
           </div>
         </section>
       </main>
