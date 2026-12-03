@@ -127,7 +127,7 @@ export default function LandingPage() {
         <TrustStrip/>
 
 {/* how it works */}
-   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-10 mb-1">
+   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-10 lg:py-10 ">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">How it works</p>
           <h2 className="mx-auto mt-3 max-w-2xl text-center font-serif text-3xl font-bold leading-tight lg:text-5xl">Three steps from caring to making a difference</h2>
 
@@ -192,11 +192,11 @@ export default function LandingPage() {
 {/* cta setion  */}
 
 
- <section id="get-started">
-          <div>
-            <h2>Ready to make a difference?</h2>
-            <p>Join Hisani and start giving, or start raising for your cause.</p>
-            <a href="/signup">Sign up free</a>
+ <section id="get-started" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-10 lg:py-5">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-white px-6 py-12 text-center shadow-sm lg:py-16">
+            <h2 className="font-serif text-3xl font-bold lg:text-4xl">Ready to make a difference?</h2>
+            <p className="mx-auto mt-3 max-w-md text-sm text-muted lg:text-base">Join Hisani and start giving, or start raising for your cause.</p>
+            <a href="/signup" className="mt-6 inline-block rounded-full bg-gold px-7 py-3 font-bold text-navy transition hover:brightness-95">Sign up free</a>
           </div>
         </section>
 
