@@ -97,4 +97,79 @@ export default function Support() {
         </div>
       </section>
 
-   
+      {/* ===== 3. GIVE WITH M-PESA (dark feature card) ===== */}
+      <section id="mpesa" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10">
+        <div className="grid gap-8 rounded-3xl bg-navy p-8 text-white md:grid-cols-2 md:p-12">
+          {/* left: the details */}
+          <div>
+            <p className="mb-3 text-[11px] uppercase tracking-[0.15em] text-white/60">
+              Give with M-Pesa
+            </p>
+            <h2 className="mb-6 font-serif text-3xl font-bold md:text-4xl">
+              Support Hisani directly
+            </h2>
+
+            <div className="mb-6 space-y-4 rounded-2xl bg-white/10 p-5">
+              <div>
+                <p className="text-xs text-white/60">Paybill</p>
+                {/* CHANGE THIS to your real paybill number */}
+                <p className="text-2xl font-bold">[YOUR PAYBILL NO.]</p>
+              </div>
+              <div>
+                <p className="text-xs text-white/60">Account</p>
+                {/* CHANGE THIS to your real account name */}
+                <p className="text-2xl font-bold">[YOUR ACCOUNT NAME]</p>
+              </div>
+            </div>
+
+            <a
+              href="/donate"
+              className="inline-block rounded-full bg-gold px-7 py-3 text-sm font-bold text-navy hover:brightness-95"
+            >
+              Donate now
+            </a>
+          </div>
+
+          {/* right: how to pay */}
+          <div>
+            <h3 className="mb-5 font-serif text-xl font-bold">How to pay</h3>
+            <ol className="space-y-4">
+              {paySteps.map((step, i) => (
+                <li key={step} className="flex items-start gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-bold text-navy">
+                    {i + 1}
+                  </span>
+                  <span className="pt-1 text-sm leading-relaxed text-white/85">
+                    {step}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* how a gift work  */}
+      <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-14">
+        <h2 className="mb-10 text-center font-serif text-3xl font-bold text-navy md:text-4xl">
+          How your gift works
+        </h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          {journey.map((step, i) => (
+            <div
+              key={step.title}
+              className="rounded-3xl border border-line bg-surface p-6"
+            >
+              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">
+                {i + 1}
+              </span>
+              <h3 className="mb-2 font-serif text-xl font-bold text-navy">
+                {step.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-ink/70">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+     
