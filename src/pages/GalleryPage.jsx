@@ -34,11 +34,13 @@ return (
             <p>{slides[index].caption}</p>
           </div>
 
+    {/* arrows */}
+          <div>
+            <button onClick={prev} aria-label="Previous slide">‹</button>
+            <button onClick={next} aria-label="Next slide">›</button>
+          </div>
 
 
 
 
-
-
-
-}
+        );}
