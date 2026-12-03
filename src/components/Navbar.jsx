@@ -8,6 +8,7 @@ const links = [
   { label: "About us", href: "/about" },
   { label: "Gallery", href: "/gallery" },
   { label: "Support", href: "/support" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
