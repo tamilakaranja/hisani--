@@ -85,10 +85,10 @@ export default function LandingPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((step) => (
-              <div key={step.number}>
-                <span>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
+              <div key={step.number} className="rounded-3xl border border-line bg-surface p-8">
+                <span className="font-serif text-5xl font-bold text-accent">{step.number}</span>
+                <h3 className="mt-4 font-serif text-2xl font-bold">{step.title}</h3>
+                <p className="mt-2 text-muted">{step.text}</p>
               </div>
             ))}
           </div>
