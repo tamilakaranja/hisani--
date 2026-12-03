@@ -81,7 +81,7 @@ export default function LandingPage() {
 {/* how it works */}
    <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">How it works</p>
-          <h2>Three steps from caring to making a difference</h2>
+          <h2 className="mx-auto mt-3 max-w-2xl text-center font-serif text-3xl font-bold leading-tight lg:text-5xl">Three steps from caring to making a difference</h2>
 
           <div>
             {steps.map((step) => (
