@@ -28,9 +28,10 @@ return (
 
       <main className="mx-auto max-w-5xl px-5 md:py-16">
         <section>
-          <p>Gallery</p>
-          <h1>Giving in action</h1>
-          <p>Moments from campaigns on Hisani.</p>
+            {/* header  */}
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">Gallery</p>
+          <h1 className="font-serif text-4xl font-bold tracking-tight text-navy sm:text-5xl">Giving in action</h1>
+          <p className="mt-4 text-sm text-ink/70 sm:text-base">Moments from campaigns on Hisani.</p>
 
           {/* current slide */}
           <div>
