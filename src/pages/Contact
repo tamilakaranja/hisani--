@@ -1,2 +1,41 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
+
+export default function Contact() {
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSent(true);
+  };
+  
+  return (
+    <div>
+      <Navbar />
+
+      <main>
+        {/* heading */}
+        <section>
+          <p>Contact Us</p>
+          <h1>We would love to hear from you</h1>
+          <p>
+            Have a question about Hisani, a charity you want to verify, or
+            something we can improve? Send us a message.
+          </p>
+        </section> 
+    
+
+
+
+
+
+
+
+
+    </div>
+    )
+
+
+
+
+ }
