@@ -77,21 +77,14 @@ export default function Support() {
               key={item.title}
               className="flex flex-col rounded-3xl border border-line bg-surface p-6"
             >
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold/25 text-navy">
-                <Icon paths={item.icon} />
-              </div>
+        
               <h2 className="mb-2 font-serif text-xl font-bold text-navy">
                 {item.title}
               </h2>
               <p className="mb-6 flex-1 text-sm leading-relaxed text-ink/70">
                 {item.text}
               </p>
-              <a
-                href={item.href}
-                className="text-sm font-bold text-navy underline decoration-gold decoration-2 underline-offset-4"
-              >
-                {item.cta}
-              </a>
+      
             </article>
           ))}
         </div>
@@ -122,12 +115,7 @@ export default function Support() {
               </div>
             </div>
 
-            <a
-              href="/donate"
-              className="inline-block rounded-full bg-gold px-7 py-3 text-sm font-bold text-navy hover:brightness-95"
-            >
-              Donate now
-            </a>
+        
           </div>
 
           {/* how to pay */}
