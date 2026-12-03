@@ -117,7 +117,20 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Features section */}
+        <section id="features">
+          <p>Features</p>
+          <h2>Everything in one place</h2>
 
+          <div>
+            {features.map((feature) => (
+              <div key={feature.title}>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
