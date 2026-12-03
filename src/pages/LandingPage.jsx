@@ -127,7 +127,7 @@ export default function LandingPage() {
         <TrustStrip/>
 
 {/* how it works */}
-   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24 mb-1">
+   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-10 mb-1">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">How it works</p>
           <h2 className="mx-auto mt-3 max-w-2xl text-center font-serif text-3xl font-bold leading-tight lg:text-5xl">Three steps from caring to making a difference</h2>
 
@@ -145,7 +145,7 @@ export default function LandingPage() {
         {/* Features section */}
       <section
           id="features"
-          className="mt-1mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24"
+          className="mt-1mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-10"
         >
           <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">
             Features
@@ -181,9 +181,9 @@ export default function LandingPage() {
               <div key={item.name} className="flex flex-col justify-between rounded-3xl border border-line bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <p className="text-lg leading-relaxed">“{item.quote}”</p>
 
-                <div>
-                  <p>{item.name}</p>
-                  <p>{item.role}</p>
+                <div className="mt-6 border-t border-line pt-4">
+                  <p className="font-bond">{item.name}</p>
+                  <p className="text-sm text-muted">{item.role}</p>
                 </div>
               </div>
             ))}
