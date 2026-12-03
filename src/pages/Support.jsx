@@ -1,4 +1,4 @@
-import "./Support.css";
+import Navbar from "../components/Navbar";
 // ways to help cards
 const options = [
   {
