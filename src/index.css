@@ -1,2 +1,37 @@
 @import "tailwindcss";
+@import "tailwindcss";
 
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: #f2b53a;
+  --color-navy: #0b1325;
+  --color-sage: #a9cdbe;
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Fraunces", serif;
+}
+
+:root {
+  --page: #eef5f1;
+  --surface: #ffffff;
+  --ink: #0b1325;
+  --muted: #3e4b5c;
+  --line: #c4dace;
+}
+
+.dark {
+  --page: #000000;
+  --surface: #0b1325;
+  --ink: #e9f1ec;
+  --muted: #9fb5ab;
+  --line: #1b2840;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
