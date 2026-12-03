@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import GalleryPage from "./pages/GalleryPage.jsx";
 import Support from "./pages/Support";
-
+import Contact from "./pages/Contact";
 
 export default function App() {
   return (
@@ -12,10 +12,10 @@ export default function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/about" element={<LandingPage />} />
-        <Route path="/contact" element={<LandingPage />} />
         <Route path="/login" element={<LandingPage />} />
         <Route path="/signup" element={<LandingPage />} />
         <Route path="/support" element={<Support />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
 
     </BrowserRouter>

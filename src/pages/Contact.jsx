@@ -54,15 +54,31 @@ export default function Contact() {
             {sent && <p>Thank you! Your message has been sent.</p>}
           </form>
 
+     {/* contact details */}
+          <div>
+            <h2>Get in touch</h2>
+
+            <div>
+              <h3>Email</h3>
+              <p>[your email]</p>
+            </div>
+
+            <div>
+              <h3>Phone</h3>
+              <p>[your phone number]</p>
+            </div>
+
+            <div>
+              <h3>Location</h3>
+              <p>Nairobi, Kenya</p>
+            </div>
+          </div>
+        </section>
+      </main>
 
 
 
 
-
-    </div>
-    )
-
-
-
-
- }
+  </div>
+    );
+}
