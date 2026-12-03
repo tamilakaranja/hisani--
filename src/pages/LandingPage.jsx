@@ -10,23 +10,24 @@ export default function LandingPage() {
         {/* hero section  */}
          <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:py-24">
           <div>
-            <span>Giving, made social</span>
+            <span className="inline-block rounded-full bg-sage px-4 py-1 text-xs font-bold uppercase tracking-wider text-navy">Giving, made social</span>
 
-            <h1>
-              Give with people and charities you <span>trust.</span>
+            <h1 className="mt-5 font-serif text-5xl font-bold leading-tight lg:text-7xl">
+              Give with people and charities you
+               <span className="text-accent">trust.</span>
             </h1>
 
-            <p>
+            <p className="mt-5 max-w-xl text-lg text-muted">
               Share stories, follow verified charities and donate through
               M-Pesa, then see exactly what your giving achieved.
             </p>
 
-            <div>
-              <a href="/signup">Create free account</a>
-              <a href="/login">Log in</a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="/signup" className="rounded-full bg-gold px-7 py-3 font-bold text-navy hover:brightness-95">Create free account</a>
+              <a href="/login" className="rounded-full border border-line px-7 py-3 font-semibold hover:bg-surface">Log in</a>
             </div>
 
-            <p>Every charity is verified before it can raise funds.</p>
+            <p className="mt-5 text-s text-muted">Every charity is verified before it can raise funds.</p>
           </div>
 
           <div>
