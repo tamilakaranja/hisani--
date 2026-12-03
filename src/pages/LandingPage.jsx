@@ -189,6 +189,16 @@ export default function LandingPage() {
             ))}
           </div>
         </section>
+{/* cta setion  */}
+
+
+ <section id="get-started">
+          <div>
+            <h2>Ready to make a difference?</h2>
+            <p>Join Hisani and start giving, or start raising for your cause.</p>
+            <a href="/signup">Sign up free</a>
+          </div>
+        </section>
 
 
       </main>
