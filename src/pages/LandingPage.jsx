@@ -1,12 +1,45 @@
 import Navbar from "../components/Navbar";
 import heroImage from "../assets/man.jpg";
 import TrustStrip from "../components/TrustStrip";
+
+
+// how it works section 
+const steps = [
+  {
+    number: "1",
+    title: "Join and follow",
+    text: "Create a profile, follow friends and verified charities, and share your own stories.",
+  },
+  {
+    number: "2",
+    title: "Discover causes",
+    text: "Explore campaigns by category, see who is behind them and what they need.",
+  },
+  {
+    number: "3",
+    title: "Give and see impact",
+    text: "Donate with M-Pesa and follow progress reports that show where your money went.",
+  },
+];
+
+
+
+
+
+
+
 export default function LandingPage() {
+
+
+
   return (
     <div>
       <Navbar />
 
       <main>
+
+
+
         {/* hero section  */}
          <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:py-24">
           <div>
@@ -34,7 +67,34 @@ export default function LandingPage() {
             <img src={heroImage} alt="An elderly man recieving donation" className="h-80 w-full rounded-3xl object-cover lg:h-[460px]" />
           </div>
         </section>
+
+
+
+
+
+{/* trust strip */}
+
+
+
         <TrustStrip/>
+
+{/* how it works */}
+   <section id="how-it-works">
+          <p>How it works</p>
+          <h2>Three steps from caring to making a difference</h2>
+
+          <div>
+            {steps.map((step) => (
+              <div key={step.number}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+
       </main>
     </div>
   );
