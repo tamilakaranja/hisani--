@@ -8,7 +8,7 @@ export default function LandingPage() {
 
       <main>
         {/* hero section  */}
-         <section>
+         <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 lg:grid-cols-2 lg:py-24">
           <div>
             <span>Giving, made social</span>
 

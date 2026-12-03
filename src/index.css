@@ -4,6 +4,7 @@
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
+  --color-accent: var(--accent);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -19,6 +20,7 @@
   --surface: #ffffff;
   --ink: #0b1325;
   --muted: #3e4b5c;
+  --accent: #b07800;
   --line: #c4dace;
 }
 
@@ -28,6 +30,7 @@
   --ink: #e9f1ec;
   --muted: #9fb5ab;
   --line: #1b2840;
+  --accent: #f2b53a;
 }
 
 body {
