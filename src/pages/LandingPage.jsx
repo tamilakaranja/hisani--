@@ -172,11 +172,11 @@ export default function LandingPage() {
 {/* testimonials  */}
 
 
-<section id="testimonials">
-          <p>Testimonials</p>
-          <h2>Kind words from our community</h2>
+<section id="testimonials" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">Testimonials</p>
+          <h2 className="mt-3 text-center font-serif text-3xl font-bold lg:text-5xl">Kind words from our community</h2>
 
-          <div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {testimonials.map((item) => (
               <div key={item.name}>
                 <p>“{item.quote}”</p>
