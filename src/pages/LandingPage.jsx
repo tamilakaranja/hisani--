@@ -79,8 +79,8 @@ export default function LandingPage() {
         <TrustStrip/>
 
 {/* how it works */}
-   <section id="how-it-works">
-          <p>How it works</p>
+   <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">How it works</p>
           <h2>Three steps from caring to making a difference</h2>
 
           <div>
