@@ -178,8 +178,8 @@ export default function LandingPage() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {testimonials.map((item) => (
-              <div key={item.name}>
-                <p>“{item.quote}”</p>
+              <div key={item.name} className="flex flex-col justify-between rounded-3xl border border-line bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <p className="text-lg leading-relaxed">“{item.quote}”</p>
 
                 <div>
                   <p>{item.name}</p>
