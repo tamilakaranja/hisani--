@@ -129,8 +129,8 @@ export default function LandingPage() {
           <div>
             {features.map((feature) => (
               <div key={feature.title} className="{`rounded-3xl p-8 lg:p-10 ${feature.style}`}">
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
+                <h3 className="font-serif text-2xl font-bold">{feature.title}</h3>
+                <p className="mt-3 opacity-80">{feature.text}</p>
               </div>
             ))}
           </div>
