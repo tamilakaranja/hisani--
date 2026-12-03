@@ -34,6 +34,7 @@ export default function LandingPage() {
             <img src={heroImage} alt="An elderly man recieving donation" className="h-80 w-full rounded-3xl object-cover lg:h-[460px]" />
           </div>
         </section>
+        <TrustStrip/>
       </main>
     </div>
   );
