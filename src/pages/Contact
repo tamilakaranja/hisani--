@@ -25,7 +25,34 @@ export default function Contact() {
         </section> 
     
 
+   {/* form  */}
+        <section>
+          {/* contact form */}
+          <form onSubmit={handleSubmit}>
+            <div>
+              <label htmlFor="name">Full name</label>
+              <input id="name" type="text" required />
+            </div>
 
+            <div>
+              <label htmlFor="email">Email</label>
+              <input id="email" type="email" required />
+            </div>
+
+            <div>
+              <label htmlFor="subject">Subject</label>
+              <input id="subject" type="text" />
+            </div>
+
+            <div>
+              <label htmlFor="message">Message</label>
+              <textarea id="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit">Send message</button>
+
+            {sent && <p>Thank you! Your message has been sent.</p>}
+          </form>
 
 
 
