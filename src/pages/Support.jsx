@@ -43,3 +43,22 @@ const journey = [
   },
 ];
 
+const faqs = [
+  {
+    q: "Can I give a small amount?",
+    a: "Yes. You can give to a campaign from any amount.",
+  },
+  {
+    q: "How do I know a charity is real?",
+    a: "Charities get verified before they can run campaigns on Hisani.",
+  },
+  {
+    q: "How will I know my gift made a difference?",
+    a: "Charities post progress reports on their campaigns, so you can follow what happens.",
+  },
+  {
+    q: "I can't give money. How else can I help?",
+    a: "Share a campaign with your friends and family, or offer your time and skills as a volunteer.",
+  },
+];
+
