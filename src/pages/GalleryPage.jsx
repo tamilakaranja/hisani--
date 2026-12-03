@@ -34,15 +34,17 @@ return (
           <p className="mt-4 text-sm text-ink/70 sm:text-base">Moments from campaigns on Hisani.</p>
 
           {/* current slide */}
-          <div>
-            <img src={slides[index].src} alt={slides[index].caption} />
-            <p>{slides[index].caption}</p>
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+            <img src={slides[index].src} alt={slides[index].caption} className="h-full w-full object-cover transition-all duration-300" />
+            <p>{slides[index].caption} </p>
           </div>
 
+          
+
     {/* arrows */}
-          <div>
+          <div className="mt-5 flex items-center justify-between px-1">
             <button onClick={prev} aria-label="Previous slide">‹</button>
-            <button onClick={next} aria-label="Next slide">›</button>
+            <button onClick={next} aria-label="Next slide" className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-lg text-ink/80 shadow-xs transition hover:bg-page hover:text-ink">›</button>
           </div>
 
           {/* dots */}
