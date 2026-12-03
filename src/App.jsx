@@ -5,10 +5,17 @@ import GalleryPage from "./pages/GalleryPage.jsx";
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
+   
+         <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/about" element={<LandingPage />} />
+        <Route path="/support" element={<LandingPage />} />
+        <Route path="/contact" element={<LandingPage />} />
+        <Route path="/login" element={<LandingPage />} />
+        <Route path="/signup" element={<LandingPage />} />
       </Routes>
+
     </BrowserRouter>
   );
 }

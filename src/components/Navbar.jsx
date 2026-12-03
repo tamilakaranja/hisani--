@@ -1,10 +1,12 @@
 import { useState } from "react";
 import logo from "../assets/logo.png";
+import { Link } from "react-router-dom";
+
 
 const links = [
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Features", href: "/#features" },
+  { label: "Testimonials", href: "/#testimonials" },
   { label: "About us", href: "/about" },
   { label: "Gallery", href: "/gallery" },
   { label: "Support", href: "/support" },
@@ -25,13 +27,21 @@ export default function Navbar() {
 
         {/* links */}
         <ul className="hidden items-center gap-7 text-sm lg:flex">
-          {links.map((l) => (
+                     {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-ink/80 hover:text-ink">
-                {l.label}
-              </a>
+              {l.href.includes("#") ? (
+                <a href={l.href} className="text-ink/80 hover:text-ink">
+                  {l.label}
+                </a>
+              ) : (
+                <Link to={l.href} className="text-ink/80 hover:text-ink">
+                  {l.label}
+                </Link>
+              )}
             </li>
           ))}
+
+
         </ul>
 
         {/* buttons */}
