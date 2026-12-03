@@ -30,18 +30,22 @@ const features = [
   {
     title: "A social feed with stories",
     text: "Post photos, videos and updates, like, comment and message the people you follow.",
+     style: "bg-forest text-white",
   },
   {
     title: "Verified charity pages",
     text: "Charities share their mission, activities and campaigns on a dedicated page.",
+     style: "bg-gold text-navy",
   },
   {
     title: "Linked causes",
     text: "Attach a charity or campaign to your profile or any post so followers can give in one tap.",
+    style: "bg-sage text-navy",
   },
   {
     title: "Impact tracking",
     text: "Charities post progress reports and proof of how contributions were used.",
+      style: "border border-line bg-surface",
   },
 ];
 
@@ -124,7 +128,7 @@ export default function LandingPage() {
 
           <div>
             {features.map((feature) => (
-              <div key={feature.title}>
+              <div key={feature.title} className="{`rounded-3xl p-8 lg:p-10 ${feature.style}`}">
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
               </div>
