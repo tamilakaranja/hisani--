@@ -40,6 +40,30 @@ return (
             <button onClick={next} aria-label="Next slide">›</button>
           </div>
 
+          {/* dots */}
+          <div>
+            {slides.map((slide, i) => (
+              <button
+                key={slide.caption}
+                onClick={() => setIndex(i)}
+                aria-label={`Go to ${slide.caption}`}
+              >
+                {i === index ? "." : "."}
+              </button>
+            ))}
+          </div>
+
+          {/* thumbnails */}
+          <div>
+            {slides.map((slide, i) => (
+              <button key={slide.caption} onClick={() => setIndex(i)}>
+                <img src={slide.src} alt={slide.caption} />
+              </button>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
 
 
 
