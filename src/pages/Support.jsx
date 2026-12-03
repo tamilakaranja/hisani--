@@ -27,3 +27,19 @@ const paySteps = [
   "Enter your amount and your M-Pesa PIN",
 ];
 
+// How a gift works on Hisani
+const journey = [
+  {
+    title: "Pick a campaign",
+    text: "Browse verified charities and choose a cause you believe in.",
+  },
+  {
+    title: "Give any amount",
+    text: "Donate in seconds, from any amount, and share it with friends.",
+  },
+  {
+    title: "See the progress",
+    text: "Charities post progress reports so you can see what your gift did.",
+  },
+];
+
