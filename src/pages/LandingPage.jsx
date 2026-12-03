@@ -122,11 +122,11 @@ export default function LandingPage() {
         </section>
 
         {/* Features section */}
-        <section id="features">
-          <p>Features</p>
-          <h2>Everything in one place</h2>
+        <section id="features" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-16 lg:py-24">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-accent">Features</p>
+          <h2 className="mt-3 text-center font-serif text-3xl font-bold lg:text-5xl">Everything in one place</h2>
 
-          <div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {features.map((feature) => (
               <div key={feature.title} className="{`rounded-3xl p-8 lg:p-10 ${feature.style}`}">
                 <h3 className="font-serif text-2xl font-bold">{feature.title}</h3>
