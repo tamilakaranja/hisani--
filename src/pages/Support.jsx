@@ -97,7 +97,7 @@ export default function Support() {
         </div>
       </section>
 
-      {/* ===== 3. GIVE WITH M-PESA (dark feature card) ===== */}
+      {/* mpesa */}
       <section id="mpesa" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10">
         <div className="grid gap-8 rounded-3xl bg-navy p-8 text-white md:grid-cols-2 md:p-12">
           {/* left: the details */}
@@ -112,13 +112,13 @@ export default function Support() {
             <div className="mb-6 space-y-4 rounded-2xl bg-white/10 p-5">
               <div>
                 <p className="text-xs text-white/60">Paybill</p>
-                {/* CHANGE THIS to your real paybill number */}
-                <p className="text-2xl font-bold">[YOUR PAYBILL NO.]</p>
+               
+                <p className="text-2xl font-bold">[247247]</p>
               </div>
               <div>
                 <p className="text-xs text-white/60">Account</p>
-                {/* CHANGE THIS to your real account name */}
-                <p className="text-2xl font-bold">[YOUR ACCOUNT NAME]</p>
+               
+                <p className="text-2xl font-bold">[Hisani]</p>
               </div>
             </div>
 
@@ -130,7 +130,7 @@ export default function Support() {
             </a>
           </div>
 
-          {/* right: how to pay */}
+          {/* how to pay */}
           <div>
             <h3 className="mb-5 font-serif text-xl font-bold">How to pay</h3>
             <ol className="space-y-4">
@@ -172,4 +172,29 @@ export default function Support() {
         </div>
       </section>
 
-     
+      {/* qns */}
+      <section className="mx-auto max-w-3xl px-5 py-10">
+        <h2 className="mb-8 text-center font-serif text-3xl font-bold text-navy md:text-4xl">
+          Common questions
+        </h2>
+        <div className="space-y-3">
+          {faqs.map((item) => (
+            <details
+              key={item.q}
+              className="group rounded-2xl border border-line bg-surface px-6 py-4"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-bold text-navy">
+                {item.q}
+                <span className="text-2xl text-gold transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+    
