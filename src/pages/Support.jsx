@@ -62,3 +62,39 @@ const faqs = [
   },
 ];
 
+
+
+export default function Support() {
+  return (
+    <div className="min-h-screen bg-page text-ink">
+      <Navbar />
+
+{/* ways to help  */}
+      <section className="mx-auto max-w-6xl px-5 py-10">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {options.map((item) => (
+            <article
+              key={item.title}
+              className="flex flex-col rounded-3xl border border-line bg-surface p-6"
+            >
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold/25 text-navy">
+                <Icon paths={item.icon} />
+              </div>
+              <h2 className="mb-2 font-serif text-xl font-bold text-navy">
+                {item.title}
+              </h2>
+              <p className="mb-6 flex-1 text-sm leading-relaxed text-ink/70">
+                {item.text}
+              </p>
+              <a
+                href={item.href}
+                className="text-sm font-bold text-navy underline decoration-gold decoration-2 underline-offset-4"
+              >
+                {item.cta}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+   
