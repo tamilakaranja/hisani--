@@ -38,7 +38,76 @@ export default function Contact() {
 
 );
 
+{/* form */}
+<section className="grid gap-8 md:grid-cols-3">
+  {/* contact form */}
+  <form
+    onSubmit={handleSubmit}
+    className="space-y-5 rounded-xl bg-white p-6 shadow-sm md:col-span-2"
+  >
+    <div>
+      <label htmlFor="name" className="mb-1 block text-sm font-medium text-gray-700">
+        Full name
+      </label>
+      <input
+        id="name"
+        type="text"
+        required
+        className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+      />
+    </div>
 
+    <div>
+      <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
+        Email
+      </label>
+      <input
+        id="email"
+        type="email"
+        required
+        className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+      />
+    </div>
+
+    <div>
+      <label htmlFor="subject" className="mb-1 block text-sm font-medium text-gray-700">
+        Subject
+      </label>
+      <input
+        id="subject"
+        type="text"
+        className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+      />
+    </div>
+
+    <div>
+      <label htmlFor="message" className="mb-1 block text-sm font-medium text-gray-700">
+        Message
+      </label>
+      <textarea
+        id="message"
+        rows="5"
+        required
+        className="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      className="w-full rounded-lg bg-emerald-600 px-6 py-2.5 font-semibold text-white transition hover:bg-emerald-700 sm:w-auto"
+    >
+      Send message
+    </button>
+
+    {sent && (
+      <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        Thank you! Your message has been sent.
+      </p>
+    )}
+  </form>
+
+  {/* contact details come next */}
+</section>
 
  }
 
