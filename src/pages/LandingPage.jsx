@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar";
 import heroImage from "../assets/man.jpg";
 import TrustStrip from "../components/TrustStrip";
+import Footer from "../components/Footer";
 
 
 // how it works section 
@@ -83,6 +84,7 @@ export default function LandingPage() {
   return (
     <div>
       <Navbar />
+       
 
       <main>
 
@@ -202,6 +204,7 @@ export default function LandingPage() {
 
 
       </main>
+      <Footer />
     </div>
   );
 }

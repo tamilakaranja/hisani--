@@ -3,6 +3,7 @@ import LandingPage from "./pages/LandingPage";
 import GalleryPage from "./pages/GalleryPage.jsx";
 import Support from "./pages/Support";
 import Contact from "./pages/Contact";
+import Footer from "./components/Footer.jsx";
 
 export default function App() {
   return (
