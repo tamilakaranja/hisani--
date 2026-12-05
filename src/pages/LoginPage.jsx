@@ -1,7 +1,7 @@
 function LoginPage() {
   return (
     <main>
-        <LoginPage/>
+      
       <section>
         <a href="/">Hisani</a>
 
