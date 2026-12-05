@@ -9,3 +9,27 @@ const links = [
   { to: "/profile", label: "Profile" },
   { to: "/settings", label: "Settings" },
 ];
+function AppSidebar() {
+  return (
+    <nav
+      aria-label="Main"
+      className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible"
+    >
+      {links.map((link) => (
+        <NavLink
+          key={link.to}
+          to={link.to}
+          className={({ isActive }) =>
+            `whitespace-nowrap rounded-2xl px-5 py-3 text-[17px] text-[#0b1325] hover:bg-[#D3E5DC] ${
+              isActive ? "bg-[#D3E5DC] font-bold" : ""
+            }`
+          }
+        >
+          {link.label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+export default AppSidebar

@@ -14,7 +14,7 @@ function HomePage() {
 
 
         <main>
-           <p>Feed goes here</p> 
+        
         </main>
       </div>
     </div>
