@@ -1,15 +1,11 @@
-function AppSidebar() {
-  return (
-    <nav aria-label="Main">
-      <a href="/home">Home</a>
-      <a href="/explore">Explore</a>
-      <a href="/campaigns">Campaigns</a>
-      <a href="/messages">Messages</a>
-      <a href="/notifications">Notifications</a>
-      <a href="/profile">Profile</a>
-      <a href="/settings">Settings</a>
-    </nav>
-  );
-}
+import { NavLink } from "react-router-dom";
 
-export default AppSidebar;
+const links = [
+  { to: "/home", label: "Home" },
+  { to: "/explore", label: "Explore" },
+  { to: "/campaigns", label: "Campaigns" },
+  { to: "/messages", label: "Messages" },
+  { to: "/notifications", label: "Notifications" },
+  { to: "/profile", label: "Profile" },
+  { to: "/settings", label: "Settings" },
+];
