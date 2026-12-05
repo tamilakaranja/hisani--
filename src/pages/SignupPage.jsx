@@ -6,6 +6,48 @@ const API_URL = import.meta.env.VITE_APPS_SCRIPT_URL;
 
 
 function SignupPage() {
+  const navigate = useNavigate();
+  const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const password = formData.get("password");
+    const confirmPassword = formData.get("confirmPassword");
+
+    if (password !== confirmPassword) {
+      setIsError(true);
+      setMessage("Passwords do not match");
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "signup", name, email, password }),
+      });
+      const result = await res.json();
+
+      setIsError(!result.success);
+      setMessage(result.message);
+
+      if (result.success) {
+        setTimeout(() => navigate("/login"), 1500);
+      }
+    } catch (error) {
+      setIsError(true);
+      setMessage("Something went wrong. Please try again.");
+    }
+
+    setLoading(false);
+  }
   return (
     <main className="min-h-screen bg-[#0f3728] flex items-center justify-center px-4 py-10">
       <section className="w-full max-w-md bg-white rounded-2xl p-8 shadow-lg">
