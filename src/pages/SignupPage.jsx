@@ -114,11 +114,18 @@ function SignupPage() {
             />
           </div>
 
-         <button
+  {message && (
+  <p className={`text-sm ${isError ? "text-red-600" : "text-green-700"}`}>
+    {message}
+  </p>
+)}
+
+<button
   type="submit"
-  className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition"
+  disabled={loading}
+  className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition disabled:opacity-50"
 >
-  Sign up
+  {loading ? "Creating account..." : "Sign up"}
 </button>
         </form>
 
