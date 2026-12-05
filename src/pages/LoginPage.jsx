@@ -31,7 +31,7 @@ function LoginPage() {
 
       if (result.success) {
         localStorage.setItem("hisaniUser", JSON.stringify(result.user));
-        setTimeout(() => navigate("/"), 1000);
+        setTimeout(() => navigate("/home"), 1000);
       }
     } catch (error) {
       setIsError(true);
