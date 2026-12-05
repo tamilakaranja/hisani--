@@ -1,5 +1,7 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -122,7 +124,10 @@ export default function Contact() {
             </div>
           </div>
         </section>
+   
       </main>
+           <Footer/>
     </div>
+    
   );
 }

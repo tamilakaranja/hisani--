@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 // ways to help cards
 const options = [
   {
@@ -66,6 +67,7 @@ const faqs = [
 
 export default function Support() {
   return (
+  
     <div className="min-h-screen bg-page text-ink">
       <Navbar />
 
@@ -203,6 +205,10 @@ export default function Support() {
           </a>
         </div>
       </section>
+<Footer/>
     </div>
+  
+ 
+    
   );
 }
