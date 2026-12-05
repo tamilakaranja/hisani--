@@ -1,38 +1,85 @@
+import logo from "../assets/logo.png";
+
 function SignupPage() {
   return (
-    <main>
-      <section>
-        <a href="/">Hisani</a>
+    <main className="min-h-screen bg-[#efe7da] flex items-center justify-center px-4 py-10">
+      <section className="w-full max-w-md bg-white rounded-2xl p-8 shadow-lg">
+        <a href="/" className="flex items-center gap-3">
+          <img src={logo} alt="Hisani logo" className="h-10 w-auto" />
+          <span className="text-2xl font-bold text-[#0b1325]">Hisani</span>
+        </a>
 
-        <h1>Create your account</h1>
-        <p>Join Hisani and start giving to causes you care about.</p>
+        <h1 className="mt-6 text-3xl font-bold text-[#0b1325]">Create your account</h1>
+        <p className="mt-2 text-[#0b1325]/70">
+          Join Hisani and start giving to causes you care about.
+        </p>
 
-        <form>
+        <form className="mt-8 space-y-5">
           <div>
-            <label htmlFor="name">Full name</label>
-            <input type="text" id="name" name="name" placeholder="Your full name" />
+            <label htmlFor="name" className="block text-sm text-[#0b1325] mb-1">
+              Full name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your full name"
+              className="w-full rounded-lg bg-white border border-[#0b1325]/20 px-4 py-3 text-[#0b1325] placeholder-gray-400 focus:outline-none focus:border-[#f2b53a]"
+            />
           </div>
 
           <div>
-            <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" />
+            <label htmlFor="email" className="block text-sm text-[#0b1325] mb-1">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              className="w-full rounded-lg bg-white border border-[#0b1325]/20 px-4 py-3 text-[#0b1325] placeholder-gray-400 focus:outline-none focus:border-[#f2b53a]"
+            />
           </div>
 
           <div>
-            <label htmlFor="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Create a password" />
+            <label htmlFor="password" className="block text-sm text-[#0b1325] mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a password"
+              className="w-full rounded-lg bg-white border border-[#0b1325]/20 px-4 py-3 text-[#0b1325] placeholder-gray-400 focus:outline-none focus:border-[#f2b53a]"
+            />
           </div>
 
           <div>
-            <label htmlFor="confirmPassword">Confirm password</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" />
+            <label htmlFor="confirmPassword" className="block text-sm text-[#0b1325] mb-1">
+              Confirm password
+            </label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Repeat your password"
+              className="w-full rounded-lg bg-white border border-[#0b1325]/20 px-4 py-3 text-[#0b1325] placeholder-gray-400 focus:outline-none focus:border-[#f2b53a]"
+            />
           </div>
 
-          <button type="submit">Sign up</button>
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition"
+          >
+            Sign up
+          </button>
         </form>
 
-        <p>
-          Already have an account? <a href="/login">Log in</a>
+        <p className="mt-6 text-center text-sm text-[#0b1325]/70">
+          Already have an account?{" "}
+          <a href="/login" className="text-[#0b1325] font-semibold underline hover:text-[#f2b53a]">
+            Log in
+          </a>
         </p>
       </section>
     </main>
