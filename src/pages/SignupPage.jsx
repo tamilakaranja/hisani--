@@ -61,7 +61,7 @@ function SignupPage() {
           Join Hisani and start giving to causes you care about.
         </p>
 
-        <form className="mt-8 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
             <label htmlFor="name" className="block text-sm text-[#0b1325] mb-1">
               Full name
@@ -114,12 +114,12 @@ function SignupPage() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition"
-          >
-            Sign up
-          </button>
+         <button
+  type="submit"
+  className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition"
+>
+  Sign up
+</button>
         </form>
 
         <p className="mt-6 text-center text-sm text-[#0b1325]/70">
