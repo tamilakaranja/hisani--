@@ -53,7 +53,7 @@ function LoginPage() {
           Log in to keep giving and following your causes.
         </p>
 
-        <form className="mt-8 space-y-5">
+       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
             <label htmlFor="email" className="block text-sm text-[#0b1325] mb-1">
               Email
@@ -87,12 +87,19 @@ function LoginPage() {
             Forgot password?
           </a>
 
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition"
-          >
-            Log in
-          </button>
+       {message && (
+  <p className={`text-sm ${isError ? "text-red-600" : "text-green-700"}`}>
+    {message}
+  </p>
+)}
+
+<button
+  type="submit"
+  disabled={loading}
+  className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition disabled:opacity-50"
+>
+  {loading ? "Logging in..." : "Log in"}
+</button>
         </form>
 
         <p className="mt-6 text-center text-sm text-[#0b1325]/70">
