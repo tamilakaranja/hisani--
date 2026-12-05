@@ -5,7 +5,7 @@ import Support from "./pages/Support";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
-import SignUpPage from "./SignUpPage";
+import SignUpPage from "./pages/SignupPage.jsx";
 
 export default function App() {
   return (
