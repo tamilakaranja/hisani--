@@ -2,7 +2,7 @@ import logo from "../assets/logo.png";
 
 function SignupPage() {
   return (
-    <main className="min-h-screen bg-[#efe7da] flex items-center justify-center px-4 py-10">
+    <main className="min-h-screen bg-[#0f3728] flex items-center justify-center px-4 py-10">
       <section className="w-full max-w-md bg-white rounded-2xl p-8 shadow-lg">
         <a href="/" className="flex items-center gap-3">
           <img src={logo} alt="Hisani logo" className="h-10 w-auto" />
