@@ -1,22 +1,38 @@
 function AppTopBar() {
   return (
-    <header>
-      <a href="/home">Hisani</a>
+    <header className="flex items-center gap-4 border-b border-[#C4DACE] bg-white px-4 py-3 md:px-12">
+    <a href="/home" className="text-2xl font-bold text-[#0b1325]">Hisani</a>
 
       <input
         type="search"
         aria-label="Search"
-        placeholder="Search people, charities and causes"
+        placeholder="Search people, charities and causes" className="hidden max-w-lg flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none md:block"
       />
+         <span className="flex-1" /> 
 
-      <button type="button">Start a campaign</button>
+      <button type="button" className="rounded-full bg-[#f2b53a] px-5 py-3 font-bold text-[#0b1325] hover:opacity-90">Start a campaign</button>
 
-      <button type="button" aria-label="Notifications">
-        <span>Bell icon</span>
-        <span>4</span>
+      <button type="button" aria-label="Notifications" className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#8FB0A0] bg-white text-[#0b1325] hover:bg-[#D3E5DC]">
+
+          <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+        </svg>
+       
+        <span className="absolute -right-1 -top-1 rounded-full bg-[#f2b53a] px-1.5 text-[11px] font-bold text-[#0b1325]">4</span>
       </button>
 
-      <div>AW</div>
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white">AW</div>
     </header>
   );
 }
