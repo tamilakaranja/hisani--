@@ -1,7 +1,7 @@
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import StoriesRow from "../components/StoriesRow";
-
+import PostCard from "../components/PostCard";
 function HomePage() {
   return (
      <div className="min-h-screen bg-[#EEF5F1]">
@@ -12,6 +12,7 @@ function HomePage() {
 
         <main>
           <p className="text-[#0b1325]"><StoriesRow /></p>
+          <PostCard />
         </main>
       </div>
     </div>

@@ -16,18 +16,20 @@ function PostCard() {
   const percent = Math.round((post.raised / post.goal) * 100);
 
   return (
-    <article>
-      <div>
-        <div>{post.authorInitials}</div>
+       <article className="mt-5 rounded-3xl border border-[#C4DACE] bg-white p-6">
+      <div className="flex items-center gap-3.5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white">
+          {post.authorInitials}
+        </div>
         <div>
-          <b>{post.authorName}</b>
-          <p>
+          <b className="text-[#0b1325]">{post.authorName}</b>
+          <p className="text-sm text-[#3E4B5C]">
             {post.time} · {post.place}
           </p>
         </div>
       </div>
 
-      <p>{post.text}</p>
+      <p className="mt-4 text-[17px] text-[#0b1325]">{post.text}</p>
 
       <div>Image goes here</div>
 
