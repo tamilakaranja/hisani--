@@ -3,18 +3,14 @@ import AppSidebar from "../components/AppSidebar";
 
 function HomePage() {
   return (
-    <div className="min-h-screen bg-[#EEF5F1]">
+     <div className="min-h-screen bg-[#EEF5F1]">
       <AppTopBar />
 
-
-
-
-      <div>
-        <AppSidebar/>
-
+      <div className="mx-auto grid max-w-[1100px] gap-8 px-4 py-6 md:grid-cols-[200px_1fr] md:px-12">
+        <AppSidebar />
 
         <main>
-        
+          <p className="text-[#0b1325]"></p>
         </main>
       </div>
     </div>
