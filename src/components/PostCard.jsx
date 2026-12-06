@@ -1,4 +1,4 @@
-import PostCrd from "../assets/kids-smiling.jpg";
+
 
 const post = {
   authorInitials: "AW",
@@ -34,7 +34,7 @@ function PostCard() {
       <p className="mt-4 text-[17px] text-[#0b1325]">{post.text}</p>
 
            <div className="mt-4 flex h-[260px] items-center justify-center rounded-2xl bg-[#D3E5DC] text-[#3E4B5C]">
-      <img src="" alt="" />
+      
       </div>
 
       <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-[#C4DACE] p-3.5">

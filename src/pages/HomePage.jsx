@@ -11,7 +11,7 @@ function HomePage() {
         <AppSidebar />
 
         <main>
-          <p className="text-[#0b1325]"><StoriesRow /></p>
+          <StoriesRow />
           <PostCard/>
           
         </main>
