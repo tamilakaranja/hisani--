@@ -1,5 +1,6 @@
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
+import StoriesRow from "../components/StoriesRow";
 
 function HomePage() {
   return (
@@ -10,7 +11,7 @@ function HomePage() {
         <AppSidebar />
 
         <main>
-          <p className="text-[#0b1325]"></p>
+          <p className="text-[#0b1325]"><StoriesRow /></p>
         </main>
       </div>
     </div>
