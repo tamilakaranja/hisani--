@@ -8,13 +8,24 @@ const stories = [
 
 function StoriesRow() {
   return (
-    <section aria-label="Stories">
+    <section
+      aria-label="Stories"
+      className="flex gap-6 overflow-x-auto rounded-3xl border border-[#C4DACE] bg-white px-6 py-5"
+    >
       {stories.map((story) => (
-        <button key={story.id} type="button">
-          <div>
-            <div>{story.initials}</div>
+        <button
+          key={story.id}
+          type="button"
+          className="w-[84px] shrink-0 text-center"
+        >
+          <div className="mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] border-[#f2b53a] p-[3px]">
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0b1325] font-bold text-white">
+              {story.initials}
+            </div>
           </div>
-          <span>{story.name}</span>
+          <span className="block truncate text-[13px] text-[#3E4B5C]">
+            {story.name}
+          </span>
         </button>
       ))}
     </section>
