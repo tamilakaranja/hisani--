@@ -1,4 +1,8 @@
+import useTheme from "../darktheme/useDarkTheme";
 function AppTopBar() {
+
+
+    const { theme, toggleTheme } = useTheme();
   return (
     <header className="flex items-center gap-4 border-b border-[#C4DACE] bg-white px-4 py-3 md:px-12">
     <a href="/home" className="text-2xl font-bold text-[#0b1325]">Hisani</a>
@@ -9,6 +13,44 @@ function AppTopBar() {
         placeholder="Search people, charities and causes" className="hidden max-w-lg flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none md:block"
       />
          <span className="flex-1" /> 
+
+         <button
+  type="button"
+  onClick={toggleTheme}
+  aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#8FB0A0] bg-white text-[#0b1325] hover:bg-[#D3E5DC]"
+>
+  {theme === "dark" ? (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  ) : (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  )}
+</button>
 
       <button type="button" className="rounded-full bg-[#f2b53a] px-5 py-3 font-bold text-[#0b1325] hover:opacity-90">Start a campaign</button>
 
