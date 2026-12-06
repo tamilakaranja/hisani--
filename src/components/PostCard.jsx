@@ -68,11 +68,31 @@ function PostCard() {
         </button>
       </div>
 
-      <div>
-        <button type="button">Like {post.likes}</button>
-        <button type="button">Comment {post.comments}</button>
-        <button type="button">Repost</button>
-        <button type="button">Share</button>
+         <div className="mt-2 flex gap-6">
+        <button
+          type="button"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+        >
+          Like {post.likes}
+        </button>
+        <button
+          type="button"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+        >
+          Comment {post.comments}
+        </button>
+        <button
+          type="button"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+        >
+          Repost
+        </button>
+        <button
+          type="button"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+        >
+          Share
+        </button>
       </div>
     </article>
   );
