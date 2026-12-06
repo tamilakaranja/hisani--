@@ -1,3 +1,5 @@
+import PostCrd from "../assets/kids-smiling.jpg";
+
 const post = {
   authorInitials: "AW",
   authorName: "Amina Wanjiru",
@@ -31,20 +33,39 @@ function PostCard() {
 
       <p className="mt-4 text-[17px] text-[#0b1325]">{post.text}</p>
 
-      <div>Image goes here</div>
+           <div className="mt-4 flex h-[260px] items-center justify-center rounded-2xl bg-[#D3E5DC] text-[#3E4B5C]">
+      <img src="" alt="" />
+      </div>
 
-      <div>
-        <div>{post.charityInitials}</div>
-        <div>
-          <b>{post.charityName}</b> <span>Verified</span>
-          <div>
-            <div style={{ width: `${percent}%` }} />
+      <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-[#C4DACE] p-3.5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] font-bold text-[#0b1325]">
+          {post.charityInitials}
+        </div>
+
+        <div className="flex-1">
+          <b className="text-[#0b1325]">{post.charityName}</b>{" "}
+          <span className="rounded-full bg-[#f2b53a] px-2.5 py-0.5 text-xs font-bold text-[#0b1325]">
+            Verified
+          </span>
+
+          <div className="mb-1.5 mt-2.5 h-2 rounded-full bg-[#D3E5DC]">
+            <div
+              className="h-full rounded-full bg-[#f2b53a]"
+              style={{ width: `${percent}%` }}
+            />
           </div>
-          <p>
+
+          <p className="text-sm text-[#3E4B5C]">
             KES {post.raised.toLocaleString()} of KES {post.goal.toLocaleString()}
           </p>
         </div>
-        <button type="button">Donate</button>
+
+        <button
+          type="button"
+          className="rounded-full bg-[#f2b53a] px-5 py-3 font-bold text-[#0b1325] hover:opacity-90"
+        >
+          Donate
+        </button>
       </div>
 
       <div>
