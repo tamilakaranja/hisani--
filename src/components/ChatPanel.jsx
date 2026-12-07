@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const quickReplies = ["Send me the report", "How can I help more?", "Share this campaign"];
 
@@ -16,7 +17,9 @@ function ChatPanel({ chat, messages, onSend }) {
   return (
     <section aria-label="Chat" className="flex min-h-0 flex-col">
       <header className="flex items-center gap-3 bg-[#0b1325] px-5 py-4 text-white">
+        <Link to={`/profile/${chat.otherId}`} className="shrink-0">
         <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] font-bold text-[#0b1325]">
+            
           {chat.initials}
           {chat.online && (
             <span
@@ -25,10 +28,12 @@ function ChatPanel({ chat, messages, onSend }) {
             />
           )}
         </div>
-
+        </Link>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="truncate font-serif text-xl font-bold">{chat.name}</h2>
+            <h2 className="truncate font-serif text-xl font-bold">
+              <Link to={`/profile/${chat.otherId}`}>{chat.name}</Link>
+            </h2>
             {chat.group === "Charities" && (
               <span className="rounded-full bg-[#f2b53a] px-2.5 py-0.5 text-xs font-bold text-[#0b1325]">
                 Verified
