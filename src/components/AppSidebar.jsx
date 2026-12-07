@@ -20,8 +20,8 @@ function AppSidebar() {
           key={link.to}
           to={link.to}
           className={({ isActive }) =>
-            `whitespace-nowrap rounded-2xl px-5 py-3 text-[17px] text-[#0b1325] hover:bg-[#D3E5DC] ${
-              isActive ? "bg-[#D3E5DC] font-bold" : ""
+            `whitespace-nowrap rounded-2xl px-5 py-3 text-[17px] text-[#0b1325] hover:bg-[#D3E5DC] dark:hover:bg-[#16233B] ${
+              isActive ? "bg-[#D3E5DC] font-bold dark:bg-[#0b1325] dark:text-[#a9cdbe]" : "dark:text-[#E9F1EC]"
             }`
           }
         >

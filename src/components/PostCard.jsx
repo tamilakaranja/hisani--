@@ -55,7 +55,7 @@ function PostCard() {
             />
           </div>
 
-          <p className="text-sm text-[#3E4B5C]">
+          <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
             KES {post.raised.toLocaleString()} of KES {post.goal.toLocaleString()}
           </p>
         </div>
@@ -77,19 +77,19 @@ function PostCard() {
         </button>
         <button
           type="button"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
         >
           Comment {post.comments}
         </button>
         <button
           type="button"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
         >
           Repost
         </button>
         <button
           type="button"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325]"
+          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
         >
           Share
         </button>
