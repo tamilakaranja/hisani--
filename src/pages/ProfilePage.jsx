@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import { collection, query, where, onSnapshot,doc } from "firebase/firestore";
 import { db } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
@@ -26,6 +27,9 @@ function getInitials(name = "") {
 
 function ProfilePage() {
   const { user } = useAuth();
+    const { id } = useParams();
+  const profileId = id || user?.uid;
+  const isOwn = !id || id === user?.uid;
   const [profile, setProfile] = useState({});
 const [showEdit, setShowEdit] = useState(false);
 const [showShare, setShowShare] = useState(false);
@@ -48,12 +52,12 @@ async function handleImage(e, field) {
 }
 
 useEffect(() => {
-  if (!user) return;
-  const unsubscribe = onSnapshot(doc(db, "users", user.uid), (snap) => {
+  if (!profileId) return;
+  const unsubscribe = onSnapshot(doc(db, "users", profileId), (snap) => {
     setProfile(snap.data() || {});
   });
   return unsubscribe;
-}, [user]);
+}, [profileId]);
 
 const name = profile.name || user?.displayName || "Hisani member";
 const initials = getInitials(name);
@@ -66,9 +70,9 @@ const initials = getInitials(name);
 const following = [];
 
   useEffect(() => {
-    if (!user) return;
+    if (!profileId) return;
 
-    const q = query(collection(db, "posts"), where("authorId", "==", user.uid));
+    const q = query(collection(db, "posts"), where("authorId", "==", profileId));
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const time = (p) => p.createdAt?.seconds ?? Date.now() / 1000;
@@ -79,7 +83,7 @@ const following = [];
     });
 
     return unsubscribe;
-  }, [user]);
+  }, [profileId]);
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
