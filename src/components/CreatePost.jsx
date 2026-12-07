@@ -1,24 +1,72 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import EmojiPicker from "emoji-picker-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
+const MAX_CHARS = 500;
+
+function PhotoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <circle cx="9" cy="10" r="1.8" />
+      <path d="m21 16-5-5-9 9" />
+    </svg>
+  );
+}
+
+function SmileIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" />
+      <path d="M9 9.5h.01M15 9.5h.01" />
+    </svg>
+  );
+}
+
+const toolButton =
+  "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#4d6b5c] transition hover:bg-[#f2b53a]/15 hover:text-[#b5800f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f2b53a] dark:text-[#8FB0A0] dark:hover:text-[#f2b53a]";
+
 function CreatePost() {
   const [text, setText] = useState("");
-    const [images, setImages] = useState([]);
+  const [images, setImages] = useState([]);
   const [showEmoji, setShowEmoji] = useState(false);
+  const [posting, setPosting] = useState(false);
+  const textareaRef = useRef(null);
+  const emojiRef = useRef(null);
+
+  const user = auth.currentUser;
+  const name = user?.displayName || user?.email?.split("@")[0] || "You";
+  const initial = name.charAt(0).toUpperCase();
+  const canPost = text.trim() !== "" && !posting;
+
+  // Auto-grow the textarea as the person types
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.max(el.scrollHeight, 96)}px`;
+  }, [text]);
+
+  // Close the emoji picker when clicking outside it
+  useEffect(() => {
+    if (!showEmoji) return;
+    function onClick(e) {
+      if (emojiRef.current && !emojiRef.current.contains(e.target)) {
+        setShowEmoji(false);
+      }
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [showEmoji]);
 
   function handleImageChange(e) {
     const files = Array.from(e.target.files);
-
     setImages((prev) => [
       ...prev,
-      ...files.map((file) => ({
-        file,
-        preview: URL.createObjectURL(file),
-      })),
+      ...files.map((file) => ({ file, preview: URL.createObjectURL(file) })),
     ]);
-
     e.target.value = "";
   }
 
@@ -28,64 +76,136 @@ function CreatePost() {
   }
 
   function handleEmojiClick(emojiData) {
-    setText((prev) => prev + emojiData.emoji);
+    setText((prev) => (prev + emojiData.emoji).slice(0, MAX_CHARS));
+    textareaRef.current?.focus();
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (text.trim() === "" || !auth.currentUser) return;
+    if (!canPost || !auth.currentUser) return;
 
-    const user = auth.currentUser;
+    setPosting(true);
+    try {
+      const u = auth.currentUser;
+      await addDoc(collection(db, "posts"), {
+        text: text.trim(),
+        authorId: u.uid,
+        authorName: u.displayName || u.email.split("@")[0],
+        likes: 0,
+        comments: 0,
+        createdAt: serverTimestamp(),
+      });
 
-    await addDoc(collection(db, "posts"), {
-      text: text.trim(),
-      authorId: user.uid,
-      authorName: user.displayName || user.email.split("@")[0],
-      likes: 0,
-      comments: 0,
-      createdAt: serverTimestamp(),
-    });
-
-    setText("");
+      images.forEach((img) => URL.revokeObjectURL(img.preview));
+      setText("");
+      setImages([]);
+      setShowEmoji(false);
+    } finally {
+      setPosting(false);
+    }
   }
 
- return (
-  <form
-    onSubmit={handleSubmit}
-    className="mt-5 flex items-center gap-3 rounded-3xl border border-[#C4DACE] bg-white p-4 dark:border-[#1B2840] dark:bg-[#0b1325]"
-  >
-  <textarea
-  placeholder="What's on your mind? Share your story..."
-  value={text}
-  onChange={(e) => setText(e.target.value)}
-  rows="4"
-  className="min-w-0 flex-1 rounded-2xl border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC]"
-/>
-{images.map((image, index) => (
-  <div key={index} className="relative inline-block m-2">
-    <img
-      src={image.preview}
-      alt="Preview"
-      className="h-32 w-32 rounded-xl object-cover"
-    />
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="mt-5 rounded-3xl border border-[#C4DACE] bg-white p-4 sm:p-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
+    >
+      {/* Writing area */}
+      <div className="flex gap-3">
+        <div
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] text-lg font-bold text-[#0b1325]"
+          aria-hidden="true"
+        >
+          {initial}
+        </div>
 
-    <button
-      type="button"
-      onClick={() => removeImage(index)}
-      className="absolute right-1 top-1 rounded-full bg-black text-white px-2"
-    >
-      ×
-    </button>
-  </div>
-))}
-    <button
-      type="submit"
-      className="rounded-full bg-[#f2b53a] px-6 py-3 font-bold text-[#0b1325] hover:brightness-95"
-    >
-      Post
-    </button>
-  </form>
-);
+        <textarea
+          ref={textareaRef}
+          value={text}
+          onChange={(e) => setText(e.target.value.slice(0, MAX_CHARS))}
+          placeholder="What's on your mind? Share your story..."
+          rows={3}
+          aria-label="Write a post"
+          className="min-w-0 flex-1 resize-none bg-transparent pt-2 text-base leading-relaxed text-[#0b1325] placeholder-gray-500 focus:outline-none dark:text-[#E9F1EC]"
+        />
+      </div>
+
+      {/* Image previews */}
+      {images.length > 0 && (
+        <div className="mt-3 grid grid-cols-2 gap-2 pl-14 sm:grid-cols-3">
+          {images.map((image, index) => (
+            <div key={image.preview} className="group relative aspect-square overflow-hidden rounded-2xl">
+              <img src={image.preview} alt="Selected upload" className="h-full w-full object-cover" />
+              <button
+                type="button"
+                onClick={() => removeImage(index)}
+                aria-label="Remove image"
+                className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Footer: tools on the left, count + Post on the right */}
+      <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#C4DACE] pt-3 dark:border-[#1B2840]">
+        <div className="relative flex items-center gap-1" ref={emojiRef}>
+          <label className={toolButton} title="Add photos">
+            <PhotoIcon />
+            <span className="sr-only">Add photos</span>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleImageChange}
+              className="hidden"
+            />
+          </label>
+
+          <button
+            type="button"
+            onClick={() => setShowEmoji((v) => !v)}
+            className={toolButton}
+            title="Add emoji"
+            aria-expanded={showEmoji}
+          >
+            <SmileIcon />
+            <span className="sr-only">Add emoji</span>
+          </button>
+
+          {showEmoji && (
+            <div className="absolute left-0 top-12 z-20 shadow-xl">
+              <EmojiPicker onEmojiClick={handleEmojiClick} width={300} height={380} />
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          {text.length > MAX_CHARS * 0.8 && (
+            <span
+              className={`text-sm tabular-nums ${
+                text.length >= MAX_CHARS ? "text-red-500" : "text-gray-500"
+              }`}
+            >
+              {MAX_CHARS - text.length}
+            </span>
+          )}
+
+          <button
+            type="submit"
+            disabled={!canPost}
+            className="rounded-full bg-[#f2b53a] px-6 py-2.5 font-bold text-[#0b1325] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b53a] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
+          >
+            {posting ? "Posting..." : "Post"}
+          </button>
+        </div>
+      </div>
+    </form>
+  );
 }
 
 export default CreatePost;
