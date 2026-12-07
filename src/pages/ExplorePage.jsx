@@ -12,6 +12,7 @@ const campaigns = [
   { id: 5, title: "Mobile clinic outreach", charity: "Hope Springs", category: "Health", raised: 90000, goal: 300000, color: "#D3E5DC" },
   { id: 6, title: "Meals for families", charity: "Kijani Youth", category: "Food", raised: 170000, goal: 200000, color: "#A9CDBE" },
 ];
+
 function ExplorePage() {
 const [selectedCategory, setSelectedCategory] = useState("All");
 
@@ -30,7 +31,7 @@ const [selectedCategory, setSelectedCategory] = useState("All");
         <AppSidebar />
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
-          <h1>Explore causes</h1>
+      <h1 className="text-3xl font-bold">Explore causes</h1>
 
 
           <CategoryChips
@@ -39,7 +40,7 @@ const [selectedCategory, setSelectedCategory] = useState("All");
           />
 
 
-          <section aria-label="Campaigns">
+        <section aria-label="Campaigns" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visibleCampaigns.map((campaign) => (
               <CampaignCard key={campaign.id} campaign={campaign} />
             ))}
