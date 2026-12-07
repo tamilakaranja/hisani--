@@ -11,3 +11,39 @@ function ChatPanel({ chat, messages, onSend }) {
     onSend(text.trim());
     setText("");
   }
+
+  
+  return (
+    <section aria-label="Chat" className="flex min-h-0 flex-col">
+      <header className="flex items-center gap-3 bg-[#0b1325] px-5 py-4 text-white">
+        <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] font-bold text-[#0b1325]">
+          {chat.initials}
+          {chat.online && (
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-px -right-px h-3.5 w-3.5 rounded-full border-2 border-[#0b1325] bg-[#2E9E6B]"
+            />
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="truncate font-serif text-xl font-bold">{chat.name}</h2>
+            {chat.group === "Charities" && (
+              <span className="rounded-full bg-[#f2b53a] px-2.5 py-0.5 text-xs font-bold text-[#0b1325]">
+                Verified
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-white/70">{chat.online ? "Active now" : "Offline"}</p>
+        </div>
+
+        {chat.campaign && (
+          <button
+            type="button"
+            className="hidden rounded-full border border-white/70 px-5 py-2 text-sm font-bold hover:bg-white/10 sm:block"
+          >
+            View campaign
+          </button>
+        )}
+      </header>
