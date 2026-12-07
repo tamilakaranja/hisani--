@@ -250,7 +250,7 @@ function ProfilePage() {
                 5 weeks in a row. Give this week to keep it going.
               </p>
             </section>
-          </aside>
+          </aside>npm install firebase
         </main>
       </div>
     </div>
