@@ -1,11 +1,5 @@
 
-const percent = percentOf(campaign);
-
-  const radius = 54;
-  const circumference = 2 * Math.PI * radius;
-  const filled = (percent / 100) * circumference;
-
-  function AlmostThereBanner({ campaign }) {
+function AlmostThereBanner({ campaign }) {
   const percent = Math.round((campaign.raised / campaign.goal) * 100);
 
   const radius = 54;

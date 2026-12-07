@@ -1,3 +1,5 @@
+import CampaignRow from "../components/CampaignRow";
+
 import { useState } from "react";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
@@ -14,7 +16,20 @@ const campaigns = [
 ];
 
 function CampaignsPage() {
-  const [selectedTab, setSelectedTab] = useState("Active");
+    const [selectedTab, setSelectedTab] = useState("Active");
+
+
+const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
+
+const featured = campaigns.reduce((best, c) =>
+  percentOf(c) > percentOf(best) ? c : best
+);
+
+const endingSoon = campaigns
+  .filter((c) => c.id !== featured.id)
+  .sort((a, b) => a.daysLeft - b.daysLeft);
+
+
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
@@ -29,7 +44,17 @@ function CampaignsPage() {
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
          <StatsStrip campaigns={campaigns} />  
-         <AlmostThereBanner campaigns={campaigns} />
+ <AlmostThereBanner campaign={featured} />
+
+
+           <section aria-label="Ending soon">
+    <h2>Ending soon</h2>
+    <p>Closest deadline first</p>
+
+    {endingSoon.map((campaign) => (
+      <CampaignRow key={campaign.id} campaign={campaign} />
+    ))}
+  </section>
         </main>
       </div>
     </div>
