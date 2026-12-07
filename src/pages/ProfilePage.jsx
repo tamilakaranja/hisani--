@@ -10,6 +10,7 @@ import { useAuth } from "../context/AuthContext";
 import EditProfileModal from "../components/EditProfileModal";
 import { updateProfileImage } from "../utils/profileImages";
 import ShareProfileModal from "../components/ShareProfileModal";
+import { followUser, unfollowUser } from "../utils/follow";
 
 
 
@@ -33,6 +34,7 @@ function ProfilePage() {
   const [profile, setProfile] = useState({});
 const [showEdit, setShowEdit] = useState(false);
 const [showShare, setShowShare] = useState(false);
+const [myFollowing, setMyFollowing] = useState([]);
 
 const [uploading, setUploading] = useState("");
 
@@ -84,6 +86,21 @@ const following = [];
 
     return unsubscribe;
   }, [profileId]);
+
+    useEffect(() => {
+    if (!user) return;
+
+    return onSnapshot(doc(db, "users", user.uid), (snap) => {
+      setMyFollowing(snap.data()?.following || []);
+    });
+  }, [user]);
+
+  const isFollowing = myFollowing.includes(profileId);
+
+  function handleFollow() {
+    if (isFollowing) unfollowUser(user.uid, profileId);
+    else followUser(user.uid, profileId);
+  }
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
@@ -169,6 +186,11 @@ const following = [];
 </button>
                   </div>
                   )}
+                                  {!isOwn && (
+                  <button type="button" onClick={handleFollow}>
+                    {isFollowing ? "Following" : "Follow"}
+                  </button>
+                )}
                 </div>
 
                 <h1 className="mt-3 font-serif text-4xl font-bold">{name}</h1>
