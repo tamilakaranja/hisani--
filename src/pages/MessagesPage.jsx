@@ -1,7 +1,12 @@
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import ConversationList from "../components/ConversationList";
+import ChatPanel from "../components/ChatPanel";
+
 import { useState } from "react";
+
+
+
 const conversations = [
   { id: 1, initials: "MH", name: "Mama's Hands", group: "Charities", time: "10:24", preview: "Yes, we will post it this week.", unread: 2, online: true },
   { id: 2, initials: "HS", name: "Hope Springs", group: "Charities", time: "9:02", preview: "New progress report is up", unread: 1, online: true },
@@ -25,7 +30,7 @@ const startingMessages = {
 function MessagesPage() {
 
      const [selectedId, setSelectedId] = useState(1);
-
+const [allMessages, setAllMessages] = useState(startingMessages);
   const selected = conversations.find((c) => c.id === selectedId);
 function handleSend(text) {
     const newMessage = { id: Date.now(), from: "me", text };

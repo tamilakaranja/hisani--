@@ -11,6 +11,7 @@ import ExplorePage from "./pages/ExplorePage.jsx";
 import CampaignsPage from "./pages/CampaignsPage.jsx";
 import MessagesPage from "./pages/MessagesPage.jsx";
 
+
 export default function App() {
   return (
     <BrowserRouter>
