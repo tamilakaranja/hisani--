@@ -112,3 +112,16 @@ function ChatPanel({ chat, messages, onSend }) {
           );
         })}
       </div>
+      
+      <div className="flex flex-wrap gap-2 bg-white px-5 pb-3 dark:bg-[#0b1325]">
+        {quickReplies.map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => onSend(q)}
+            className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
