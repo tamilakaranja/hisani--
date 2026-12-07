@@ -20,7 +20,15 @@ function ChatPanel({ chat, messages, onSend }) {
         <Link to={`/profile/${chat.otherId}`} className="shrink-0">
         <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] font-bold text-[#0b1325]">
             
-          {chat.initials}
+          {chat.photoURL ? (
+  <img
+    src={chat.photoURL}
+    alt={chat.name}
+    className="h-full w-full rounded-full object-cover"
+  />
+) : (
+  chat.initials
+)}
           {chat.online && (
             <span
               aria-hidden="true"
