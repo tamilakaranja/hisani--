@@ -223,27 +223,34 @@ function ProfilePage() {
  
               </div>
        
-          <aside>
-            <section>
-              <p>Your impact</p>
-              <h2>40</h2>
+                 <aside className="flex flex-col gap-5">
+            <section className="rounded-[28px] bg-[#0b1325] p-6 text-white dark:border dark:border-[#1B2840]">
+              <p className="text-sm opacity-75">Your impact</p>
+              <h2 className="mt-1 font-serif text-5xl font-bold text-[#f2b53a]">40</h2>
               <p>children reached in Kibera this term</p>
-              <div>
-                <div></div>
+              <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/20">
+                <div className="h-full w-[40%] bg-[#f2b53a]"></div>
               </div>
-              <p>Next goal: 100 children</p>
+              <p className="mt-2 text-[13px] opacity-75">Next goal: 100 children</p>
             </section>
 
-            <section>
-              <h2>Giving streak</h2>
-              <div>
+            <section className="rounded-[28px] border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
+              <h2 className="font-serif text-xl font-bold">Giving streak</h2>
+              <div className="mt-3.5 flex gap-2">
                 {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                  <span key={n}></span>
+                  <span
+                    key={n}
+                    className={`h-6 w-6 rounded-full ${
+                      n <= 5 ? "bg-[#f2b53a]" : "border-2 border-dashed border-[#8FB0A0]"
+                    }`}
+                  ></span>
                 ))}
               </div>
-              <p>5 weeks in a row. Give this week to keep it going.</p>
+              <p className="mt-2.5 text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
+                5 weeks in a row. Give this week to keep it going.
+              </p>
             </section>
-          </aside>       
+          </aside>
         </main>
       </div>
     </div>
