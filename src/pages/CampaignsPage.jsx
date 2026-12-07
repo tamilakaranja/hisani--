@@ -14,7 +14,7 @@ function CampaignsPage() {
         <AppSidebar />
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
-          <h1>Campaigns</h1>
+         <h1 className="text-4xl font-bold">Campaigns</h1>
 
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
