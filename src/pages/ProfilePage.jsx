@@ -99,6 +99,7 @@ const following = [];
   {profile.coverURL && (
     <img src={profile.coverURL} alt="Cover" className="h-full w-full object-cover" />
   )}
+  {isOwn && (
   <label className="absolute right-4 top-4 cursor-pointer rounded-full bg-black/60 px-4 py-2 text-sm font-bold text-white hover:bg-black/75">
     <input
       type="file"
@@ -108,7 +109,9 @@ const following = [];
     />
     {uploading === "coverURL" ? "Uploading..." : "Change cover"}
   </label>
+  )}
 </div>
+
 
               <div className="px-6 pb-7 sm:px-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -127,7 +130,7 @@ const following = [];
       {initials}
     </div>
   )}
-
+{isOwn && (
   <label
     aria-label="Change profile picture"
     className="absolute -right-0.5 bottom-0.5 flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full border-[3px] border-white bg-[#f2b53a] font-bold text-[#0b1325] hover:brightness-95 dark:border-[#0b1325]"
@@ -146,8 +149,9 @@ const following = [];
       </svg>
     )}
   </label>
+ )}
 </div>
-
+{isOwn && (
                   <div className="flex gap-2.5">
                    <button
   type="button"
@@ -164,6 +168,7 @@ const following = [];
   Share profile
 </button>
                   </div>
+                  )}
                 </div>
 
                 <h1 className="mt-3 font-serif text-4xl font-bold">{name}</h1>
@@ -270,7 +275,7 @@ const following = [];
           </div>
         </main>
       </div>
-      
+
       {showEdit && (
         <EditProfileModal
           profile={{ name, bio: profile.bio, location: profile.location }}
