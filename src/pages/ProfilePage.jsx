@@ -32,6 +32,7 @@ function ProfilePage() {
     const newPost = { id: Date.now(), time: "Just now", text: draft.trim(), likes: 0, comments: 0 };
     setPosts([newPost, ...posts]);
     setDraft("");
+    setTab("posts");
   }
   
   return (
@@ -116,3 +117,51 @@ function ProfilePage() {
                 </div>
               </div>
             </section> 
+
+            
+            <form
+              onSubmit={handlePost}
+              className="rounded-[28px] border border-[#C4DACE] bg-white p-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
+                  AW
+                </div>
+                <input
+                  type="text"
+                  aria-label="Write a post"
+                  placeholder="Share an update from the field..."
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  className="min-w-0 flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC]"
+                />
+              </div>
+
+              <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                >
+                  Add photo
+                </button>
+                <button
+                  type="button"
+                  className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                >
+                  Tag a campaign
+                </button>
+                <button
+                  type="button"
+                  className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                >
+                  Feeling grateful
+                </button>
+                <span className="flex-1" />
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#f2b53a] px-6 py-2.5 text-sm font-bold text-[#0b1325] hover:brightness-95"
+                >
+                  Post
+                </button>
+              </div>
+            </form>
