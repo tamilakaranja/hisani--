@@ -8,6 +8,7 @@ import {
   subscribeToChats,
   subscribeToMessages,
   sendMessage,
+  markChatRead,
 } from "../utils/messages";
 
 function getInitials(name = "") {
@@ -52,7 +53,8 @@ function MessagesPage() {
       group: "Supporters",
       time: formatTime(chat.updatedAt),
       preview: chat.lastMessage || "",
-      unread: 0,
+      unread: chat.unread?.[user?.uid] || 0,
+      otherId,
       online: false,
     };
   });
@@ -82,9 +84,12 @@ function MessagesPage() {
       );
     });
   }, [activeId, user]);
+    useEffect(() => {
+    if (activeId) markChatRead(activeId);
+  }, [activeId, messages.length]);
 
   function handleSend(text) {
-    if (activeId) sendMessage(activeId, text);
+    if (activeId && selected) sendMessage(activeId, text, selected.otherId);
   }
 
   return (
