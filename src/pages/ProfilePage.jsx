@@ -7,6 +7,7 @@ import PostCard from "../components/PostCard";
 import CreatePost from "../components/CreatePost";
 import { useAuth } from "../context/AuthContext";
 import EditProfileModal from "../components/EditProfileModal";
+import { updateProfileImage } from "../utils/profileImages";
 
 
 
@@ -26,6 +27,23 @@ function ProfilePage() {
   const { user } = useAuth();
   const [profile, setProfile] = useState({});
 const [showEdit, setShowEdit] = useState(false);
+
+const [uploading, setUploading] = useState("");
+
+async function handleImage(e, field) {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+
+  setUploading(field);
+  try {
+    await updateProfileImage(file, field);
+  } catch (err) {
+    console.error(err);
+    alert("Couldn't upload the image. Try again.");
+  }
+  setUploading("");
+}
 
 useEffect(() => {
   if (!user) return;
@@ -71,24 +89,58 @@ const following = [];
         <main className="grid items-start gap-6 text-[#0b1325] lg:grid-cols-[1fr_300px] dark:text-[#E9F1EC]">
           <div className="flex min-w-0 flex-col gap-5">
             <section className="overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white dark:border-[#1B2840] dark:bg-[#0b1325]">
-              <div className="h-[170px] bg-gradient-to-r from-[#A9CDBE] to-[#F7DA8E] dark:from-[#2F5A4A] dark:to-[#8A6A1F]" />
+              <div className="relative h-[170px] bg-gradient-to-r from-[#A9CDBE] to-[#F7DA8E] dark:from-[#2F5A4A] dark:to-[#8A6A1F]">
+  {profile.coverURL && (
+    <img src={profile.coverURL} alt="Cover" className="h-full w-full object-cover" />
+  )}
+  <label className="absolute right-4 top-4 cursor-pointer rounded-full bg-black/60 px-4 py-2 text-sm font-bold text-white hover:bg-black/75">
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e) => handleImage(e, "coverURL")}
+      className="hidden"
+    />
+    {uploading === "coverURL" ? "Uploading..." : "Change cover"}
+  </label>
+</div>
 
               <div className="px-6 pb-7 sm:px-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="relative -mt-[58px] h-[116px] w-[116px]">
-                    <div className="flex h-full w-full items-center justify-center rounded-full border-[6px] border-[#f2b53a] bg-[#0b1325] font-serif text-[40px] font-extrabold text-white ring-[5px] ring-white dark:ring-[#0b1325]">
-                      {initials}
-                    </div>
-                    <button
-                      type="button"
-                      aria-label="Add to your story"
-                      className="absolute -right-0.5 bottom-0.5 flex h-[38px] w-[38px] items-center justify-center rounded-full border-[3px] border-white bg-[#f2b53a] hover:brightness-95 dark:border-[#0b1325]"
-                    >
-                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                        <path d="M12 5v14M5 12h14" stroke="#0b1325" strokeWidth="3" strokeLinecap="round" fill="none" />
-                      </svg>
-                    </button>
-                  </div>
+                 
+                 
+                  
+            <div className="relative -mt-[58px] h-[116px] w-[116px]">
+  {profile.photoURL ? (
+    <img
+      src={profile.photoURL}
+      alt={name}
+      className="h-full w-full rounded-full border-[6px] border-[#f2b53a] object-cover ring-[5px] ring-white dark:ring-[#0b1325]"
+    />
+  ) : (
+    <div className="flex h-full w-full items-center justify-center rounded-full border-[6px] border-[#f2b53a] bg-[#0b1325] font-serif text-[40px] font-extrabold text-white ring-[5px] ring-white dark:ring-[#0b1325]">
+      {initials}
+    </div>
+  )}
+
+  <label
+    aria-label="Change profile picture"
+    className="absolute -right-0.5 bottom-0.5 flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-full border-[3px] border-white bg-[#f2b53a] font-bold text-[#0b1325] hover:brightness-95 dark:border-[#0b1325]"
+  >
+    <input
+      type="file"
+      accept="image/*"
+      onChange={(e) => handleImage(e, "photoURL")}
+      className="hidden"
+    />
+    {uploading === "photoURL" ? (
+      "..."
+    ) : (
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M12 5v14M5 12h14" stroke="#0b1325" strokeWidth="3" strokeLinecap="round" fill="none" />
+      </svg>
+    )}
+  </label>
+</div>
 
                   <div className="flex gap-2.5">
                    <button
