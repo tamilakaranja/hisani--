@@ -292,32 +292,44 @@ const initials = getInitials(name);
                 ))}
               </section>
             )}
-
             {tab === "following" && (
               <section className="rounded-[28px] border border-[#C4DACE] bg-white px-6 py-3 dark:border-[#1B2840] dark:bg-[#0b1325]">
-                <h2 className="py-3 font-serif text-xl font-bold">People and charities you follow</h2>
+                <h2 className="py-3 font-serif text-xl font-bold">
+                  {isOwn ? "People you follow" : `People ${name} follows`}
+                </h2>
+
+                {following.length === 0 && (
+                  <p className="py-4 text-[#3E4B5C] dark:text-[#9FB5AB]">
+                    Not following anyone yet.
+                  </p>
+                )}
+
                 {following.map((f) => (
-                  <div
+                  <Link
                     key={f.id}
+                    to={`/profile/${f.id}`}
                     className="flex items-center gap-3.5 border-t border-[#E3EEE8] py-4 dark:border-[#1B2840]"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] font-bold text-[#0b1325]">
-                      {f.initials}
-                    </div>
+                    {f.photoURL ? (
+                      <img
+                        src={f.photoURL}
+                        alt={f.name}
+                        className="h-12 w-12 shrink-0 rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] font-bold text-[#0b1325]">
+                        {getInitials(f.name)}
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1">
-                      <b>{f.name}</b>
-                      <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">{f.kind}</p>
+                      <b>{f.name || "Hisani member"}</b>
+                      {f.location && (
+                        <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">{f.location}</p>
+                      )}
                     </div>
-                    <button
-                      type="button"
-                      className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
-                    >
-                      Following
-                    </button>
-                  </div>
+                  </Link>
                 ))}
               </section>
-           
             )}
           </div>
         </main>
