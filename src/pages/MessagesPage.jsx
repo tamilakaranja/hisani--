@@ -2,7 +2,7 @@ import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import ConversationList from "../components/ConversationList";
 import ChatPanel from "../components/ChatPanel";
-import { auth } from "../firebase";
+import { auth, db } from "../firebase";
 import { sendMessage } from "../messageService";
 
 import { useState, useEffect } from "react";
@@ -32,21 +32,37 @@ const startingMessages = {
 function MessagesPage() {
 
      const [selectedId, setSelectedId] = useState(1);
-const [allMessages, setAllMessages] = useState(startingMessages);
+const [messages, setMessages] = useState([]);
   const selected = conversations.find((c) => c.id === selectedId);
+
+useEffect(() => {
+  const q = query(
+    collection(db, "conversations", String(selectedId), "messages"),
+    orderBy("createdAt")
+  );
+
+  const unsubscribe = onSnapshot(q, (snapshot) => {
+    const list = snapshot.docs.map((doc) => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        text: data.text,
+        from: data.senderId === auth.currentUser?.uid ? "me" : "them",
+      };
+    });
+    setMessages(list);
+  });
+
+  return unsubscribe;
+}, [selectedId]);
 
 
 function handleSend(text) {
-    const newMessage = { id: Date.now(), from: "me", text };
-    setAllMessages({
-      ...allMessages,
-      [selectedId]: [...allMessages[selectedId], newMessage],
-    });
-
-    if (auth.currentUser) {
-      sendMessage(String(selectedId), auth.currentUser.uid, text);
-    }
+  if (auth.currentUser) {
+    sendMessage(String(selectedId), auth.currentUser.uid, text);
   }
+}
+
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
       <AppTopBar />
