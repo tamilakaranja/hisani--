@@ -2,6 +2,8 @@ import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import ConversationList from "../components/ConversationList";
 import ChatPanel from "../components/ChatPanel";
+import { auth } from "../firebase";
+import { sendMessage } from "../messageService";
 
 import { useState } from "react";
 
