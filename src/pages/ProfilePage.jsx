@@ -59,7 +59,7 @@ useEffect(() => {
   return unsubscribe;
 }, [profileId]);
 
-const name = profile.name || user?.displayName || "Hisani member";
+const name = profile.name || (isOwn ? user?.displayName : "") || "Hisani member";
 const initials = getInitials(name);
 
 
@@ -92,7 +92,7 @@ const following = [];
       <div className="mx-auto grid max-w-[1180px] gap-6 px-4 py-6 md:grid-cols-[200px_1fr]">
         <AppSidebar />
 
-        <main className="grid items-start gap-6 text-[#0b1325] lg:grid-cols-[1fr_300px] dark:text-[#E9F1EC]">
+        <main className="text-[#0b1325] dark:text-[#E9F1EC]">
           <div className="flex min-w-0 flex-col gap-5">
             <section className="overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white dark:border-[#1B2840] dark:bg-[#0b1325]">
               <div className="relative h-[170px] bg-gradient-to-r from-[#A9CDBE] to-[#F7DA8E] dark:from-[#2F5A4A] dark:to-[#8A6A1F]">
@@ -265,40 +265,12 @@ const following = [];
                   </div>
                 ))}
               </section>
+           
             )}
           </div>
-
-          <aside className="flex flex-col gap-5">
-            <section className="rounded-[28px] bg-[#0b1325] p-6 text-white dark:border dark:border-[#1B2840]">
-              <p className="text-sm opacity-75">Your impact</p>
-              <h2 className="mt-1 font-serif text-5xl font-bold text-[#f2b53a]">40</h2>
-              <p>children reached in Kibera this term</p>
-              <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/20">
-                <div className="h-full w-[40%] bg-[#f2b53a]"></div>
-              </div>
-              <p className="mt-2 text-[13px] opacity-75">Next goal: 100 children</p>
-            </section>
-
-            <section className="rounded-[28px] border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
-              <h2 className="font-serif text-xl font-bold">Giving streak</h2>
-              <div className="mt-3.5 flex gap-2">
-                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                  <span
-                    key={n}
-                    className={`h-6 w-6 rounded-full ${
-                      n <= 5 ? "bg-[#f2b53a]" : "border-2 border-dashed border-[#8FB0A0]"
-                    }`}
-                  ></span>
-                ))}
-              </div>
-              <p className="mt-2.5 text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
-                5 weeks in a row. Give this week to keep it going.
-              </p>
-            </section>
-          </aside>
-                    </main>
+        </main>
       </div>
-
+      
       {showEdit && (
         <EditProfileModal
           profile={{ name, bio: profile.bio, location: profile.location }}
