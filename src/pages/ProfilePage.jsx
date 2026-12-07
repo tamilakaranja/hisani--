@@ -88,8 +88,6 @@ const initials = getInitials(name);
   }, [profileId]);
 
     useEffect(() => {
-    if (!user) return;
-      useEffect(() => {
     const ids = profile.following || [];
     if (ids.length === 0) {
       setFollowing([]);
@@ -107,10 +105,13 @@ const initials = getInitials(name);
     };
   }, [profile.following?.join(",")]);
 
+  useEffect(() => {
+    if (!user) return;
+
     return onSnapshot(doc(db, "users", user.uid), (snap) => {
       setMyFollowing(snap.data()?.following || []);
     });
-  }, [user]);
+  }, [user]); 
 
   const isFollowing = myFollowing.includes(profileId);
 
@@ -268,7 +269,13 @@ const initials = getInitials(name);
 
             {tab === "donations" && (
               <section className="rounded-[28px] border border-[#C4DACE] bg-white px-6 py-3 dark:border-[#1B2840] dark:bg-[#0b1325]">
-                <h2 className="py-3 font-serif text-xl font-bold">Your donations</h2>
+                <h2 className="py-3 font-serif text-xl font-bold">
+                  {isOwn ? "Your donations" : `${name}'s donations`}
+                </h2>
+
+                {donations.length === 0 && (
+                  <p className="py-4 text-[#3E4B5C] dark:text-[#9FB5AB]">No donations yet.</p>
+                )}
                 {donations.map((d) => (
                   <div
                     key={d.id}
