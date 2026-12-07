@@ -4,7 +4,25 @@ import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
 const MAX_CHARS = 500;
+const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
+async function uploadToCloudinary(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", UPLOAD_PRESET);
+
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+    { method: "POST", body: formData }
+  );
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data?.error?.message || "Image upload failed");
+  }
+  return data.secure_url;
+}
 function PhotoIcon() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -39,7 +57,7 @@ function CreatePost() {
   const user = auth.currentUser;
   const name = user?.displayName || user?.email?.split("@")[0] || "You";
   const initial = name.charAt(0).toUpperCase();
-  const canPost = text.trim() !== "" && !posting;
+  const canPost = (text.trim() !== "" || images.length > 0) && !posting;
 
   // Auto-grow the textarea as the person types
   useEffect(() => {
@@ -87,8 +105,15 @@ function CreatePost() {
     setPosting(true);
     try {
       const u = auth.currentUser;
+      // 1. Upload each image to Cloudinary, collect the URLs
+      const imageUrls = await Promise.all(
+        images.map(({ file }) => uploadToCloudinary(file))
+      );
+
+      // 2. Save the post with the image URLs
       await addDoc(collection(db, "posts"), {
         text: text.trim(),
+        imageUrls,
         authorId: u.uid,
         authorName: u.displayName || u.email.split("@")[0],
         likes: 0,
@@ -100,6 +125,9 @@ function CreatePost() {
       setText("");
       setImages([]);
       setShowEmoji(false);
+    } catch (err) {
+      console.error("Failed to post:", err);
+      alert("Couldn't post. Check the console for details.");
     } finally {
       setPosting(false);
     }

@@ -19,7 +19,28 @@ function PostCard({ post }) {
         </div>
       </div>
 
-      <p className="mt-4 text-[17px] text-[#0b1325] dark:text-[#E9F1EC]">{post.text}</p>
+    
+<p className="mt-4 text-[17px] text-[#0b1325] dark:text-[#E9F1EC]">{post.text}</p>
+
+{post.imageUrls?.length > 0 && (
+  <div
+    className={`mt-4 grid gap-2 overflow-hidden rounded-2xl ${
+      post.imageUrls.length === 1 ? "grid-cols-1" : "grid-cols-2"
+    }`}
+  >
+    {post.imageUrls.map((url) => (
+      <img
+        key={url}
+        src={url}
+        alt="Post attachment"
+        className={`w-full object-cover ${
+          post.imageUrls.length === 1 ? "max-h-[28rem]" : "aspect-square"
+        }`}
+      />
+    ))}
+  </div>
+)}
+
 
 {post.charityName && (
       <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-[#C4DACE] p-3.5 dark:border-[#1B2840]">
