@@ -51,7 +51,11 @@ function handleSend(text) {
               onSelect={setSelectedId}
             />
         
-            <p>Chat with {selected.name} goes here</p>
+          <ChatPanel
+              chat={selected}
+              messages={allMessages[selectedId]}
+              onSend={handleSend}
+            />
         
       </div>
       </main>
