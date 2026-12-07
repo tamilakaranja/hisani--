@@ -34,12 +34,18 @@ function MessagesPage() {
      const [selectedId, setSelectedId] = useState(1);
 const [allMessages, setAllMessages] = useState(startingMessages);
   const selected = conversations.find((c) => c.id === selectedId);
+
+
 function handleSend(text) {
     const newMessage = { id: Date.now(), from: "me", text };
     setAllMessages({
       ...allMessages,
       [selectedId]: [...allMessages[selectedId], newMessage],
     });
+
+    if (auth.currentUser) {
+      sendMessage(String(selectedId), auth.currentUser.uid, text);
+    }
   }
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
