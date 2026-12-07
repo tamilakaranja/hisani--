@@ -196,7 +196,7 @@ async function handleDelete() {
     )}
   </button>
 </div>
-       
+       {showComments && <CommentSection postId={post.id} />}
     </article>
   );
 }
