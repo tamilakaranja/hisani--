@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs, limit, query } from "firebase/firestore";
-import { db } from "../firebase";
+import { doc, getDoc } from "firebase/firestore";
 import { useAuth } from "../context/AuthContext";
 
 function getInitials(name = "") {
@@ -19,20 +19,27 @@ function StoriesRow() {
   const { user } = useAuth();
   const [people, setPeople] = useState([]);
 
-  useEffect(() => {
-    async function loadPeople() {
-      try {
-        const snapshot = await getDocs(query(collection(db, "users"), limit(15)));
-        const list = snapshot.docs
-          .map((doc) => ({ id: doc.id, ...doc.data() }))
-          .filter((person) => person.id !== user?.uid);
-        setPeople(list);
-      } catch (error) {
-        console.log(error);
-      }
+useEffect(() => {
+  async function loadFollowing() {
+    if (!user) return;
+    try {
+      const mine = await getDoc(doc(db, "users", user.uid));
+      const ids = mine.data()?.following || [];
+
+      const list = await Promise.all(
+        ids.map(async (id) => {
+          const snap = await getDoc(doc(db, "users", id));
+          return snap.exists() ? { id, ...snap.data() } : null;
+        })
+      );
+
+      setPeople(list.filter(Boolean));
+    } catch (error) {
+      console.log(error);
     }
-    loadPeople();
-  }, [user]);
+  }
+  loadFollowing();
+}, [user]);
 
   return (
     <section
