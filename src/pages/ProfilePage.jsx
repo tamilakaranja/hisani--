@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
+import { useAuth } from "../context/AuthContext";
 
 const startingPosts = [
   { id: 1, time: "2h", text: "Delivered school supplies to 40 children in Kibera today. Thank you all for the support.", pinned: true, image: true, likes: 24, comments: 6 },
@@ -21,7 +22,23 @@ const following = [
   { id: 5, initials: "DO", name: "Daniel Otieno", kind: "Supporter" },
 ];
 
+function getInitials(name = "") {
+  return (
+    name
+      .trim()
+      .split(" ")
+      .map((word) => word[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "?"
+  );
+}
+
 function ProfilePage() {
+  const { user } = useAuth();
+  const name = user?.displayName || "Hisani member";
+  const initials = getInitials(name);
+
   const [tab, setTab] = useState("posts");
   const [posts, setPosts] = useState(startingPosts);
   const [draft, setDraft] = useState("");
@@ -34,7 +51,7 @@ function ProfilePage() {
     setDraft("");
     setTab("posts");
   }
-  
+
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
       <AppTopBar />
@@ -44,8 +61,6 @@ function ProfilePage() {
 
         <main className="grid items-start gap-6 text-[#0b1325] lg:grid-cols-[1fr_300px] dark:text-[#E9F1EC]">
           <div className="flex min-w-0 flex-col gap-5">
-
-         
             <section className="overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white dark:border-[#1B2840] dark:bg-[#0b1325]">
               <div className="h-[170px] bg-gradient-to-r from-[#A9CDBE] to-[#F7DA8E] dark:from-[#2F5A4A] dark:to-[#8A6A1F]" />
 
@@ -53,7 +68,7 @@ function ProfilePage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="relative -mt-[58px] h-[116px] w-[116px]">
                     <div className="flex h-full w-full items-center justify-center rounded-full border-[6px] border-[#f2b53a] bg-[#0b1325] font-serif text-[40px] font-extrabold text-white ring-[5px] ring-white dark:ring-[#0b1325]">
-                      AW
+                      {initials}
                     </div>
                     <button
                       type="button"
@@ -82,17 +97,10 @@ function ProfilePage() {
                   </div>
                 </div>
 
-                <h1 className="mt-3 font-serif text-4xl font-bold">Amina Wanjiru</h1>
-                <p className="mt-1 text-[#3E4B5C] dark:text-[#9FB5AB]">Nairobi · Volunteer</p>
+                <h1 className="mt-3 font-serif text-4xl font-bold">{name}</h1>
                 <p className="mt-2 italic text-[#3E4B5C] dark:text-[#9FB5AB]">
                   Add a short bio so people know your story.
                 </p>
-
-                <div className="mt-3 flex flex-wrap gap-2 text-[13px] font-bold text-[#0b1325]">
-                  <span className="rounded-full bg-[#F7DA8E] px-3.5 py-1.5">Kibera Hero</span>
-                  <span className="rounded-full bg-[#E3DCFB] px-3.5 py-1.5">5-week giving streak</span>
-                  <span className="rounded-full bg-[#D3E5DC] px-3.5 py-1.5">Verified volunteer</span>
-                </div>
 
                 <div role="group" aria-label="Profile sections" className="mt-5 flex flex-wrap gap-7">
                   {[
@@ -116,16 +124,15 @@ function ProfilePage() {
                   ))}
                 </div>
               </div>
-            </section> 
+            </section>
 
-            
             <form
               onSubmit={handlePost}
               className="rounded-[28px] border border-[#C4DACE] bg-white p-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
             >
               <div className="flex items-center gap-3.5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
-                  AW
+                  {initials}
                 </div>
                 <input
                   type="text"
@@ -166,8 +173,7 @@ function ProfilePage() {
               </div>
             </form>
 
-
-                     {tab === "donations" && (
+            {tab === "donations" && (
               <section className="rounded-[28px] border border-[#C4DACE] bg-white px-6 py-3 dark:border-[#1B2840] dark:bg-[#0b1325]">
                 <h2 className="py-3 font-serif text-xl font-bold">Your donations</h2>
                 {donations.map((d) => (
@@ -219,11 +225,9 @@ function ProfilePage() {
                 ))}
               </section>
             )}
+          </div>
 
- 
-              </div>
-       
-                 <aside className="flex flex-col gap-5">
+          <aside className="flex flex-col gap-5">
             <section className="rounded-[28px] bg-[#0b1325] p-6 text-white dark:border dark:border-[#1B2840]">
               <p className="text-sm opacity-75">Your impact</p>
               <h2 className="mt-1 font-serif text-5xl font-bold text-[#f2b53a]">40</h2>
@@ -250,7 +254,7 @@ function ProfilePage() {
                 5 weeks in a row. Give this week to keep it going.
               </p>
             </section>
-          </aside>npm install firebase
+          </aside>
         </main>
       </div>
     </div>
