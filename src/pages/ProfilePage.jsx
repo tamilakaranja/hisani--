@@ -204,13 +204,13 @@ const following = [];
                 </div>
               </div>
             </section>
-<CreatePost />
+{isOwn && <CreatePost />}
 
 {tab === "posts" && (
   <>
     {posts.length === 0 && (
       <p className="rounded-3xl border border-[#C4DACE] bg-white p-10 text-center text-[#3E4B5C] dark:border-[#1B2840] dark:bg-[#0b1325] dark:text-[#9FB5AB]">
-        You haven't posted yet. Share your first update above.
+        {isOwn ? "You haven't posted yet. Share your first update above." : "No posts yet."}
       </p>
     )}
     {posts.map((post) => (
