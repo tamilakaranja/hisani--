@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { useUnreadCount } from "../utils/useUnreadCount";
 
 const links = [
   { to: "/home", label: "Home" },
@@ -10,6 +11,7 @@ const links = [
   { to: "/settings", label: "Settings" },
 ];
 function AppSidebar() {
+    const unread = useUnreadCount();
   return (
   <nav
   aria-label="Main"
@@ -26,6 +28,7 @@ function AppSidebar() {
           }
         >
           {link.label}
+          {link.to === "/messages" && unread > 0 && <span>{unread}</span>}
         </NavLink>
       ))}
     </nav>
