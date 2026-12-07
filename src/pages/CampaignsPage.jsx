@@ -2,6 +2,15 @@ import { useState } from "react";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CampaignTabs from "../components/CampaignTabs";
+import StatsStrip from "../components/StatsStrip";
+
+const campaigns = [
+  { id: 1, title: "Meals for families", charity: "Kijani Youth", raised: 170000, goal: 200000, daysLeft: 3, donors: 142 },
+  { id: 2, title: "Clean water for Turkana", charity: "Hope Springs", raised: 360000, goal: 500000, daysLeft: 8, donors: 214 },
+  { id: 3, title: "Tree planting in Kisumu", charity: "Kijani Youth", raised: 110000, goal: 200000, daysLeft: 14, donors: 96 },
+  { id: 4, title: "Books for Kibera", charity: "Mama's Hands Foundation", raised: 340000, goal: 500000, daysLeft: 21, donors: 305 },
+  { id: 5, title: "School feeding programme", charity: "Mama's Hands Foundation", raised: 200000, goal: 500000, daysLeft: 30, donors: 128 },
+];
 
 function CampaignsPage() {
   const [selectedTab, setSelectedTab] = useState("Active");
@@ -18,7 +27,7 @@ function CampaignsPage() {
 
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
-          <p>Showing: {selectedTab}</p>
+         <StatsStrip campaigns={campaigns} />  
         </main>
       </div>
     </div>
