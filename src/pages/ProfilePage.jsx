@@ -33,3 +33,13 @@ function ProfilePage() {
     setPosts([newPost, ...posts]);
     setDraft("");
   }
+  
+  return (
+    <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
+      <AppTopBar />
+
+      <div className="mx-auto grid max-w-[1180px] gap-6 px-4 py-6 md:grid-cols-[200px_1fr]">
+        <AppSidebar />
+
+        <main className="grid items-start gap-6 text-[#0b1325] lg:grid-cols-[1fr_300px] dark:text-[#E9F1EC]">
+          <div className="flex min-w-0 flex-col gap-5"></div>
