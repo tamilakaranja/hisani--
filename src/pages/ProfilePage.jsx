@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { collection, query, where, onSnapshot,doc } from "firebase/firestore";
 import { db } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import PostCard from "../components/PostCard";
 import CreatePost from "../components/CreatePost";
 import { useAuth } from "../context/AuthContext";
+import EditProfileModal from "../components/EditProfileModal";
 
 
 
@@ -23,8 +24,20 @@ function getInitials(name = "") {
 
 function ProfilePage() {
   const { user } = useAuth();
-  const name = user?.displayName || "Hisani member";
-  const initials = getInitials(name);
+  const [profile, setProfile] = useState({});
+const [showEdit, setShowEdit] = useState(false);
+
+useEffect(() => {
+  if (!user) return;
+  const unsubscribe = onSnapshot(doc(db, "users", user.uid), (snap) => {
+    setProfile(snap.data() || {});
+  });
+  return unsubscribe;
+}, [user]);
+
+const name = profile.name || user?.displayName || "Hisani member";
+const initials = getInitials(name);
+
 
   const [tab, setTab] = useState("posts");
  
@@ -78,12 +91,13 @@ const following = [];
                   </div>
 
                   <div className="flex gap-2.5">
-                    <button
-                      type="button"
-                      className="rounded-full border border-[#8FB0A0] px-5 py-3 text-sm font-bold hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
-                    >
-                      Edit profile
-                    </button>
+                   <button
+  type="button"
+  onClick={() => setShowEdit(true)}
+  className="rounded-full border border-[#8FB0A0] px-5 py-3 text-sm font-bold hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+>
+  Edit profile
+</button>
                     <button
                       type="button"
                       className="rounded-full bg-[#f2b53a] px-5 py-3 text-sm font-bold text-[#0b1325] hover:brightness-95"
@@ -94,9 +108,14 @@ const following = [];
                 </div>
 
                 <h1 className="mt-3 font-serif text-4xl font-bold">{name}</h1>
-                <p className="mt-2 italic text-[#3E4B5C] dark:text-[#9FB5AB]">
-                  Add a short bio so people know your story.
-                </p>
+                {profile.location && (
+  <p className="mt-1 text-[#3E4B5C] dark:text-[#9FB5AB]">{profile.location}</p>
+)}
+<p className="mt-2 text-[#3E4B5C] dark:text-[#9FB5AB]">
+  {profile.bio || (
+    <span className="italic">Add a short bio so people know your story.</span>
+  )}
+</p>
 
                 <div role="group" aria-label="Profile sections" className="mt-5 flex flex-wrap gap-7">
                   {[
@@ -218,10 +237,16 @@ const following = [];
               </p>
             </section>
           </aside>
-        </main>
+              </main>
       </div>
+
+      {showEdit && (
+        <EditProfileModal
+          profile={{ name, bio: profile.bio, location: profile.location }}
+          onClose={() => setShowEdit(false)}
+        />
+      )}
     </div>
   );
 }
-
 export default ProfilePage;
