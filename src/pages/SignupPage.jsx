@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { auth, db } from "../firebase";
 import logo from "../assets/logo.png";
-
-const API_URL = import.meta.env.VITE_APPS_SCRIPT_URL;
 
 
 function SignupPage() {
@@ -29,25 +30,35 @@ function SignupPage() {
     setMessage("");
 
     try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "signup", name, email, password }),
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+
+      await updateProfile(result.user, { displayName: name });
+
+      await setDoc(doc(db, "users", result.user.uid), {
+        name,
+        email,
+        createdAt: serverTimestamp(),
       });
-      const result = await res.json();
 
-      setIsError(!result.success);
-      setMessage(result.message);
-
-      if (result.success) {
-        setTimeout(() => navigate("/login"), 1500);
-      }
+      setIsError(false);
+      setMessage("Account created! Redirecting...");
+      setTimeout(() => navigate("/home"), 1000);
     } catch (error) {
       setIsError(true);
-      setMessage("Something went wrong. Please try again.");
+      if (error.code === "auth/email-already-in-use") {
+        setMessage("This email is already registered");
+      } else if (error.code === "auth/weak-password") {
+        setMessage("Password must be at least 6 characters");
+      } else if (error.code === "auth/invalid-email") {
+        setMessage("Please enter a valid email");
+      } else {
+        setMessage("Something went wrong. Please try again.");
+      }
     }
 
     setLoading(false);
   }
+
   return (
     <main className="min-h-screen bg-[#0f3728] flex items-center justify-center px-4 py-10">
       <section className="w-full max-w-md bg-white rounded-2xl p-8 shadow-lg">
@@ -61,7 +72,7 @@ function SignupPage() {
           Join Hisani and start giving to causes you care about.
         </p>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
             <label htmlFor="name" className="block text-sm text-[#0b1325] mb-1">
               Full name
@@ -114,19 +125,19 @@ function SignupPage() {
             />
           </div>
 
-  {message && (
-  <p className={`text-sm ${isError ? "text-red-600" : "text-green-700"}`}>
-    {message}
-  </p>
-)}
+          {message && (
+            <p className={`text-sm ${isError ? "text-red-600" : "text-green-700"}`}>
+              {message}
+            </p>
+          )}
 
-<button
-  type="submit"
-  disabled={loading}
-  className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition disabled:opacity-50"
->
-  {loading ? "Creating account..." : "Sign up"}
-</button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-lg bg-[#f2b53a] py-3 font-semibold text-[#0b1325] hover:opacity-90 transition disabled:opacity-50"
+          >
+            {loading ? "Creating account..." : "Sign up"}
+          </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-[#0b1325]/70">
@@ -141,3 +152,4 @@ function SignupPage() {
 }
 
 export default SignupPage;
+
