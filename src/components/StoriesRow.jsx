@@ -13,6 +13,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
+
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 const DAY = 24 * 60 * 60 * 1000;
@@ -31,6 +32,7 @@ async function uploadToCloudinary(file) {
   if (!res.ok) throw new Error(data?.error?.message || "Image upload failed");
   return data.secure_url;
 }
+
 function getInitials(name = "") {
   return (
     name
@@ -94,62 +96,65 @@ function StoriesRow() {
       cancelled = true;
     };
   }, [idsKey]);
+
   useEffect(() => {
-  if (!idsKey) return;
+    if (!idsKey) return;
 
-  const q = query(
-    collection(db, "stories"),
-    where("authorId", "in", idsKey.split(","))
-  );
+    const q = query(
+      collection(db, "stories"),
+      where("authorId", "in", idsKey.split(","))
+    );
 
-  return onSnapshot(
-    q,
-    (snapshot) => {
-      setStories(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
-    },
-    (error) => console.error("Stories error:", error)
-  );
-}, [idsKey]);
+    return onSnapshot(
+      q,
+      (snapshot) => {
+        setStories(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+      },
+      (error) => console.error("Stories error:", error)
+    );
+  }, [idsKey]);
 
-const storiesByAuthor = useMemo(() => {
-  const cutoff = Date.now() - DAY;
-  const groups = {};
+  const storiesByAuthor = useMemo(() => {
+    const cutoff = Date.now() - DAY;
+    const groups = {};
 
-  stories
-    .filter((s) => (s.createdAt?.toMillis() ?? Date.now()) > cutoff)
-    .sort(
-      (a, b) =>
-        (a.createdAt?.toMillis() ?? Date.now()) -
-        (b.createdAt?.toMillis() ?? Date.now())
-    )
-    .forEach((s) => {
-      (groups[s.authorId] ||= []).push(s);
-    });
+    stories
+      .filter((s) => (s.createdAt?.toMillis() ?? Date.now()) > cutoff)
+      .sort(
+        (a, b) =>
+          (a.createdAt?.toMillis() ?? Date.now()) -
+          (b.createdAt?.toMillis() ?? Date.now())
+      )
+      .forEach((s) => {
+        (groups[s.authorId] ||= []).push(s);
+      });
 
-  return groups;
-}, [stories]);
-async function handleAddStory(e) {
-  const file = e.target.files[0];
-  e.target.value = "";
-  if (!file || !user) return;
+    return groups;
+  }, [stories]);
 
-  setUploading(true);
-  try {
-    const imageUrl = await uploadToCloudinary(file);
-    await addDoc(collection(db, "stories"), {
-      authorId: user.uid,
-      authorName: user.displayName || user.email.split("@")[0],
-      imageUrl,
-      createdAt: serverTimestamp(),
-      expiresAt: Timestamp.fromMillis(Date.now() + DAY),
-    });
-  } catch (err) {
-    console.error("Failed to add story:", err);
-    alert("Couldn't add your story. Check the console for details.");
-  } finally {
-    setUploading(false);
+  async function handleAddStory(e) {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file || !user) return;
+
+    setUploading(true);
+    try {
+      const imageUrl = await uploadToCloudinary(file);
+      await addDoc(collection(db, "stories"), {
+        authorId: user.uid,
+        authorName: user.displayName || user.email.split("@")[0],
+        imageUrl,
+        createdAt: serverTimestamp(),
+        expiresAt: Timestamp.fromMillis(Date.now() + DAY),
+      });
+    } catch (err) {
+      console.error("Failed to add story:", err);
+      alert("Couldn't add your story. Check the console for details.");
+    } finally {
+      setUploading(false);
+    }
   }
-}
+
   if (!user) return null;
 
   const me = profiles[user.uid] || {
@@ -159,20 +164,19 @@ async function handleAddStory(e) {
 
   const myStories = storiesByAuthor[user.uid] || [];
 
-const people = followingIds
-  .map((id) => profiles[id])
-  .filter(Boolean)
-  .sort(
-    (a, b) =>
-      (storiesByAuthor[b.id]?.length ? 1 : 0) -
-      (storiesByAuthor[a.id]?.length ? 1 : 0)
-  );
+  const people = followingIds
+    .map((id) => profiles[id])
+    .filter(Boolean)
+    .sort(
+      (a, b) =>
+        (storiesByAuthor[b.id]?.length ? 1 : 0) -
+        (storiesByAuthor[a.id]?.length ? 1 : 0)
+    );
 
   return (
     <section
       aria-label="Stories"
       className="flex gap-6 overflow-x-auto rounded-3xl border border-[#C4DACE] bg-white px-6 py-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
-  
     >
       <div className="relative w-[84px] shrink-0 text-center">
         <div
@@ -226,15 +230,15 @@ const people = followingIds
           onClick={() => navigate(`/profile/${person.id}`)}
           className="w-[84px] shrink-0 text-center"
         >
-         <div
-  className={`mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] p-[3px] ${
-    storiesByAuthor[person.id]?.length
-      ? "border-[#f2b53a]"
-      : "border-[#C4DACE] dark:border-[#2A3A55]"
-  }`}
->
-  <Avatar person={person} />
-</div>
+          <div
+            className={`mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] p-[3px] ${
+              storiesByAuthor[person.id]?.length
+                ? "border-[#f2b53a]"
+                : "border-[#C4DACE] dark:border-[#2A3A55]"
+            }`}
+          >
+            <Avatar person={person} />
+          </div>
           <span className="block truncate text-[13px] text-[#3E4B5C] dark:text-[#9FB5AB]">
             {person.name || "Member"}
           </span>
