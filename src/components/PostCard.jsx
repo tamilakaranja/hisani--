@@ -2,9 +2,12 @@
 
 import { useAuth } from "../context/AuthContext";
 import { deletePost } from "../utils/posts";
+import { useState } from "react";
+import CommentSection from "./CommentSection";
 
 function PostCard({ post }) {
  const percent = post.goal ? Math.round((post.raised / post.goal) * 100) : 0;
+ const [showComments, setShowComments] = useState(false);
 const { user } = useAuth();
 const isMine = user && post.authorId === user.uid;
 
@@ -103,6 +106,7 @@ async function handleDelete() {
         </button>
         <button
           type="button"
+           onClick={() => setShowComments(!showComments)}
           className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
         >
           Comment {post.comments || 0}
@@ -120,6 +124,7 @@ async function handleDelete() {
           Share
         </button>
       </div>
+            {showComments && <CommentSection postId={post.id} />}
     </article>
   );
 }
