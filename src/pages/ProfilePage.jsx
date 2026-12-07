@@ -43,3 +43,76 @@ function ProfilePage() {
 
         <main className="grid items-start gap-6 text-[#0b1325] lg:grid-cols-[1fr_300px] dark:text-[#E9F1EC]">
           <div className="flex min-w-0 flex-col gap-5"></div>
+
+         
+            <section className="overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white dark:border-[#1B2840] dark:bg-[#0b1325]">
+              <div className="h-[170px] bg-gradient-to-r from-[#A9CDBE] to-[#F7DA8E] dark:from-[#2F5A4A] dark:to-[#8A6A1F]" />
+
+              <div className="px-6 pb-7 sm:px-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative -mt-[58px] h-[116px] w-[116px]">
+                    <div className="flex h-full w-full items-center justify-center rounded-full border-[6px] border-[#f2b53a] bg-[#0b1325] font-serif text-[40px] font-extrabold text-white ring-[5px] ring-white dark:ring-[#0b1325]">
+                      AW
+                    </div>
+                    <button
+                      type="button"
+                      aria-label="Add to your story"
+                      className="absolute -right-0.5 bottom-0.5 flex h-[38px] w-[38px] items-center justify-center rounded-full border-[3px] border-white bg-[#f2b53a] hover:brightness-95 dark:border-[#0b1325]"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" stroke="#0b1325" strokeWidth="3" strokeLinecap="round" fill="none" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div className="flex gap-2.5">
+                    <button
+                      type="button"
+                      className="rounded-full border border-[#8FB0A0] px-5 py-3 text-sm font-bold hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                    >
+                      Edit profile
+                    </button>
+                    <button
+                      type="button"
+                      className="rounded-full bg-[#f2b53a] px-5 py-3 text-sm font-bold text-[#0b1325] hover:brightness-95"
+                    >
+                      Share profile
+                    </button>
+                  </div>
+                </div>
+
+                <h1 className="mt-3 font-serif text-4xl font-bold">Amina Wanjiru</h1>
+                <p className="mt-1 text-[#3E4B5C] dark:text-[#9FB5AB]">Nairobi · Volunteer</p>
+                <p className="mt-2 italic text-[#3E4B5C] dark:text-[#9FB5AB]">
+                  Add a short bio so people know your story.
+                </p>
+
+                <div className="mt-3 flex flex-wrap gap-2 text-[13px] font-bold text-[#0b1325]">
+                  <span className="rounded-full bg-[#F7DA8E] px-3.5 py-1.5">Kibera Hero</span>
+                  <span className="rounded-full bg-[#E3DCFB] px-3.5 py-1.5">5-week giving streak</span>
+                  <span className="rounded-full bg-[#D3E5DC] px-3.5 py-1.5">Verified volunteer</span>
+                </div>
+
+                <div role="group" aria-label="Profile sections" className="mt-5 flex flex-wrap gap-7">
+                  {[
+                    { key: "posts", label: "Posts", count: posts.length },
+                    { key: "donations", label: "Donations", count: donations.length },
+                    { key: "following", label: "Following", count: following.length },
+                  ].map((t) => (
+                    <button
+                      key={t.key}
+                      type="button"
+                      aria-pressed={tab === t.key}
+                      onClick={() => setTab(t.key)}
+                      className={`py-1 text-base ${
+                        tab === t.key
+                          ? "underline decoration-[#f2b53a] decoration-2 underline-offset-[7px]"
+                          : ""
+                      }`}
+                    >
+                      <b>{t.count}</b> {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section> 
