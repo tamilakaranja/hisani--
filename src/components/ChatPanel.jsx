@@ -47,3 +47,25 @@ function ChatPanel({ chat, messages, onSend }) {
           </button>
         )}
       </header>
+
+      
+      {chat.campaign && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 bg-[#F7DA8E] px-5 py-3 text-[#0b1325]">
+          <b>{chat.campaign.name}</b>
+          <div className="h-2 w-24 overflow-hidden rounded-full bg-white/60">
+            <div
+              className="h-full bg-[#0b1325]"
+              style={{ width: `${chat.campaign.percent}%` }}
+            />
+          </div>
+          <span className="flex-1 text-sm">
+            {chat.campaign.percent}% · KES {chat.campaign.raised} of {chat.campaign.goal}
+          </span>
+          <button
+            type="button"
+            className="rounded-full bg-[#f2b53a] px-6 py-2 text-sm font-bold hover:brightness-95"
+          >
+            Donate
+          </button>
+        </div>
+      )}
