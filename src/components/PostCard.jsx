@@ -1,27 +1,46 @@
 
 
-
+import { useAuth } from "../context/AuthContext";
+import { deletePost } from "../utils/posts";
 
 function PostCard({ post }) {
  const percent = post.goal ? Math.round((post.raised / post.goal) * 100) : 0;
+const { user } = useAuth();
+const isMine = user && post.authorId === user.uid;
 
+async function handleDelete() {
+  if (!window.confirm("Delete this post?")) return;
+  try {
+    await deletePost(post.id);
+  } catch (error) {
+    console.error(error);
+    alert("Couldn't delete the post. Try again.");
+  }
+}
   return (
        <article className="mt-5 rounded-3xl border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
-      <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
-        {post.authorName?.slice(0, 2).toUpperCase()}
-        </div>
-        <div>
-          <b className="text-[#0b1325] dark:text-[#E9F1EC]">{post.authorName}</b>
-          <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
-          {post.createdAt?.toDate().toLocaleDateString()}
-          </p>
-        </div>
-      </div>
+   <div className="flex items-center gap-3.5">
+  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
+    {post.authorName?.slice(0, 2).toUpperCase()}
+  </div>
 
-    
-<p className="mt-4 text-[17px] text-[#0b1325] dark:text-[#E9F1EC]">{post.text}</p>
+  <div className="min-w-0 flex-1">
+    <b className="text-[#0b1325] dark:text-[#E9F1EC]">{post.authorName}</b>
+    <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
+      {post.createdAt?.toDate().toLocaleDateString()}
+    </p>
+  </div>
 
+  {isMine && (
+    <button
+      type="button"
+      onClick={handleDelete}
+      className="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
+    >
+      Delete
+    </button>
+  )}
+</div> 
 {post.imageUrls?.length > 0 && (
   <div
     className={`mt-4 grid gap-2 overflow-hidden rounded-2xl ${

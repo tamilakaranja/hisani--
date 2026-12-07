@@ -1,26 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { db } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
+import PostCard from "../components/PostCard";
+import CreatePost from "../components/CreatePost";
 import { useAuth } from "../context/AuthContext";
 
-const startingPosts = [
-  { id: 1, time: "2h", text: "Delivered school supplies to 40 children in Kibera today. Thank you all for the support.", pinned: true, image: true, likes: 24, comments: 6 },
-  { id: 2, time: "Yesterday", type: "donation", title: "You donated KES 5,000", detail: "School feeding programme · Receipt sent" },
-];
 
-const donations = [
-  { id: 1, who: "Mama's Hands Foundation", what: "School feeding programme", amount: "KES 5,000", when: "Yesterday" },
-  { id: 2, who: "Hope Springs", what: "Clean water for Turkana", amount: "KES 2,000", when: "Last week" },
-  { id: 3, who: "Kijani Youth", what: "Tree planting day", amount: "KES 1,000", when: "2 weeks ago" },
-];
-
-const following = [
-  { id: 1, initials: "MH", name: "Mama's Hands Foundation", kind: "Charity" },
-  { id: 2, initials: "HS", name: "Hope Springs", kind: "Charity" },
-  { id: 3, initials: "KJ", name: "Kijani Youth", kind: "Charity" },
-  { id: 4, initials: "JK", name: "Joy Kamau", kind: "Supporter" },
-  { id: 5, initials: "DO", name: "Daniel Otieno", kind: "Supporter" },
-];
 
 function getInitials(name = "") {
   return (
@@ -40,17 +27,26 @@ function ProfilePage() {
   const initials = getInitials(name);
 
   const [tab, setTab] = useState("posts");
-  const [posts, setPosts] = useState(startingPosts);
-  const [draft, setDraft] = useState("");
+ 
+  const [posts, setPosts] = useState([]);
+  const donations = [];
+const following = [];
 
-  function handlePost(e) {
-    e.preventDefault();
-    if (draft.trim() === "") return;
-    const newPost = { id: Date.now(), time: "Just now", text: draft.trim(), likes: 0, comments: 0 };
-    setPosts([newPost, ...posts]);
-    setDraft("");
-    setTab("posts");
-  }
+  useEffect(() => {
+    if (!user) return;
+
+    const q = query(collection(db, "posts"), where("authorId", "==", user.uid));
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const time = (p) => p.createdAt?.seconds ?? Date.now() / 1000;
+      const list = snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => time(b) - time(a));
+      setPosts(list);
+    });
+
+    return unsubscribe;
+  }, [user]);
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
@@ -125,53 +121,20 @@ function ProfilePage() {
                 </div>
               </div>
             </section>
+<CreatePost />
 
-            <form
-              onSubmit={handlePost}
-              className="rounded-[28px] border border-[#C4DACE] bg-white p-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
-                  {initials}
-                </div>
-                <input
-                  type="text"
-                  aria-label="Write a post"
-                  placeholder="Share an update from the field..."
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  className="min-w-0 flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC]"
-                />
-              </div>
-
-              <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
-                >
-                  Add photo
-                </button>
-                <button
-                  type="button"
-                  className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
-                >
-                  Tag a campaign
-                </button>
-                <button
-                  type="button"
-                  className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
-                >
-                  Feeling grateful
-                </button>
-                <span className="flex-1" />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[#f2b53a] px-6 py-2.5 text-sm font-bold text-[#0b1325] hover:brightness-95"
-                >
-                  Post
-                </button>
-              </div>
-            </form>
+{tab === "posts" && (
+  <>
+    {posts.length === 0 && (
+      <p className="rounded-3xl border border-[#C4DACE] bg-white p-10 text-center text-[#3E4B5C] dark:border-[#1B2840] dark:bg-[#0b1325] dark:text-[#9FB5AB]">
+        You haven't posted yet. Share your first update above.
+      </p>
+    )}
+    {posts.map((post) => (
+      <PostCard key={post.id} post={post} />
+    ))}
+  </>
+)}
 
             {tab === "donations" && (
               <section className="rounded-[28px] border border-[#C4DACE] bg-white px-6 py-3 dark:border-[#1B2840] dark:bg-[#0b1325]">
