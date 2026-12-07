@@ -135,134 +135,68 @@ async function handleDelete() {
         </button>
       </div>
       )}
+<div className="mt-3 flex items-center gap-2 border-t border-[#C4DACE] pt-2 dark:border-[#1B2840]">
+  <button
+    type="button"
+    onClick={handleLike}
+    aria-label="Like"
+    className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition hover:bg-red-500/10 ${
+      liked ? "text-red-500" : "text-[#3E4B5C] dark:text-[#9FB5AB]"
+    }`}
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+    {post.likedBy?.length || 0}
+  </button>
 
-         <div className="mt-2 flex gap-6">
-                <button
-          type="button"
-          onClick={handleLike}
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          Like {post.likedBy?.length || 0}
-        </button>
-        <button
-          type="button"
-           onClick={() => setShowComments(!showComments)}
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          Comment {post.comments || 0}
-        </button>
-                <button
-          type="button"
-          onClick={handleRepost}
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          Repost {post.repostedBy?.length || 0}
-        </button>
-              <button
-          type="button"
-          onClick={handleShare}
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          {copied ? "Link copied" : "Share"}
-        </button>
-      </div>
-                  <div className="mt-2 flex gap-6">
-        <button
-          type="button"
-          onClick={handleLike}
-          aria-label="Like"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill={liked ? "currentColor" : "none"}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-          </svg>
-          {post.likedBy?.length || 0}
-        </button>
+  <button
+    type="button"
+    onClick={() => setShowComments(!showComments)}
+    aria-label="Comment"
+    className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-[#3E4B5C] transition hover:bg-[#f2b53a]/15 dark:text-[#9FB5AB]"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </svg>
+    {post.comments || 0}
+  </button>
 
-        <button
-          type="button"
-          onClick={() => setShowComments(!showComments)}
-          aria-label="Comment"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-          </svg>
-          {post.comments || 0}
-        </button>
+  <button
+    type="button"
+    onClick={handleRepost}
+    aria-label="Repost"
+    className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-sm transition hover:bg-green-500/10 ${
+      reposted ? "text-green-600" : "text-[#3E4B5C] dark:text-[#9FB5AB]"
+    }`}
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m17 2 4 4-4 4" />
+      <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+      <path d="m7 22-4-4 4-4" />
+      <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+    </svg>
+    {post.repostedBy?.length || 0}
+  </button>
 
-        <button
-          type="button"
-          onClick={handleRepost}
-          aria-label="Repost"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m17 2 4 4-4 4" />
-            <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-            <path d="m7 22-4-4 4-4" />
-            <path d="M21 13v1a4 4 0 0 1-4 4H3" />
-          </svg>
-          {post.repostedBy?.length || 0}
-        </button>
-
-        <button
-          type="button"
-          onClick={handleShare}
-          aria-label="Share"
-          className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
-        >
-          {copied ? (
-            "Link copied"
-          ) : (
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2v13" />
-              <path d="m16 6-4-4-4 4" />
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-            </svg>
-          )}
-        </button>
-      </div>
+  <button
+    type="button"
+    onClick={handleShare}
+    aria-label="Share"
+    className="flex items-center gap-1.5 rounded-full px-3 py-2 text-sm text-[#3E4B5C] transition hover:bg-[#f2b53a]/15 dark:text-[#9FB5AB]"
+  >
+    {copied ? (
+      "Link copied"
+    ) : (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 2v13" />
+        <path d="m16 6-4-4-4 4" />
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+      </svg>
+    )}
+  </button>
+</div>
+       
     </article>
   );
 }
