@@ -4,6 +4,8 @@ import AppSidebar from "../components/AppSidebar";
 import ConversationList from "../components/ConversationList";
 import ChatPanel from "../components/ChatPanel";
 import { useAuth } from "../context/AuthContext";
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "../firebase";
 import {
   subscribeToChats,
   subscribeToMessages,
@@ -35,18 +37,38 @@ function MessagesPage() {
   const [chats, setChats] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [messages, setMessages] = useState([]);
+  const [profiles, setProfiles] = useState({});
 
   // Live list of my chats
   useEffect(() => {
     if (!user) return;
     return subscribeToChats(user.uid, setChats);
   }, [user]);
+// Live profile (name + photo) of the person on the other side of each chat
+const otherIdsKey = chats
+  .map((c) => c.members.find((m) => m !== user?.uid))
+  .filter(Boolean)
+  .join(",");
 
+useEffect(() => {
+  if (!otherIdsKey) return;
+
+  const unsubs = otherIdsKey.split(",").map((id) =>
+    onSnapshot(doc(db, "users", id), (snap) => {
+      setProfiles((prev) => ({ ...prev, [id]: snap.data() || {} }));
+    })
+  );
+
+  return () => unsubs.forEach((unsub) => unsub());
+}, [otherIdsKey]);
   // Turn each chat into the shape ConversationList expects
   const conversations = chats.map((chat) => {
     const otherId = chat.members.find((m) => m !== user?.uid);
-    const otherName = chat.memberNames?.[otherId] || "Hisani member";
-    return {
+  const profile = profiles[otherId];
+const otherName =
+  profile?.name || chat.memberNames?.[otherId] || "Hisani member";
+return {
+  photoURL: profile?.photoURL || "",
       id: chat.id,
       initials: getInitials(otherName),
       name: otherName,
