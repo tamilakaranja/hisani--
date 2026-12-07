@@ -11,10 +11,10 @@ const links = [
 ];
 function AppSidebar() {
   return (
-    <nav
-      aria-label="Main"
-      className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible"
-    >
+  <nav
+  aria-label="Main"
+  className="flex gap-1 overflow-x-auto md:sticky md:top-6 md:flex-col md:self-start md:overflow-visible"
+>
       {links.map((link) => (
         <NavLink
           key={link.to}
