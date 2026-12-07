@@ -25,6 +25,7 @@ export default function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/campaigns" element={<CampaignsPage />} />
+        
 
 
       </Routes>

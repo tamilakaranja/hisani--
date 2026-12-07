@@ -3,6 +3,7 @@ import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CampaignTabs from "../components/CampaignTabs";
 import StatsStrip from "../components/StatsStrip";
+import AlmostThereBanner from "../components/AlmostThereBanner";
 
 const campaigns = [
   { id: 1, title: "Meals for families", charity: "Kijani Youth", raised: 170000, goal: 200000, daysLeft: 3, donors: 142 },
@@ -28,6 +29,7 @@ function CampaignsPage() {
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
          <StatsStrip campaigns={campaigns} />  
+         <AlmostThereBanner campaigns={campaigns} />
         </main>
       </div>
     </div>
