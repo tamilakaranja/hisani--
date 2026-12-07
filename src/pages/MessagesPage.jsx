@@ -1,67 +1,91 @@
+import { useState, useEffect } from "react";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import ConversationList from "../components/ConversationList";
 import ChatPanel from "../components/ChatPanel";
-import { auth, db } from "../firebase";
-import { sendMessage } from "../messageService";
+import { useAuth } from "../context/AuthContext";
+import {
+  subscribeToChats,
+  subscribeToMessages,
+  sendMessage,
+} from "../utils/messages";
 
-import { useState, useEffect } from "react";
-import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
+function getInitials(name = "") {
+  return (
+    name
+      .trim()
+      .split(" ")
+      .map((word) => word[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "?"
+  );
+}
 
-
-const conversations = [
-  { id: 1, initials: "MH", name: "Mama's Hands", group: "Charities", time: "10:24", preview: "Yes, we will post it this week.", unread: 2, online: true },
-  { id: 2, initials: "HS", name: "Hope Springs", group: "Charities", time: "9:02", preview: "New progress report is up", unread: 1, online: true },
-  { id: 3, initials: "KJ", name: "Kijani Youth", group: "Charities", time: "Mon", preview: "Join our planting day", unread: 0, online: false },
-  { id: 4, initials: "AW", name: "Amina Wanjiru", group: "Supporters", time: "Sun", preview: "See you in Kibera", unread: 0, online: false },
-];
-
-
-const startingMessages = {
-  1: [
-    { id: 1, from: "them", text: "Thank you for supporting our school campaign. Your gift fed 40 children this week." },
-    { id: 2, from: "me", text: "Happy to help. Can I see the progress report?" },
-    { id: 3, type: "donation", title: "You donated KES 5,000", detail: "School feeding programme · Receipt sent" },
-    { id: 4, from: "them", text: "Yes, we will post it this week." },
-  ],
-  2: [{ id: 1, from: "them", text: "New progress report is up" }],
-  3: [{ id: 1, from: "them", text: "Join our planting day" }],
-  4: [{ id: 1, from: "them", text: "See you in Kibera" }],
-};
+function formatTime(timestamp) {
+  if (!timestamp) return "";
+  return timestamp
+    .toDate()
+    .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
 
 function MessagesPage() {
+  const { user } = useAuth();
+  const [chats, setChats] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [messages, setMessages] = useState([]);
 
-     const [selectedId, setSelectedId] = useState(1);
-const [messages, setMessages] = useState([]);
-  const selected = conversations.find((c) => c.id === selectedId);
+  // Live list of my chats
+  useEffect(() => {
+    if (!user) return;
+    return subscribeToChats(user.uid, setChats);
+  }, [user]);
 
-useEffect(() => {
-  const q = query(
-    collection(db, "conversations", String(selectedId), "messages"),
-    orderBy("createdAt")
-  );
-
-  const unsubscribe = onSnapshot(q, (snapshot) => {
-    const list = snapshot.docs.map((doc) => {
-      const data = doc.data();
-      return {
-        id: doc.id,
-        text: data.text,
-        from: data.senderId === auth.currentUser?.uid ? "me" : "them",
-      };
-    });
-    setMessages(list);
+  // Turn each chat into the shape ConversationList expects
+  const conversations = chats.map((chat) => {
+    const otherId = chat.members.find((m) => m !== user?.uid);
+    const otherName = chat.memberNames?.[otherId] || "Hisani member";
+    return {
+      id: chat.id,
+      initials: getInitials(otherName),
+      name: otherName,
+      group: "Supporters",
+      time: formatTime(chat.updatedAt),
+      preview: chat.lastMessage || "",
+      unread: 0,
+      online: false,
+    };
   });
 
-  return unsubscribe;
-}, [selectedId]);
+  const activeId = selectedId ?? conversations[0]?.id;
+  const selected = conversations.find((c) => c.id === activeId);
 
+  // Live messages for the open chat
+  useEffect(() => {
+    if (!activeId) return;
+    return subscribeToMessages(activeId, (list) => {
+      setMessages(
+        list.map((m) =>
+          m.type === "profile"
+            ? {
+                id: m.id,
+                type: "donation",
+                title: "Profile shared",
+                detail: `${m.sharedProfileName}'s profile`,
+              }
+            : {
+                id: m.id,
+                text: m.text,
+                from: m.senderId === user?.uid ? "me" : "them",
+              }
+        )
+      );
+    });
+  }, [activeId, user]);
 
-function handleSend(text) {
-  if (auth.currentUser) {
-    sendMessage(String(selectedId), auth.currentUser.uid, text);
+  function handleSend(text) {
+    if (activeId) sendMessage(activeId, text);
   }
-}
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
@@ -71,24 +95,29 @@ function handleSend(text) {
         <AppSidebar />
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
-    <h1 className="mb-4 text-4xl font-bold">Messages</h1>
+          <h1 className="mb-4 text-4xl font-bold">Messages</h1>
 
-         <div className="grid overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white md:h-[760px] md:grid-cols-[320px_1fr] dark:border-[#1B2840] dark:bg-[#0b1325]">
-  <ConversationList
-              conversations={conversations}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-            />
-        
-          <ChatPanel
-              chat={selected}
-              messages={messages}
-              onSend={handleSend}
-            />
-        
+          {conversations.length === 0 ? (
+            <p className="rounded-[28px] border border-[#C4DACE] bg-white p-10 text-center text-[#3E4B5C] dark:border-[#1B2840] dark:bg-[#0b1325] dark:text-[#9FB5AB]">
+              No messages yet. Share a profile to start a conversation.
+            </p>
+          ) : (
+            <div className="grid overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white md:h-[760px] md:grid-cols-[320px_1fr] dark:border-[#1B2840] dark:bg-[#0b1325]">
+              <ConversationList
+                conversations={conversations}
+                selectedId={activeId}
+                onSelect={setSelectedId}
+              />
+
+              <ChatPanel
+                chat={selected}
+                messages={messages}
+                onSend={handleSend}
+              />
+            </div>
+          )}
+        </main>
       </div>
-      </main>
-    </div>
     </div>
   );
 }

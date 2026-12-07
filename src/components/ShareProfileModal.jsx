@@ -56,9 +56,9 @@ function ShareProfileModal({ profile, onClose }) {
   }
 
   return (
-    <div>
-      <div>
-        <h2>Share profile</h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
+      <div className="w-full max-w-md rounded-3xl border border-[#C4DACE] bg-white p-6 text-[#0b1325] dark:border-[#1B2840] dark:bg-[#0b1325] dark:text-[#E9F1EC]">
+        <h2 className="font-serif text-2xl font-bold">Share profile</h2>
 
         <input
           type="text"
@@ -66,19 +66,30 @@ function ShareProfileModal({ profile, onClose }) {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search for an account"
           aria-label="Search accounts"
+          className="mt-4 w-full rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC]"
         />
 
-        <div>
-          {results.length === 0 && <p>No accounts found.</p>}
+        <div className="mt-4 max-h-72 overflow-y-auto">
+          {results.length === 0 && (
+            <p className="py-6 text-center text-[#3E4B5C] dark:text-[#9FB5AB]">
+              No accounts found.
+            </p>
+          )}
 
           {results.map((person) => (
-            <div key={person.id}>
-              <div>{getInitials(person.name)}</div>
-              <span>{person.name}</span>
+            <div
+              key={person.id}
+              className="flex items-center gap-3 border-t border-[#E3EEE8] py-3 dark:border-[#1B2840]"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] text-sm font-bold text-[#0b1325]">
+                {getInitials(person.name)}
+              </div>
+              <span className="min-w-0 flex-1 truncate font-semibold">{person.name}</span>
               <button
                 type="button"
                 onClick={() => handleSend(person)}
                 disabled={sentTo.includes(person.id) || sending === person.id}
+                className="rounded-full bg-[#f2b53a] px-4 py-2 text-sm font-bold text-[#0b1325] hover:brightness-95 disabled:opacity-60"
               >
                 {sentTo.includes(person.id)
                   ? "Sent ✓"
@@ -90,7 +101,15 @@ function ShareProfileModal({ profile, onClose }) {
           ))}
         </div>
 
-        <button type="button" onClick={onClose}>Done</button>
+        <div className="mt-4 flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-full border border-[#8FB0A0] px-5 py-2.5 text-sm font-bold hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+          >
+            Done
+          </button>
+        </div>
       </div>
     </div>
   );

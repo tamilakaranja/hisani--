@@ -8,6 +8,7 @@ import CreatePost from "../components/CreatePost";
 import { useAuth } from "../context/AuthContext";
 import EditProfileModal from "../components/EditProfileModal";
 import { updateProfileImage } from "../utils/profileImages";
+import ShareProfileModal from "../components/ShareProfileModal";
 
 
 
@@ -27,6 +28,7 @@ function ProfilePage() {
   const { user } = useAuth();
   const [profile, setProfile] = useState({});
 const [showEdit, setShowEdit] = useState(false);
+const [showShare, setShowShare] = useState(false);
 
 const [uploading, setUploading] = useState("");
 
@@ -150,12 +152,13 @@ const following = [];
 >
   Edit profile
 </button>
-                    <button
-                      type="button"
-                      className="rounded-full bg-[#f2b53a] px-5 py-3 text-sm font-bold text-[#0b1325] hover:brightness-95"
-                    >
-                      Share profile
-                    </button>
+                  <button
+  type="button"
+  onClick={() => setShowShare(true)}
+  className="rounded-full bg-[#f2b53a] px-5 py-3 text-sm font-bold text-[#0b1325] hover:brightness-95"
+>
+  Share profile
+</button>
                   </div>
                 </div>
 
@@ -289,7 +292,7 @@ const following = [];
               </p>
             </section>
           </aside>
-              </main>
+                    </main>
       </div>
 
       {showEdit && (
@@ -298,7 +301,15 @@ const following = [];
           onClose={() => setShowEdit(false)}
         />
       )}
+
+      {showShare && (
+        <ShareProfileModal
+          profile={{ name }}
+          onClose={() => setShowShare(false)}
+        />
+      )}
     </div>
   );
 }
+
 export default ProfilePage;
