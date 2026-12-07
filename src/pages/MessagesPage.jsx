@@ -5,8 +5,8 @@ import ChatPanel from "../components/ChatPanel";
 import { auth } from "../firebase";
 import { sendMessage } from "../messageService";
 
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
+import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 
 
 const conversations = [
