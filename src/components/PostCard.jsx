@@ -14,7 +14,7 @@ const post = {
   comments: 24,
 };
 
-function PostCard() {
+function PostCard({ post }) {
   const percent = Math.round((post.raised / post.goal) * 100);
 
   return (

@@ -82,7 +82,7 @@ function handleSend(text) {
         
           <ChatPanel
               chat={selected}
-              messages={allMessages[selectedId]}
+              messages={messages}
               onSend={handleSend}
             />
         
