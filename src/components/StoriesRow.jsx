@@ -35,20 +35,31 @@ function StoriesRow() {
   }, [user]);
 
   return (
-    <section aria-label="Stories">
-      <button type="button">
-        <div>
-          <div>+</div>
+    <section
+      aria-label="Stories"
+      className="flex gap-6 overflow-x-auto rounded-3xl border border-[#C4DACE] bg-white px-6 py-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
+    >
+      <button type="button" className="w-[84px] shrink-0 text-center">
+        <div className="mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] border-[#f2b53a] p-[3px]">
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0b1325] text-2xl font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
+            +
+          </div>
         </div>
-        <span>Your story</span>
+        <span className="block truncate text-[13px] text-[#3E4B5C] dark:text-[#9FB5AB]">
+          Your story
+        </span>
       </button>
 
       {people.map((person) => (
-        <button key={person.id} type="button">
-          <div>
-            <div>{getInitials(person.name)}</div>
+        <button key={person.id} type="button" className="w-[84px] shrink-0 text-center">
+          <div className="mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] border-[#f2b53a] p-[3px]">
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
+              {getInitials(person.name)}
+            </div>
           </div>
-          <span>{person.name}</span>
+          <span className="block truncate text-[13px] text-[#3E4B5C] dark:text-[#9FB5AB]">
+            {person.name}
+          </span>
         </button>
       ))}
     </section>
