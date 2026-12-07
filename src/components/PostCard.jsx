@@ -15,7 +15,7 @@ const post = {
 };
 
 function PostCard({ post }) {
-  const percent = Math.round((post.raised / post.goal) * 100);
+ const percent = post.goal ? Math.round((post.raised / post.goal) * 100) : 0;
 
   return (
        <article className="mt-5 rounded-3xl border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
