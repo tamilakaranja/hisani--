@@ -1,7 +1,19 @@
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
-
+import ConversationList from "../components/ConversationList";
+import { useState } from "react";
+const conversations = [
+  { id: 1, initials: "MH", name: "Mama's Hands", group: "Charities", time: "10:24", preview: "Yes, we will post it this week.", unread: 2, online: true },
+  { id: 2, initials: "HS", name: "Hope Springs", group: "Charities", time: "9:02", preview: "New progress report is up", unread: 1, online: true },
+  { id: 3, initials: "KJ", name: "Kijani Youth", group: "Charities", time: "Mon", preview: "Join our planting day", unread: 0, online: false },
+  { id: 4, initials: "AW", name: "Amina Wanjiru", group: "Supporters", time: "Sun", preview: "See you in Kibera", unread: 0, online: false },
+];
 function MessagesPage() {
+
+     const [selectedId, setSelectedId] = useState(1);
+
+  const selected = conversations.find((c) => c.id === selectedId);
+
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
       <AppTopBar />
@@ -10,14 +22,20 @@ function MessagesPage() {
         <AppSidebar />
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
-          <h1>Messages</h1>
+    <h1 className="mb-4 text-4xl font-bold">Messages</h1>
 
-          <div>
-            <p>Conversation list goes here</p>
-            <p>Chat goes here</p>
-          </div>
-        </main>
+         <div className="grid overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white md:h-[760px] md:grid-cols-[320px_1fr] dark:border-[#1B2840] dark:bg-[#0b1325]">
+  <ConversationList
+              conversations={conversations}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+            />
+        
+            <p>Chat with {selected.name} goes here</p>
+        
       </div>
+      </main>
+    </div>
     </div>
   );
 }
