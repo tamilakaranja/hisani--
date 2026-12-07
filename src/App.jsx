@@ -10,6 +10,7 @@ import HomePage from "./pages/HomePage.jsx";
 import ExplorePage from "./pages/ExplorePage.jsx";
 import CampaignsPage from "./pages/CampaignsPage.jsx";
 import MessagesPage from "./pages/MessagesPage.jsx";
+import NotificationsPage from "./pages/NotificationsPage";
 
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/campaigns" element={<CampaignsPage />} />
         <Route path="/messages" element={<MessagesPage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
 
 
       </Routes>
