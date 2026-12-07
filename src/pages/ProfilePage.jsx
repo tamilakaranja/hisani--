@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { collection, query, where, onSnapshot,doc } from "firebase/firestore";
+import { useParams, Link } from "react-router-dom";
+import { collection, query, where, onSnapshot, doc, getDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
@@ -69,7 +69,7 @@ const initials = getInitials(name);
  
   const [posts, setPosts] = useState([]);
   const donations = [];
-const following = [];
+  const [following, setFollowing] = useState([]);
 
   useEffect(() => {
     if (!profileId) return;
@@ -89,6 +89,23 @@ const following = [];
 
     useEffect(() => {
     if (!user) return;
+      useEffect(() => {
+    const ids = profile.following || [];
+    if (ids.length === 0) {
+      setFollowing([]);
+      return;
+    }
+
+    let cancelled = false;
+    Promise.all(ids.map((uid) => getDoc(doc(db, "users", uid)))).then((snaps) => {
+      if (cancelled) return;
+      setFollowing(snaps.map((s) => ({ id: s.id, ...s.data() })));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [profile.following?.join(",")]);
 
     return onSnapshot(doc(db, "users", user.uid), (snap) => {
       setMyFollowing(snap.data()?.following || []);
@@ -215,7 +232,7 @@ const following = [];
                   {[
                     { key: "posts", label: "Posts", count: posts.length },
                     { key: "donations", label: "Donations", count: donations.length },
-                    { key: "following", label: "Following", count: following.length },
+                    { key: "following", label: "Following", count: (profile.following || []).length },
                   ].map((t) => (
                     <button
                       key={t.key}
