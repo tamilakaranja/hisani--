@@ -68,7 +68,7 @@ const initials = getInitials(name);
   const [tab, setTab] = useState("posts");
  
   const [posts, setPosts] = useState([]);
-  const donations = [];
+  const [donations, setDonations] = useState([]);
   const [following, setFollowing] = useState([]);
 
   useEffect(() => {
@@ -87,6 +87,20 @@ const initials = getInitials(name);
     return unsubscribe;
   }, [profileId]);
 
+    useEffect(() => {
+    if (!profileId) return;
+
+    const q = query(collection(db, "donations"), where("donorId", "==", profileId));
+
+    return onSnapshot(q, (snapshot) => {
+      const time = (d) => d.createdAt?.seconds ?? Date.now() / 1000;
+      setDonations(
+        snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => time(b) - time(a))
+      );
+    });
+  }, [profileId]);
     useEffect(() => {
     const ids = profile.following || [];
     if (ids.length === 0) {
@@ -127,7 +141,11 @@ const initials = getInitials(name);
       <div className="mx-auto grid max-w-[1180px] gap-6 px-4 py-6 md:grid-cols-[200px_1fr]">
         <AppSidebar />
 
-        <main className="text-[#0b1325] dark:text-[#E9F1EC]">
+        <main
+          className={`text-[#0b1325] dark:text-[#E9F1EC] ${
+            isOwn ? "grid items-start gap-6 lg:grid-cols-[1fr_300px]" : ""
+          }`}
+        >
           <div className="flex min-w-0 flex-col gap-5">
             <section className="overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white dark:border-[#1B2840] dark:bg-[#0b1325]">
               <div className="relative h-[170px] bg-gradient-to-r from-[#A9CDBE] to-[#F7DA8E] dark:from-[#2F5A4A] dark:to-[#8A6A1F]">
@@ -288,12 +306,14 @@ const initials = getInitials(name);
                       ✓
                     </span>
                     <div className="min-w-0 flex-1">
-                      <b>{d.who}</b>
-                      <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">{d.what}</p>
+                      <b>{d.charityName}</b>
+                      <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">{d.campaignName}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <b>{d.amount}</b>
-                      <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">{d.when}</p>
+                      <b>KES {Number(d.amount).toLocaleString()}</b>
+                      <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
+                        {d.createdAt?.toDate().toLocaleDateString()}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -337,8 +357,39 @@ const initials = getInitials(name);
                   </Link>
                 ))}
               </section>
-            )}
+                  )}
           </div>
+
+          {isOwn && (
+            <aside className="flex flex-col gap-5">
+              <section className="rounded-[28px] bg-[#0b1325] p-6 text-white dark:border dark:border-[#1B2840]">
+                <p className="text-sm opacity-75">Your impact</p>
+                <h2 className="mt-1 font-serif text-5xl font-bold text-[#f2b53a]">40</h2>
+                <p>children reached in Kibera this term</p>
+                <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/20">
+                  <div className="h-full w-[40%] bg-[#f2b53a]"></div>
+                </div>
+                <p className="mt-2 text-[13px] opacity-75">Next goal: 100 children</p>
+              </section>
+
+              <section className="rounded-[28px] border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
+                <h2 className="font-serif text-xl font-bold">Giving streak</h2>
+                <div className="mt-3.5 flex gap-2">
+                  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                    <span
+                      key={n}
+                      className={`h-6 w-6 rounded-full ${
+                        n <= 5 ? "bg-[#f2b53a]" : "border-2 border-dashed border-[#8FB0A0]"
+                      }`}
+                    ></span>
+                  ))}
+                </div>
+                <p className="mt-2.5 text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
+                  5 weeks in a row. Give this week to keep it going.
+                </p>
+              </section>
+            </aside>
+          )}
         </main>
       </div>
 
