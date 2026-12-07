@@ -252,7 +252,7 @@ const initials = getInitials(name);
                 </div>
               </div>
             </section>
-{isOwn && <CreatePost />}
+{isOwn && tab === "posts" && <CreatePost />}
 
 {tab === "posts" && (
   <>
