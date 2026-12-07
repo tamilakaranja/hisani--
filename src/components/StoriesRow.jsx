@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   addDoc,
@@ -6,8 +6,10 @@ import {
   doc,
   getDoc,
   onSnapshot,
+  query,
   serverTimestamp,
   Timestamp,
+  where,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
@@ -62,6 +64,7 @@ function StoriesRow() {
   const [followingIds, setFollowingIds] = useState([]);
   const [profiles, setProfiles] = useState({});
   const [uploading, setUploading] = useState(false);
+  const [stories, setStories] = useState([]);
 
   useEffect(() => {
     if (!user) return;
@@ -91,6 +94,40 @@ function StoriesRow() {
       cancelled = true;
     };
   }, [idsKey]);
+  useEffect(() => {
+  if (!idsKey) return;
+
+  const q = query(
+    collection(db, "stories"),
+    where("authorId", "in", idsKey.split(","))
+  );
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      setStories(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+    },
+    (error) => console.error("Stories error:", error)
+  );
+}, [idsKey]);
+
+const storiesByAuthor = useMemo(() => {
+  const cutoff = Date.now() - DAY;
+  const groups = {};
+
+  stories
+    .filter((s) => (s.createdAt?.toMillis() ?? Date.now()) > cutoff)
+    .sort(
+      (a, b) =>
+        (a.createdAt?.toMillis() ?? Date.now()) -
+        (b.createdAt?.toMillis() ?? Date.now())
+    )
+    .forEach((s) => {
+      (groups[s.authorId] ||= []).push(s);
+    });
+
+  return groups;
+}, [stories]);
 async function handleAddStory(e) {
   const file = e.target.files[0];
   e.target.value = "";
@@ -120,15 +157,31 @@ async function handleAddStory(e) {
     photoURL: user.photoURL,
   };
 
-  const people = followingIds.map((id) => profiles[id]).filter(Boolean);
+  const myStories = storiesByAuthor[user.uid] || [];
+
+const people = followingIds
+  .map((id) => profiles[id])
+  .filter(Boolean)
+  .sort(
+    (a, b) =>
+      (storiesByAuthor[b.id]?.length ? 1 : 0) -
+      (storiesByAuthor[a.id]?.length ? 1 : 0)
+  );
 
   return (
     <section
       aria-label="Stories"
       className="flex gap-6 overflow-x-auto rounded-3xl border border-[#C4DACE] bg-white px-6 py-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
+  
     >
       <div className="relative w-[84px] shrink-0 text-center">
-        <div className="mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] border-[#C4DACE] p-[3px] dark:border-[#2A3A55]">
+        <div
+          className={`mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] p-[3px] ${
+            myStories.length > 0
+              ? "border-[#f2b53a]"
+              : "border-[#C4DACE] dark:border-[#2A3A55]"
+          }`}
+        >
           <Avatar person={me} />
         </div>
 
@@ -173,9 +226,15 @@ async function handleAddStory(e) {
           onClick={() => navigate(`/profile/${person.id}`)}
           className="w-[84px] shrink-0 text-center"
         >
-          <div className="mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] border-[#C4DACE] p-[3px] dark:border-[#2A3A55]">
-            <Avatar person={person} />
-          </div>
+         <div
+  className={`mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] p-[3px] ${
+    storiesByAuthor[person.id]?.length
+      ? "border-[#f2b53a]"
+      : "border-[#C4DACE] dark:border-[#2A3A55]"
+  }`}
+>
+  <Avatar person={person} />
+</div>
           <span className="block truncate text-[13px] text-[#3E4B5C] dark:text-[#9FB5AB]">
             {person.name || "Member"}
           </span>
