@@ -4,13 +4,13 @@ function AppTopBar() {
 
     const { theme, toggleTheme } = useTheme();
   return (
-    <header className="flex items-center gap-4 border-b border-[#C4DACE] bg-white px-4 py-3 md:px-12">
-    <a href="/home" className="text-2xl font-bold text-[#0b1325]">Hisani</a>
+    <header className="flex items-center gap-4 border-b border-[#C4DACE] bg-white px-4 py-3 md:px-12 dark:border-[#1B2840] dark:bg-[#0b1325]">
+    <a href="/home" className="text-2xl font-bold text-[#0b1325] dark:text-[#a9cdbe]">Hisani</a>
 
       <input
         type="search"
         aria-label="Search"
-        placeholder="Search people, charities and causes" className="hidden max-w-lg flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none md:block"
+        placeholder="Search people, charities and causes" className="hidden max-w-lg flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none md:block dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC] dark:placeholder-gray-400"
       />
          <span className="flex-1" /> 
 
@@ -18,7 +18,7 @@ function AppTopBar() {
   type="button"
   onClick={toggleTheme}
   aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#8FB0A0] bg-white text-[#0b1325] hover:bg-[#D3E5DC]"
+  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#8FB0A0] bg-white text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:bg-[#0b1325] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
 >
   {theme === "dark" ? (
     <svg
@@ -74,7 +74,7 @@ function AppTopBar() {
         <span className="absolute -right-1 -top-1 rounded-full bg-[#f2b53a] px-1.5 text-[11px] font-bold text-[#0b1325]">4</span>
       </button>
 
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white">AW</div>
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">AW</div>
     </header>
   );
 }
