@@ -222,6 +222,28 @@ function ProfilePage() {
 
  
               </div>
+       
+          <aside>
+            <section>
+              <p>Your impact</p>
+              <h2>40</h2>
+              <p>children reached in Kibera this term</p>
+              <div>
+                <div></div>
+              </div>
+              <p>Next goal: 100 children</p>
+            </section>
+
+            <section>
+              <h2>Giving streak</h2>
+              <div>
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <span key={n}></span>
+                ))}
+              </div>
+              <p>5 weeks in a row. Give this week to keep it going.</p>
+            </section>
+          </aside>       
         </main>
       </div>
     </div>
