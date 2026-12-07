@@ -3,7 +3,7 @@ import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 
 const startingPosts = [
-  { id: 1, time: "2h", text: "Delivered school supplies to 40 children in Kibera today. Thank you all for the support.", pinned: true, likes: 24, comments: 6 },
+  { id: 1, time: "2h", text: "Delivered school supplies to 40 children in Kibera today. Thank you all for the support.", pinned: true, image: true, likes: 24, comments: 6 },
   { id: 2, time: "Yesterday", type: "donation", title: "You donated KES 5,000", detail: "School feeding programme · Receipt sent" },
 ];
 
@@ -43,7 +43,7 @@ function ProfilePage() {
         <AppSidebar />
 
         <main className="grid items-start gap-6 text-[#0b1325] lg:grid-cols-[1fr_300px] dark:text-[#E9F1EC]">
-          <div className="flex min-w-0 flex-col gap-5"></div>
+          <div className="flex min-w-0 flex-col gap-5">
 
          
             <section className="overflow-hidden rounded-[28px] border border-[#C4DACE] bg-white dark:border-[#1B2840] dark:bg-[#0b1325]">
@@ -165,3 +165,62 @@ function ProfilePage() {
                 </button>
               </div>
             </form>
+
+
+            {tab === "posts" && (
+              <div>
+                {posts.map((p) =>
+                  p.type === "donation" ? (
+                    <article key={p.id}>
+                      <div>
+                        <div>AW</div>
+                        <p>
+                          <b>Amina Wanjiru</b> <span>· {p.time}</span>
+                        </p>
+                      </div>
+
+                      <div>
+                        <span aria-hidden="true">✓</span>
+                        <div>
+                          <b>{p.title}</b>
+                          <p>{p.detail}</p>
+                        </div>
+                      </div>
+                    </article>
+                  ) : (
+                    <article key={p.id}>
+                      <div>
+                        <div>AW</div>
+                        <p>
+                          <b>Amina Wanjiru</b> <span>· {p.time}</span>
+                        </p>
+                        {p.pinned && <span>Pinned</span>}
+                      </div>
+
+                      <p>{p.text}</p>
+
+                      {p.image && <div></div>}
+
+                      <div>
+                        <button type="button">Like {p.likes}</button>
+                        <button type="button">Comment {p.comments}</button>
+                        <button type="button">Share</button>
+                        <button type="button">Give to this cause</button>
+                      </div>
+                    </article>
+                  )
+                )}
+              </div>
+            )}
+
+
+
+ 
+              </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default ProfilePage;
