@@ -22,13 +22,17 @@ function AppSidebar() {
           key={link.to}
           to={link.to}
           className={({ isActive }) =>
-            `whitespace-nowrap rounded-2xl px-5 py-3 text-[17px] text-[#0b1325] hover:bg-[#D3E5DC] dark:hover:bg-[#16233B] ${
+            `flex items-center justify-between gap-3 whitespace-nowrap rounded-2xl px-5 py-3 text-[17px] text-[#0b1325] hover:bg-[#D3E5DC] dark:hover:bg-[#16233B] ${
               isActive ? "bg-[#D3E5DC] font-bold dark:bg-[#0b1325] dark:text-[#a9cdbe]" : "dark:text-[#E9F1EC]"
             }`
           }
         >
           {link.label}
-          {link.to === "/messages" && unread > 0 && <span>{unread}</span>}
+          {link.to === "/messages" && unread > 0 && (
+            <span className="rounded-full bg-[#f2b53a] px-2 py-0.5 text-xs font-bold text-[#0b1325]">
+              {unread}
+            </span>
+          )}
         </NavLink>
       ))}
     </nav>
