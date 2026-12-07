@@ -8,6 +8,20 @@ const conversations = [
   { id: 3, initials: "KJ", name: "Kijani Youth", group: "Charities", time: "Mon", preview: "Join our planting day", unread: 0, online: false },
   { id: 4, initials: "AW", name: "Amina Wanjiru", group: "Supporters", time: "Sun", preview: "See you in Kibera", unread: 0, online: false },
 ];
+
+
+const startingMessages = {
+  1: [
+    { id: 1, from: "them", text: "Thank you for supporting our school campaign. Your gift fed 40 children this week." },
+    { id: 2, from: "me", text: "Happy to help. Can I see the progress report?" },
+    { id: 3, type: "donation", title: "You donated KES 5,000", detail: "School feeding programme · Receipt sent" },
+    { id: 4, from: "them", text: "Yes, we will post it this week." },
+  ],
+  2: [{ id: 1, from: "them", text: "New progress report is up" }],
+  3: [{ id: 1, from: "them", text: "Join our planting day" }],
+  4: [{ id: 1, from: "them", text: "See you in Kibera" }],
+};
+
 function MessagesPage() {
 
      const [selectedId, setSelectedId] = useState(1);
