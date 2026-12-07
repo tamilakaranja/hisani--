@@ -85,8 +85,8 @@ function MessagesPage() {
     });
   }, [activeId, user]);
     useEffect(() => {
-    if (activeId) markChatRead(activeId);
-  }, [activeId, messages.length]);
+    if (selectedId) markChatRead(selectedId);
+  }, [selectedId, messages.length]);
 
   function handleSend(text) {
     if (activeId && selected) sendMessage(activeId, text, selected.otherId);
