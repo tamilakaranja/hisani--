@@ -166,53 +166,96 @@ function ProfilePage() {
               </div>
             </form>
 
-
             {tab === "posts" && (
-              <div>
+              <div className="flex flex-col gap-5">
                 {posts.map((p) =>
                   p.type === "donation" ? (
-                    <article key={p.id}>
-                      <div>
-                        <div>AW</div>
+                    <article
+                      key={p.id}
+                      className="rounded-[28px] border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
+                          AW
+                        </div>
                         <p>
-                          <b>Amina Wanjiru</b> <span>· {p.time}</span>
+                          <b>Amina Wanjiru</b>{" "}
+                          <span className="text-[#3E4B5C] dark:text-[#9FB5AB]">· {p.time}</span>
                         </p>
                       </div>
 
-                      <div>
-                        <span aria-hidden="true">✓</span>
+                      <div className="mt-4 flex items-center gap-3.5 rounded-2xl border-2 border-[#A9CDBE] px-4 py-3.5">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#A9CDBE] font-bold text-[#0b1325]"
+                        >
+                          ✓
+                        </span>
                         <div>
                           <b>{p.title}</b>
-                          <p>{p.detail}</p>
+                          <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">{p.detail}</p>
                         </div>
                       </div>
                     </article>
                   ) : (
-                    <article key={p.id}>
-                      <div>
-                        <div>AW</div>
+                    <article
+                      key={p.id}
+                      className="rounded-[28px] border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
+                          AW
+                        </div>
                         <p>
-                          <b>Amina Wanjiru</b> <span>· {p.time}</span>
+                          <b>Amina Wanjiru</b>{" "}
+                          <span className="text-[#3E4B5C] dark:text-[#9FB5AB]">· {p.time}</span>
                         </p>
-                        {p.pinned && <span>Pinned</span>}
+                        <span className="flex-1" />
+                        {p.pinned && (
+                          <span className="rounded-full bg-[#F7DA8E] px-3 py-1 text-xs font-bold text-[#0b1325]">
+                            Pinned
+                          </span>
+                        )}
                       </div>
 
-                      <p>{p.text}</p>
+                      <p className="mt-3.5 text-base leading-relaxed">{p.text}</p>
 
-                      {p.image && <div></div>}
+                      {p.image && (
+                        <div className="mt-3.5 h-[210px] rounded-[20px] bg-gradient-to-br from-[#D3E5DC] to-[#A9CDBE] dark:from-[#16233B] dark:to-[#2F5A4A]" />
+                      )}
 
-                      <div>
-                        <button type="button">Like {p.likes}</button>
-                        <button type="button">Comment {p.comments}</button>
-                        <button type="button">Share</button>
-                        <button type="button">Give to this cause</button>
+                      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                        <button
+                          type="button"
+                          className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                        >
+                          Like {p.likes}
+                        </button>
+                        <button
+                          type="button"
+                          className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                        >
+                          Comment {p.comments}
+                        </button>
+                        <button
+                          type="button"
+                          className="rounded-full border border-[#8FB0A0] px-4 py-2 text-sm hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:hover:bg-[#16233B]"
+                        >
+                          Share
+                        </button>
+                        <span className="flex-1" />
+                        <button
+                          type="button"
+                          className="rounded-full bg-[#f2b53a] px-5 py-2.5 text-sm font-bold text-[#0b1325] hover:brightness-95"
+                        >
+                          Give to this cause
+                        </button>
                       </div>
                     </article>
                   )
                 )}
               </div>
             )}
-
 
 
  
