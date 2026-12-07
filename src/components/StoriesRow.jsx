@@ -1,9 +1,34 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { doc, getDoc, onSnapshot } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  onSnapshot,
+  serverTimestamp,
+  Timestamp,
+} from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
+const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+const DAY = 24 * 60 * 60 * 1000;
 
+async function uploadToCloudinary(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", UPLOAD_PRESET);
+
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+    { method: "POST", body: formData }
+  );
+
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || "Image upload failed");
+  return data.secure_url;
+}
 function getInitials(name = "") {
   return (
     name
@@ -36,6 +61,7 @@ function StoriesRow() {
 
   const [followingIds, setFollowingIds] = useState([]);
   const [profiles, setProfiles] = useState({});
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -65,7 +91,28 @@ function StoriesRow() {
       cancelled = true;
     };
   }, [idsKey]);
+async function handleAddStory(e) {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file || !user) return;
 
+  setUploading(true);
+  try {
+    const imageUrl = await uploadToCloudinary(file);
+    await addDoc(collection(db, "stories"), {
+      authorId: user.uid,
+      authorName: user.displayName || user.email.split("@")[0],
+      imageUrl,
+      createdAt: serverTimestamp(),
+      expiresAt: Timestamp.fromMillis(Date.now() + DAY),
+    });
+  } catch (err) {
+    console.error("Failed to add story:", err);
+    alert("Couldn't add your story. Check the console for details.");
+  } finally {
+    setUploading(false);
+  }
+}
   if (!user) return null;
 
   const me = profiles[user.uid] || {
@@ -80,12 +127,42 @@ function StoriesRow() {
       aria-label="Stories"
       className="flex gap-6 overflow-x-auto rounded-3xl border border-[#C4DACE] bg-white px-6 py-5 dark:border-[#1B2840] dark:bg-[#0b1325]"
     >
-      <div className="w-[84px] shrink-0 text-center">
+      <div className="relative w-[84px] shrink-0 text-center">
         <div className="mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] border-[#C4DACE] p-[3px] dark:border-[#2A3A55]">
           <Avatar person={me} />
         </div>
+
+        <label
+          title="Add to your story"
+          className="absolute right-[6px] top-[48px] flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#f2b53a] text-[#0b1325] hover:brightness-95 dark:border-[#0b1325]"
+        >
+          {uploading ? (
+            <span className="text-xs font-bold">...</span>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          )}
+          <span className="sr-only">Add to your story</span>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleAddStory}
+            disabled={uploading}
+            className="hidden"
+          />
+        </label>
+
         <span className="block truncate text-[13px] text-[#3E4B5C] dark:text-[#9FB5AB]">
-          Your story
+          {uploading ? "Uploading..." : "Your story"}
         </span>
       </div>
 
