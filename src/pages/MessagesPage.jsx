@@ -27,7 +27,13 @@ function MessagesPage() {
      const [selectedId, setSelectedId] = useState(1);
 
   const selected = conversations.find((c) => c.id === selectedId);
-
+function handleSend(text) {
+    const newMessage = { id: Date.now(), from: "me", text };
+    setAllMessages({
+      ...allMessages,
+      [selectedId]: [...allMessages[selectedId], newMessage],
+    });
+  }
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
       <AppTopBar />
