@@ -69,3 +69,46 @@ function ChatPanel({ chat, messages, onSend }) {
           </button>
         </div>
       )}
+
+      
+      <div className="flex flex-1 flex-col gap-3 overflow-y-auto bg-white px-5 py-5 dark:bg-[#0b1325]">
+        <span className="mx-auto rounded-full bg-[#D3E5DC] px-3 py-1 text-xs text-[#3E4B5C] dark:bg-[#16233B] dark:text-[#9FB5AB]">
+          Today
+        </span>
+
+        {messages.map((m) => {
+          if (m.type === "donation") {
+            return (
+              <div
+                key={m.id}
+                className="ml-auto flex max-w-[85%] items-center gap-3 rounded-2xl border-2 border-[#A9CDBE] bg-white p-3 text-[#0b1325] dark:bg-[#0b1325] dark:text-[#E9F1EC]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#A9CDBE] font-bold"
+                >
+                  ✓
+                </span>
+                <div>
+                  <b>{m.title}</b>
+                  <p className="text-sm opacity-75">{m.detail}</p>
+                </div>
+              </div>
+            );
+          }
+
+          const mine = m.from === "me";
+          return (
+            <p
+              key={m.id}
+              className={`max-w-[80%] rounded-3xl px-5 py-3 ${
+                mine
+                  ? "ml-auto bg-[#0b1325] text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]"
+                  : "bg-[#EEF5F1] text-[#0b1325] dark:bg-[#16233B] dark:text-[#E9F1EC]"
+              }`}
+            >
+              {m.text}
+            </p>
+          );
+        })}
+      </div>
