@@ -26,6 +26,25 @@ function getInitials(name = "") {
   );
 }
 
+function getWeekStreak(donations) {
+  const week = 7 * 24 * 60 * 60 * 1000;
+  const weeks = new Set(
+    donations
+      .filter((d) => d.createdAt)
+      .map((d) => Math.floor(d.createdAt.toMillis() / week))
+  );
+
+  let current = Math.floor(Date.now() / week);
+  if (!weeks.has(current)) current -= 1;
+
+  let streak = 0;
+  while (weeks.has(current)) {
+    streak++;
+    current--;
+  }
+  return streak;
+}
+
 function ProfilePage() {
   const { user } = useAuth();
     const { id } = useParams();
@@ -128,7 +147,9 @@ const initials = getInitials(name);
   }, [user]); 
 
   const isFollowing = myFollowing.includes(profileId);
-
+  const totalGiven = donations.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+  const campaignsSupported = new Set(donations.map((d) => d.campaignName)).size;
+  const streak = getWeekStreak(donations);
   function handleFollow() {
     if (isFollowing) unfollowUser(user.uid, profileId);
     else followUser(user.uid, profileId);
@@ -364,12 +385,13 @@ const initials = getInitials(name);
             <aside className="flex flex-col gap-5">
               <section className="rounded-[28px] bg-[#0b1325] p-6 text-white dark:border dark:border-[#1B2840]">
                 <p className="text-sm opacity-75">Your impact</p>
-                <h2 className="mt-1 font-serif text-5xl font-bold text-[#f2b53a]">40</h2>
-                <p>children reached in Kibera this term</p>
-                <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/20">
-                  <div className="h-full w-[40%] bg-[#f2b53a]"></div>
-                </div>
-                <p className="mt-2 text-[13px] opacity-75">Next goal: 100 children</p>
+                <h2 className="mt-1 font-serif text-5xl font-bold text-[#f2b53a]">
+                  KES {totalGiven.toLocaleString()}
+                </h2>
+                <p>
+                  given to {campaignsSupported}{" "}
+                  {campaignsSupported === 1 ? "campaign" : "campaigns"}
+                </p>
               </section>
 
               <section className="rounded-[28px] border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
@@ -379,13 +401,15 @@ const initials = getInitials(name);
                     <span
                       key={n}
                       className={`h-6 w-6 rounded-full ${
-                        n <= 5 ? "bg-[#f2b53a]" : "border-2 border-dashed border-[#8FB0A0]"
+                        n <= streak ? "bg-[#f2b53a]" : "border-2 border-dashed border-[#8FB0A0]"
                       }`}
                     ></span>
                   ))}
                 </div>
                 <p className="mt-2.5 text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
-                  5 weeks in a row. Give this week to keep it going.
+                  {streak === 0
+                    ? "No streak yet. Give this week to start one."
+                    : `${streak} ${streak === 1 ? "week" : "weeks"} in a row. Give this week to keep it going.`}
                 </p>
               </section>
             </aside>
