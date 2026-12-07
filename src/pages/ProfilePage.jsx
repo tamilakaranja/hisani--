@@ -187,7 +187,15 @@ const following = [];
                   </div>
                   )}
                                   {!isOwn && (
-                  <button type="button" onClick={handleFollow}>
+                  <button
+                    type="button"
+                    onClick={handleFollow}
+                    className={`rounded-full px-6 py-3 text-sm font-bold hover:brightness-95 ${
+                      isFollowing
+                        ? "border border-[#8FB0A0] text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
+                        : "bg-[#f2b53a] text-[#0b1325]"
+                    }`}
+                  >
                     {isFollowing ? "Following" : "Follow"}
                   </button>
                 )}
