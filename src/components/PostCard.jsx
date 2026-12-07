@@ -4,9 +4,22 @@ import { useAuth } from "../context/AuthContext";
 import { deletePost } from "../utils/posts";
 import { useState } from "react";
 import CommentSection from "./CommentSection";
+import { doc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+import { auth, db } from "../firebase";
 
 function PostCard({ post }) {
  const percent = post.goal ? Math.round((post.raised / post.goal) * 100) : 0;
+   const liked = post.likedBy?.includes(auth.currentUser?.uid);
+
+  async function handleLike() {
+    if (!auth.currentUser) return;
+
+    await updateDoc(doc(db, "posts", post.id), {
+      likedBy: liked
+        ? arrayRemove(auth.currentUser.uid)
+        : arrayUnion(auth.currentUser.uid),
+    });
+  }
  const [showComments, setShowComments] = useState(false);
 const { user } = useAuth();
 const isMine = user && post.authorId === user.uid;
@@ -98,11 +111,12 @@ async function handleDelete() {
       )}
 
          <div className="mt-2 flex gap-6">
-        <button
+                <button
           type="button"
+          onClick={handleLike}
           className="py-2 text-[#3E4B5C] hover:text-[#0b1325] dark:text-[#9FB5AB] dark:hover:text-[#E9F1EC]"
         >
-          Like {post.likes || 0}
+          Like {post.likedBy?.length || 0}
         </button>
         <button
           type="button"
