@@ -62,7 +62,7 @@ function CampaignModal({ onClose }) {
       <textarea id="story" name="story" rows="4" placeholder="Who will this help, and how?" required className={field} />
 
       <button type="submit" className="rounded-full bg-[#f2b53a] px-6 py-4 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]">
-        Launch campaign 🚀
+        Launch campaign 
       </button>
     </form>
   </dialog>
