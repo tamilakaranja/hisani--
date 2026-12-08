@@ -33,10 +33,17 @@ function timeAgo(timestamp) {
 
 function describe(n) {
   if (n.type === "like") return "liked your post";
+
   if (n.type === "comment") {
-    return n.text ? `commented on your post: "${n.text}"` : "commented on your post";
+    return n.text
+      ? `commented on your post: "${n.text}"`
+      : "commented on your post";
   }
+
+  if (n.type === "repost") return "reposted your post";
+
   if (n.type === "follow") return "started following you";
+
   return "sent you a notification";
 }
 

@@ -1,36 +1,64 @@
 
 
 import { useAuth } from "../context/AuthContext";
+import { db } from "../firebase";
 import { deletePost } from "../utils/posts";
 import { useState } from "react";
 import CommentSection from "./CommentSection";
 import { doc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { notify, removeNotification } from "../utils/notifications";
 
 function PostCard({ post }) {
  const percent = post.goal ? Math.round((post.raised / post.goal) * 100) : 0;
-   const liked = post.likedBy?.includes(auth.currentUser?.uid);
+   const { user } = useAuth();
+const liked = post.likedBy?.includes(user?.uid);
 
-  async function handleLike() {
-    if (!auth.currentUser) return;
-
-    await updateDoc(doc(db, "posts", post.id), {
-      likedBy: liked
-        ? arrayRemove(auth.currentUser.uid)
-        : arrayUnion(auth.currentUser.uid),
-    });
-  }
-  const reposted = post.repostedBy?.includes(auth.currentUser?.uid);
-
-  async function handleRepost() {
-    if (!auth.currentUser) return;
+    async function handleLike() {
+   if (!user) return;
+const uid = user.uid;
+    const notificationId = `like_${post.id}_${uid}`;
 
     await updateDoc(doc(db, "posts", post.id), {
-      repostedBy: reposted
-        ? arrayRemove(auth.currentUser.uid)
-        : arrayUnion(auth.currentUser.uid),
+      likedBy: liked ? arrayRemove(uid) : arrayUnion(uid),
     });
+
+    if (liked) {
+      await removeNotification(notificationId);
+    } else {
+   await notify({
+  toUserId: post.authorId,
+  type: "like",
+  postId: post.id,
+  id: notificationId,
+});  
+    }
   }
+  const reposted = post.repostedBy?.includes(user?.uid);
+
+ 
+async function handleRepost() {
+  if (!user) return;
+
+  const uid = user.uid;
+  const notificationId = `repost_${post.id}_${uid}`;
+
+  await updateDoc(doc(db, "posts", post.id), {
+    repostedBy: reposted ? arrayRemove(uid) : arrayUnion(uid),
+  });
+
+  if (post.authorId !== uid) {
+    if (reposted) {
+      await removeNotification(notificationId);
+    } else {
+      await notify({
+        toUserId: post.authorId,
+        type: "repost",
+        postId: post.id,
+        id: notificationId,
+      });
+    }
+  }
+}
 
     const [copied, setCopied] = useState(false);
 
@@ -47,7 +75,6 @@ function PostCard({ post }) {
   }
 
  const [showComments, setShowComments] = useState(false);
-const { user } = useAuth();
 const isMine = user && post.authorId === user.uid;
 
 async function handleDelete() {
@@ -196,7 +223,7 @@ async function handleDelete() {
     )}
   </button>
 </div>
-       {showComments && <CommentSection postId={post.id} />}
+       {showComments && <CommentSection postId={post.id} postAuthorId={post.authorId} />}
     </article>
   );
 }

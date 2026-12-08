@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+import { notify } from "../utils/notifications";
 import { addComment, subscribeToComments } from "../utils/comments";
 
-function CommentSection({ postId }) {
+function CommentSection({ postId, postAuthorId }) {
   const [comments, setComments] = useState([]);
   const [text, setText] = useState("");
 
@@ -13,7 +14,16 @@ function CommentSection({ postId }) {
     e.preventDefault();
     if (text.trim() === "") return;
     try {
-      await addComment(postId, text.trim());
+    await addComment(postId, text.trim());
+
+if (postAuthorId) {
+  await notify({
+    toUserId: postAuthorId,
+    type: "comment",
+    postId,
+    text: text.trim().slice(0, 80),
+  });
+}  
       setText("");
     } catch (err) {
       console.error("Comment failed:", err);

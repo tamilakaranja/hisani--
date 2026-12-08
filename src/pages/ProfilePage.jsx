@@ -11,7 +11,7 @@ import EditProfileModal from "../components/EditProfileModal";
 import { updateProfileImage } from "../utils/profileImages";
 import ShareProfileModal from "../components/ShareProfileModal";
 import { followUser, unfollowUser } from "../utils/follow";
-
+import { notify, removeNotification } from "../utils/notifications";
 
 
 function getInitials(name = "") {
@@ -167,8 +167,15 @@ useEffect(() => {
   const campaignsSupported = new Set(donations.map((d) => d.campaignName)).size;
   const streak = getWeekStreak(donations);
   function handleFollow() {
-    if (isFollowing) unfollowUser(user.uid, profileId);
-    else followUser(user.uid, profileId);
+    const notificationId = `follow_${user.uid}_${profileId}`;
+
+    if (isFollowing) {
+      unfollowUser(user.uid, profileId);
+      removeNotification(notificationId);
+    } else {
+      followUser(user.uid, profileId);
+      notify({ toUserId: profileId, type: "follow", id: notificationId });
+    }
   }
 
   return (
