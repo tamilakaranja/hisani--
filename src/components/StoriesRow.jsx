@@ -9,6 +9,7 @@ import {
   doc,
   getDoc,
   onSnapshot,
+  orderBy,
   query,
   serverTimestamp,
   Timestamp,
@@ -63,10 +64,59 @@ function Avatar({ person }) {
   );
 }
 function StoryViewer({ person, stories, isMine, onClose }) {
+  const { user } = useAuth();
   const [index, setIndex] = useState(0);
+  const [comments, setComments] = useState([]);
+  const [showComments, setShowComments] = useState(false);
+  const [commentText, setCommentText] = useState("");
+
   const story = stories[index];
-    const { user } = useAuth();
   const liked = story?.likedBy?.includes(user?.uid);
+
+  function next() {
+    if (index < stories.length - 1) setIndex(index + 1);
+    else onClose();
+  }
+
+  function prev() {
+    if (index > 0) setIndex(index - 1);
+  }
+
+  useEffect(() => {
+    if (showComments) return;
+    const timer = setTimeout(next, 5000);
+    return () => clearTimeout(timer);
+  }, [index, showComments]);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === "Escape") {
+        if (showComments) setShowComments(false);
+        else onClose();
+        return;
+      }
+      if (showComments) return;
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  useEffect(() => {
+    if (!story) return;
+    const q = query(
+      collection(db, "stories", story.id, "comments"),
+      orderBy("createdAt", "asc")
+    );
+    return onSnapshot(
+      q,
+      (snapshot) => {
+        setComments(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+      },
+      (error) => console.error("Story comments error:", error)
+    );
+  }, [story?.id]);
 
   async function handleLike() {
     if (!user || !story) return;
@@ -79,29 +129,22 @@ function StoryViewer({ person, stories, isMine, onClose }) {
     }
   }
 
-  function next() {
-    if (index < stories.length - 1) setIndex(index + 1);
-    else onClose();
-  }
-
-  function prev() {
-    if (index > 0) setIndex(index - 1);
-  }
-
-  useEffect(() => {
-    const timer = setTimeout(next, 5000);
-    return () => clearTimeout(timer);
-  }, [index]);
-
-  useEffect(() => {
-    function onKey(e) {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
+  async function handleComment(e) {
+    e.preventDefault();
+    if (!commentText.trim() || !user) return;
+    try {
+      await addDoc(collection(db, "stories", story.id, "comments"), {
+        text: commentText.trim(),
+        authorId: user.uid,
+        authorName: user.displayName || user.email.split("@")[0],
+        createdAt: serverTimestamp(),
+      });
+      setCommentText("");
+    } catch (err) {
+      console.error("Story comment failed:", err);
+      alert("Couldn't post your comment. Check the console for details.");
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+  }
 
   async function handleDelete() {
     if (!window.confirm("Delete this story?")) return;
@@ -131,7 +174,7 @@ function StoryViewer({ person, stories, isMine, onClose }) {
                   i <= index ? "w-full" : "w-0"
                 }`}
                 style={
-                  i === index
+                  i === index && !showComments
                     ? { animation: "story-progress 5s linear" }
                     : undefined
                 }
@@ -172,15 +215,7 @@ function StoryViewer({ person, stories, isMine, onClose }) {
             aria-label="Close story"
             className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
@@ -192,38 +227,6 @@ function StoryViewer({ person, stories, isMine, onClose }) {
           alt="Story"
           className="h-full w-full object-contain"
         />
-
-                {story.caption && (
-          <p className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-20 pt-16 text-center text-white">
-            {story.caption}
-          </p>
-        )}
-        <div className="absolute bottom-4 left-4 z-10">
-          <button
-            type="button"
-            onClick={handleLike}
-            aria-label={liked ? "Unlike story" : "Like story"}
-            className={`flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25 ${
-              liked ? "text-red-500" : "text-white"
-            }`}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="22"
-              height="22"
-              fill={liked ? "currentColor" : "none"}
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-            </svg>
-            {story.likedBy?.length || 0}
-          </button>
-        </div>
-
 
         <button
           type="button"
@@ -237,6 +240,85 @@ function StoryViewer({ person, stories, isMine, onClose }) {
           onClick={next}
           className="absolute bottom-0 right-0 top-24 w-2/3"
         />
+
+        {story.caption && (
+          <p className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-20 pt-16 text-center text-white">
+            {story.caption}
+          </p>
+        )}
+
+        <div className="absolute bottom-4 left-4 z-10 flex gap-2">
+          <button
+            type="button"
+            onClick={handleLike}
+            aria-label={liked ? "Unlike story" : "Like story"}
+            className={`flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25 ${
+              liked ? "text-red-500" : "text-white"
+            }`}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            {story.likedBy?.length || 0}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowComments(true)}
+            aria-label="Comments"
+            className="flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            {comments.length}
+          </button>
+        </div>
+
+        {showComments && (
+          <div className="absolute bottom-0 left-0 right-0 z-20 flex max-h-[65%] flex-col rounded-t-3xl bg-white dark:bg-[#0b1325]">
+            <div className="flex items-center justify-between px-5 py-3">
+              <b className="text-[#0b1325] dark:text-[#E9F1EC]">Comments</b>
+              <button
+                type="button"
+                onClick={() => setShowComments(false)}
+                className="rounded-full px-3 py-1 text-sm font-semibold text-[#3E4B5C] hover:bg-[#EEF5F1] dark:text-[#9FB5AB] dark:hover:bg-[#16233B]"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-5 pb-3">
+              {comments.length === 0 && (
+                <p className="text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
+                  No comments yet. Be the first to reply.
+                </p>
+              )}
+              {comments.map((c) => (
+                <div key={c.id} className="rounded-2xl bg-[#EEF5F1] px-4 py-2.5 dark:bg-[#16233B]">
+                  <b className="text-sm text-[#0b1325] dark:text-[#E9F1EC]">{c.authorName}</b>
+                  <p className="break-words text-[#0b1325] dark:text-[#E9F1EC]">{c.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <form onSubmit={handleComment} className="flex items-center gap-3 border-t border-[#C4DACE] p-4 dark:border-[#1B2840]">
+              <input
+                type="text"
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                placeholder="Write a comment"
+                className="min-w-0 flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-2.5 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC]"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-[#f2b53a] px-5 py-2.5 text-sm font-bold text-[#0b1325] hover:brightness-95"
+              >
+                Send
+              </button>
+            </form>
+          </div>
+        )}
       </div>
 
       <style>{`
