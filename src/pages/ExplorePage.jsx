@@ -31,7 +31,9 @@ function ExplorePage() {
           />
 
           {visibleCampaigns.length === 0 ? (
-            <p>No campaigns yet.</p>
+            <p className="rounded-2xl border border-dashed border-[#8FB0A0] bg-white px-6 py-12 text-center dark:border-[#2A3A55] dark:bg-[#0b1325]">
+  No campaigns yet.
+</p>
           ) : (
             <section aria-label="Campaigns" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {visibleCampaigns.map((campaign) => (
