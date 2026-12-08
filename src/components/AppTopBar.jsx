@@ -1,6 +1,7 @@
 import useTheme from "../darktheme/useDarkTheme";
 import { useState } from "react";
 import CampaignModal from "./CampaignModal";
+import { Link } from "react-router-dom";
 
 function AppTopBar() {
 const [isOpen, setIsOpen] = useState(false);
@@ -87,7 +88,13 @@ const [isOpen, setIsOpen] = useState(false);
       </button>
 
      
-     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">AW</div>
+   <Link
+  to="/profile"
+  aria-label="Your profile"
+  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b53a] dark:bg-[#a9cdbe] dark:text-[#0b1325]"
+>
+  AW
+</Link>
     {isOpen && <CampaignModal onClose={() => setIsOpen(false)} />}
     </header>
   );

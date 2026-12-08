@@ -28,7 +28,7 @@ function CampaignModal({ onClose }) {
   return (
   <dialog ref={dialogRef} onClose={onClose} aria-labelledby="modal-title" className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-white text-[#0b1325] shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm dark:bg-[#0b1325] dark:text-[#E9F1EC]">
     <header className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#f2b53a] via-[#F7D98F] to-[#A9CDBE] px-6 py-5 text-[#0b1325]">
-      <h2 id="modal-title" className="text-2xl font-extrabold">Start something good 💛</h2>
+      <h2 id="modal-title" className="text-2xl font-extrabold">Start something good!</h2>
       <button type="button" onClick={onClose} aria-label="Close" className="h-10 w-10 shrink-0 rounded-full bg-white/70 font-bold hover:bg-white">✕</button>
     </header>
 

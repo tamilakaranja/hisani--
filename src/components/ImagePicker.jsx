@@ -66,7 +66,13 @@ function ImagePicker() {
       </div>
     )}
     {preview && !isCropping && (
-  <button type="button" onClick={() => setIsCropping(true)}>Crop photo</button>
+  <button
+  type="button"
+  onClick={() => setIsCropping(true)}
+  className="mt-3 w-full rounded-full border-2 border-[#8FB0A0] px-5 py-2 font-bold hover:bg-[#D3E5DC] hover:text-[#0b1325]"
+>
+ Crop photo
+</button>
 )}
 
 {preview && isCropping && (
@@ -80,7 +86,7 @@ function ImagePicker() {
   />
 )}
 {preview && !isCropping && (
-  <button type="button" onClick={() => setIsCropping(true)}>Crop photo</button>
+  <button type="button" onClick={() => setIsCropping(true)}></button>
 )}
 
 {preview && isCropping && (
