@@ -21,7 +21,7 @@ function ImagePicker() {
 
   return (
     <div>
-      <label htmlFor="image">Add a photo 📸</label>
+      <label htmlFor="image">Add a photo </label>
       <input
         ref={inputRef}
         id="image"

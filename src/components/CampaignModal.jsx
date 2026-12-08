@@ -1,3 +1,5 @@
+import ImagePicker from "./ImagePicker";
+
 import { useEffect, useRef, useState } from "react";
 
 const categories = [
@@ -31,6 +33,7 @@ function CampaignModal({ onClose }) {
     </header>
 
     <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-6">
+     <ImagePicker />
       <label htmlFor="title" className="font-bold">Give it a catchy title</label>
       <input id="title" name="title" type="text" placeholder="e.g. Books for Kibera" required className={field} />
 
