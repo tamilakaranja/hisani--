@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import ImageCropper from "./ImageCropper";
 
 function ImagePicker() {
   const [preview, setPreview] = useState("");
   const inputRef = useRef(null);
+  const [isCropping, setIsCropping] = useState(false);
 
   // frees the old preview from memory
   useEffect(() => {
@@ -63,6 +65,34 @@ function ImagePicker() {
         </button>
       </div>
     )}
+    {preview && !isCropping && (
+  <button type="button" onClick={() => setIsCropping(true)}>Crop photo</button>
+)}
+
+{preview && isCropping && (
+  <ImageCropper
+    image={preview}
+    onCancel={() => setIsCropping(false)}
+    onDone={(croppedImage) => {
+      setPreview(croppedImage);
+      setIsCropping(false);
+    }}
+  />
+)}
+{preview && !isCropping && (
+  <button type="button" onClick={() => setIsCropping(true)}>Crop photo</button>
+)}
+
+{preview && isCropping && (
+  <ImageCropper
+    image={preview}
+    onCancel={() => setIsCropping(false)}
+    onDone={(croppedImage) => {
+      setPreview(croppedImage);
+      setIsCropping(false);
+    }}
+  />
+)}
   </div>
 );
 }
