@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const categories = [
-  { name: "Education", emoji: "📚" },
-  { name: "Water", emoji: "💧" },
-  { name: "Health", emoji: "🩺" },
-  { name: "Environment", emoji: "🌱" },
-  { name: "Food", emoji: "🍲" },
-  { name: "Other", emoji: "✨" },
+  { name: "Education"},
+  { name: "Water", },
+  { name: "Health" },
+  { name: "Environment"},
+  { name: "Food"},
+  { name: "Other"},
 ];
+
+const field = "mb-4 w-full rounded-2xl border-2 border-[#C4DACE] bg-[#F7FBF9] px-4 py-3 font-normal focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black";
 
 function CampaignModal({ onClose }) {
   const [category, setCategory] = useState("");
@@ -22,51 +24,46 @@ function CampaignModal({ onClose }) {
   }
 
   return (
-    <dialog ref={dialogRef} onClose={onClose} aria-labelledby="modal-title">
-      <header>
-        <h2 id="modal-title">Start something good 💛</h2>
-        <button type="button" onClick={onClose} aria-label="Close">✕</button>
-      </header>
+  <dialog ref={dialogRef} onClose={onClose} aria-labelledby="modal-title" className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-white text-[#0b1325] shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm dark:bg-[#0b1325] dark:text-[#E9F1EC]">
+    <header className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#f2b53a] via-[#F7D98F] to-[#A9CDBE] px-6 py-5 text-[#0b1325]">
+      <h2 id="modal-title" className="text-2xl font-extrabold">Start something good 💛</h2>
+      <button type="button" onClick={onClose} aria-label="Close" className="h-10 w-10 shrink-0 rounded-full bg-white/70 font-bold hover:bg-white">✕</button>
+    </header>
 
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="title">Give it a catchy title</label>
-        <input id="title" name="title" type="text" required />
+    <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-6">
+      <label htmlFor="title" className="font-bold">Give it a catchy title</label>
+      <input id="title" name="title" type="text" placeholder="e.g. Books for Kibera" required className={field} />
 
-        <fieldset>
-          <legend>Pick a category</legend>
-          {categories.map((item) => (
-            <label key={item.name}>
-              <input
-                type="radio"
-                name="category"
-                value={item.name}
-                checked={category === item.name}
-                onChange={() => setCategory(item.name)}
-                required
-              />
-              <span>{item.emoji}</span>
-              <span>{item.name}</span>
-            </label>
-          ))}
-        </fieldset>
+      <fieldset className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <legend className="mb-2 font-bold">Pick a category</legend>
+        {categories.map((item) => (
+          <label key={item.name} className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2 border-[#C4DACE] p-3 font-semibold transition hover:shadow-md has-[:checked]:border-[#f2b53a] has-[:checked]:bg-[#F7D98F] has-[:checked]:text-[#0b1325] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[#A9CDBE] dark:border-[#2A3A55]">
+            <input type="radio" name="category" value={item.name} checked={category === item.name} onChange={() => setCategory(item.name)} required className="sr-only" />
+            <span aria-hidden="true" className="text-2xl">{item.emoji}</span>
+            <span>{item.name}</span>
+          </label>
+        ))}
+      </fieldset>
 
-        {category === "Other" && (
-          <>
-            <label htmlFor="otherCategory">Tell us your category</label>
-            <input id="otherCategory" name="otherCategory" type="text" required />
-          </>
-        )}
+      {category === "Other" && (
+        <>
+          <label htmlFor="otherCategory" className="font-bold">Tell us your category</label>
+          <input id="otherCategory" name="otherCategory" type="text" required className={field} />
+        </>
+      )}
 
-        <label htmlFor="goal">Your goal (KES)</label>
-        <input id="goal" name="goal" type="number" min="1" required />
+      <label htmlFor="goal" className="font-bold">Your goal (KES)</label>
+      <input id="goal" name="goal" type="number" min="1" placeholder="50000" required className={field} />
 
-        <label htmlFor="story">Your story</label>
-        <textarea id="story" name="story" rows="5" required />
+      <label htmlFor="story" className="font-bold">Your story</label>
+      <textarea id="story" name="story" rows="4" placeholder="Who will this help, and how?" required className={field} />
 
-        <button type="submit">Launch campaign 🚀</button>
-      </form>
-    </dialog>
-  );
+      <button type="submit" className="rounded-full bg-[#f2b53a] px-6 py-4 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]">
+        Launch campaign 🚀
+      </button>
+    </form>
+  </dialog>
+);
 }
 
 export default CampaignModal;
