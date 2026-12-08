@@ -2,10 +2,12 @@ import useTheme from "../darktheme/useDarkTheme";
 import { useState } from "react";
 import CampaignModal from "./CampaignModal";
 import { Link } from "react-router-dom";
+import UserAvatar from "./UserAvatar";
+import useAuthUser from "../hooks/useAuthUser";
 
 function AppTopBar() {
 const [isOpen, setIsOpen] = useState(false);
-
+const user = useAuthUser();
     const { theme, toggleTheme } = useTheme();
   return (
     <header className="flex items-center gap-4 border-b border-[#C4DACE] bg-white px-4 py-3 md:px-12 dark:border-[#1B2840] dark:bg-[#0b1325]">
@@ -88,13 +90,7 @@ const [isOpen, setIsOpen] = useState(false);
       </button>
 
      
-   <Link
-  to="/profile"
-  aria-label="Your profile"
-  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b53a] dark:bg-[#a9cdbe] dark:text-[#0b1325]"
->
-  AW
-</Link>
+<UserAvatar user={user} />
     {isOpen && <CampaignModal onClose={() => setIsOpen(false)} />}
     </header>
   );
