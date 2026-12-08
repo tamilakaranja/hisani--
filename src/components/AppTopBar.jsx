@@ -52,7 +52,14 @@ function AppTopBar() {
   )}
 </button>
 
-      <button type="button" className="rounded-full bg-[#f2b53a] px-5 py-3 font-bold text-[#0b1325] hover:opacity-90">Start a campaign</button>
+    <button
+  type="button"
+  aria-label="Start a campaign"
+  className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#f2b53a] px-3.5 font-bold text-[#0b1325] transition hover:bg-[#F7D98F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b53a] sm:px-5"
+>
+  <span aria-hidden="true" className="text-xl leading-none">+</span>
+  <span className="hidden sm:inline">Start a campaign</span>
+</button>
 
       <button type="button" aria-label="Notifications" className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#8FB0A0] bg-white text-[#0b1325] hover:bg-[#D3E5DC]">
 
