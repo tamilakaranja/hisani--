@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   onSnapshot,
@@ -58,8 +59,90 @@ function Avatar({ person }) {
     </div>
   );
 }
+function StoryViewer({ person, stories, isMine, onClose }) {
+  const [index, setIndex] = useState(0);
+  const story = stories[index];
 
+  function next() {
+    if (index < stories.length - 1) setIndex(index + 1);
+    else onClose();
+  }
+
+  function prev() {
+    if (index > 0) setIndex(index - 1);
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(next, 600000);
+    return () => clearTimeout(timer);
+  }, [index]);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  async function handleDelete() {
+    if (!window.confirm("Delete this story?")) return;
+    try {
+      await deleteDoc(doc(db, "stories", story.id));
+      onClose();
+    } catch (err) {
+      console.error(err);
+      alert("Couldn't delete the story. Try again.");
+    }
+  }
+
+  if (!story) return null;
+
+  return (
+    <div role="dialog" aria-label={`${person?.name || "Member"}'s story`}>
+      <div>
+        {index + 1} / {stories.length}
+      </div>
+
+      <div>
+        <Avatar person={person} />
+        <b>{person?.name || "Member"}</b>
+        <span>
+          {story.createdAt
+            ? story.createdAt
+                .toDate()
+                .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : "Just now"}
+        </span>
+
+        {isMine && (
+          <button type="button" onClick={handleDelete}>
+            Delete
+          </button>
+        )}
+
+        <button type="button" onClick={onClose} aria-label="Close story">
+          Close
+        </button>
+      </div>
+
+      <img key={story.id} src={story.imageUrl} alt="Story" />
+
+      <div>
+        <button type="button" onClick={prev}>
+          Back
+        </button>
+        <button type="button" onClick={next}>
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
 function StoriesRow() {
+  
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -67,6 +150,7 @@ function StoriesRow() {
   const [profiles, setProfiles] = useState({});
   const [uploading, setUploading] = useState(false);
   const [stories, setStories] = useState([]);
+  const [viewing, setViewing] = useState(null);
 
   useEffect(() => {
     if (!user) return;
@@ -163,7 +247,8 @@ function StoriesRow() {
   };
 
   const myStories = storiesByAuthor[user.uid] || [];
-
+const viewingStories = viewing ? storiesByAuthor[viewing] || [] : [];
+const viewingPerson = viewing === user.uid ? me : profiles[viewing];
   const people = followingIds
     .map((id) => profiles[id])
     .filter(Boolean)
@@ -180,6 +265,8 @@ function StoriesRow() {
     >
       <div className="relative w-[84px] shrink-0 text-center">
         <div
+          role="button"
+          onClick={() => myStories.length > 0 && setViewing(user.uid)}
           className={`mx-auto mb-1.5 h-[72px] w-[72px] rounded-full border-[3px] p-[3px] ${
             myStories.length > 0
               ? "border-[#f2b53a]"
@@ -227,7 +314,11 @@ function StoriesRow() {
         <button
           key={person.id}
           type="button"
-          onClick={() => navigate(`/profile/${person.id}`)}
+          onClick={() =>
+            storiesByAuthor[person.id]?.length
+              ? setViewing(person.id)
+              : navigate(`/profile/${person.id}`)
+          }
           className="w-[84px] shrink-0 text-center"
         >
           <div
@@ -244,6 +335,16 @@ function StoriesRow() {
           </span>
         </button>
       ))}
+
+      {viewing && viewingStories.length > 0 && (
+        <StoryViewer
+          key={viewing}
+          person={viewingPerson}
+          stories={viewingStories}
+          isMine={viewing === user.uid}
+          onClose={() => setViewing(null)}
+        />
+      )}
     </section>
   );
 }
