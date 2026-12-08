@@ -73,7 +73,7 @@ function StoryViewer({ person, stories, isMine, onClose }) {
   }
 
   useEffect(() => {
-    const timer = setTimeout(next, 600000);
+    const timer = setTimeout(next, 5000);
     return () => clearTimeout(timer);
   }, [index]);
 
@@ -101,43 +101,102 @@ function StoryViewer({ person, stories, isMine, onClose }) {
   if (!story) return null;
 
   return (
-    <div role="dialog" aria-label={`${person?.name || "Member"}'s story`}>
-      <div>
-        {index + 1} / {stories.length}
-      </div>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black"
+      role="dialog"
+      aria-label={`${person?.name || "Member"}'s story`}
+    >
+      <div className="relative flex h-full w-full max-w-[460px] flex-col">
+        <div className="absolute left-0 right-0 top-0 z-10 flex gap-1 px-3 pt-3">
+          {stories.map((s, i) => (
+            <div key={s.id} className="h-1 flex-1 rounded-full bg-white/30">
+              <div
+                className={`h-full rounded-full bg-white ${
+                  i <= index ? "w-full" : "w-0"
+                }`}
+                style={
+                  i === index
+                    ? { animation: "story-progress 5s linear" }
+                    : undefined
+                }
+              />
+            </div>
+          ))}
+        </div>
 
-      <div>
-        <Avatar person={person} />
-        <b>{person?.name || "Member"}</b>
-        <span>
-          {story.createdAt
-            ? story.createdAt
-                .toDate()
-                .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-            : "Just now"}
-        </span>
+        <div className="absolute left-0 right-0 top-4 z-10 flex items-center gap-3 px-4 pt-3">
+          <div className="h-10 w-10 shrink-0">
+            <Avatar person={person} />
+          </div>
 
-        {isMine && (
-          <button type="button" onClick={handleDelete}>
-            Delete
+          <div className="min-w-0 flex-1 text-white">
+            <b className="block truncate">{person?.name || "Member"}</b>
+            <span className="text-xs opacity-75">
+              {story.createdAt
+                ? story.createdAt
+                    .toDate()
+                    .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                : "Just now"}
+            </span>
+          </div>
+
+          {isMine && (
+            <button
+              type="button"
+              onClick={handleDelete}
+              className="rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/25"
+            >
+              Delete
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close story"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
           </button>
-        )}
+        </div>
 
-        <button type="button" onClick={onClose} aria-label="Close story">
-          Close
-        </button>
+        <img
+          key={story.id}
+          src={story.imageUrl}
+          alt="Story"
+          className="h-full w-full object-contain"
+        />
+
+        <button
+          type="button"
+          aria-label="Previous story"
+          onClick={prev}
+          className="absolute bottom-0 left-0 top-24 w-1/3"
+        />
+        <button
+          type="button"
+          aria-label="Next story"
+          onClick={next}
+          className="absolute bottom-0 right-0 top-24 w-2/3"
+        />
       </div>
 
-      <img key={story.id} src={story.imageUrl} alt="Story" />
-
-      <div>
-        <button type="button" onClick={prev}>
-          Back
-        </button>
-        <button type="button" onClick={next}>
-          Next
-        </button>
-      </div>
+      <style>{`
+        @keyframes story-progress {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+      `}</style>
     </div>
   );
 }
