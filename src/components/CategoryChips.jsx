@@ -1,48 +1,34 @@
-import { useState } from "react";
-import AppTopBar from "../components/AppTopBar";
-import AppSidebar from "../components/AppSidebar";
-import CategoryChips from "../components/CategoryChips";
-import CampaignCard from "../components/CampaignCard";
+const categories = ["All", "Education", "Water", "Health", "Environment", "Food"];
 
-
-const campaigns = [];
-
-function ExplorePage() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const visibleCampaigns =
-    selectedCategory === "All"
-      ? campaigns
-      : campaigns.filter((campaign) => campaign.category === selectedCategory);
-
+function CategoryChips({ selected, onSelect }) {
   return (
-    <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
-      <AppTopBar />
+    <div 
+    role="group" 
+    aria-label="Categories" 
+    className="mb-5 mt-4 flex flex-wrap gap-2.5">
 
-      <div className="mx-auto grid max-w-[1100px] gap-6 px-4 py-6 md:grid-cols-[200px_1fr]">
-        <AppSidebar />
 
-        <main className="text-[#0b1325] dark:text-[#E9F1EC]">
-          <h1 className="text-3xl font-bold">Explore causes</h1>
 
-          <CategoryChips
-            selected={selectedCategory}
-            onSelect={setSelectedCategory}
-          />
-
-          {visibleCampaigns.length === 0 ? (
-            <p>No campaigns yet.</p>
-          ) : (
-            <section aria-label="Campaigns" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleCampaigns.map((campaign) => (
-                <CampaignCard key={campaign.id} campaign={campaign} />
-              ))}
-            </section>
-          )}
-        </main>
-      </div>
+      {categories.map((category) => { 
+          const isSelected = selected === category;
+ return (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={isSelected}
+            onClick={() => onSelect(category)}
+            className={`rounded-full border px-[18px] py-2 transition ${
+              isSelected
+                ? "border-[#0b1325] bg-[#0b1325] text-white dark:border-[#a9cdbe] dark:bg-[#a9cdbe] dark:text-[#0b1325]"
+                : "border-[#8FB0A0] bg-white text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:bg-[#0b1325] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
+            }`}
+          >
+            {category}
+        </button>
+      );
+     }) }
     </div>
   );
 }
 
-export default ExplorePage;
+export default CategoryChips;
