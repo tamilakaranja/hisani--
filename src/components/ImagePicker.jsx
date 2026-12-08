@@ -19,26 +19,52 @@ function ImagePicker() {
     setPreview("");
   }
 
-  return (
-    <div>
-      <label htmlFor="image">Add a photo </label>
-      <input
-        ref={inputRef}
-        id="image"
-        name="image"
-        type="file"
-        accept="image/*"
-        onChange={handleChange}
-      />
+ return (
+  <div className="mb-4">
+    <input
+      ref={inputRef}
+      id="image"
+      name="image"
+      type="file"
+      accept="image/*"
+      onChange={handleChange}
+      className="peer sr-only"
+    />
+    <label
+      htmlFor="image"
+      className="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-[#8FB0A0] bg-[#F7FBF9] p-6 text-center font-bold transition hover:border-[#f2b53a] peer-focus-visible:ring-4 peer-focus-visible:ring-[#A9CDBE] dark:border-[#2A3A55] dark:bg-black"
+    >
+      <svg
+  width="40"
+  height="40"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth="2"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+  aria-hidden="true"
+>
+  <path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+  <circle cx="12" cy="13" r="4" />
+</svg>
+      <span>{preview ? "Change photo" : "Add a photo"}</span>
+    </label>
 
-      {preview && (
-        <div>
-          <img src={preview} alt="Preview of your campaign" />
-          <button type="button" onClick={removeImage}>Remove photo</button>
-        </div>
-      )}
-    </div>
-  );
+    {preview && (
+      <div className="relative mt-3">
+        <img src={preview} alt="Preview of your campaign" className="h-64 w-full rounded-2xl object-cover" />
+        <button
+          type="button"
+          onClick={removeImage}
+          className="absolute right-3 top-3 rounded-full bg-black/70 px-4 py-2 text-sm font-bold text-white hover:bg-black"
+        >
+          Remove photo
+        </button>
+      </div>
+    )}
+  </div>
+);
 }
 
 export default ImagePicker;
