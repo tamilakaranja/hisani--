@@ -90,7 +90,13 @@ const user = useAuthUser();
       </button>
 
      
-<UserAvatar user={user} />
+<Link
+  to="/profile"
+  aria-label="Your profile"
+  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white transition hover:opacity-80 dark:bg-[#a9cdbe] dark:text-[#0b1325]"
+>
+  <UserAvatar user={user} />
+</Link>
     {isOpen && <CampaignModal onClose={() => setIsOpen(false)} />}
     </header>
   );
