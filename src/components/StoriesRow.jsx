@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   addDoc,
+  arrayRemove,
+  arrayUnion,
   collection,
   deleteDoc,
   doc,
@@ -10,6 +12,7 @@ import {
   query,
   serverTimestamp,
   Timestamp,
+  updateDoc,
   where,
 } from "firebase/firestore";
 import { db } from "../firebase";
@@ -62,6 +65,19 @@ function Avatar({ person }) {
 function StoryViewer({ person, stories, isMine, onClose }) {
   const [index, setIndex] = useState(0);
   const story = stories[index];
+    const { user } = useAuth();
+  const liked = story?.likedBy?.includes(user?.uid);
+
+  async function handleLike() {
+    if (!user || !story) return;
+    try {
+      await updateDoc(doc(db, "stories", story.id), {
+        likedBy: liked ? arrayRemove(user.uid) : arrayUnion(user.uid),
+      });
+    } catch (err) {
+      console.error("Failed to like story:", err);
+    }
+  }
 
   function next() {
     if (index < stories.length - 1) setIndex(index + 1);
@@ -178,10 +194,36 @@ function StoryViewer({ person, stories, isMine, onClose }) {
         />
 
                 {story.caption && (
-          <p className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-8 pt-16 text-center text-white">
+          <p className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-20 pt-16 text-center text-white">
             {story.caption}
           </p>
         )}
+        <div className="absolute bottom-4 left-4 z-10">
+          <button
+            type="button"
+            onClick={handleLike}
+            aria-label={liked ? "Unlike story" : "Like story"}
+            className={`flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold hover:bg-white/25 ${
+              liked ? "text-red-500" : "text-white"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill={liked ? "currentColor" : "none"}
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            {story.likedBy?.length || 0}
+          </button>
+        </div>
+
 
         <button
           type="button"

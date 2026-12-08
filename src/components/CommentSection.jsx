@@ -12,8 +12,13 @@ function CommentSection({ postId }) {
   async function handleSubmit(e) {
     e.preventDefault();
     if (text.trim() === "") return;
-    await addComment(postId, text.trim());
-    setText("");
+    try {
+      await addComment(postId, text.trim());
+      setText("");
+    } catch (err) {
+      console.error("Comment failed:", err);
+      alert("Couldn't post your comment. Check the console for details.");
+    }
   }
 
     return (
