@@ -177,6 +177,12 @@ function StoryViewer({ person, stories, isMine, onClose }) {
           className="h-full w-full object-contain"
         />
 
+                {story.caption && (
+          <p className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-8 pt-16 text-center text-white">
+            {story.caption}
+          </p>
+        )}
+
         <button
           type="button"
           aria-label="Previous story"
@@ -210,6 +216,8 @@ function StoriesRow() {
   const [uploading, setUploading] = useState(false);
   const [stories, setStories] = useState([]);
   const [viewing, setViewing] = useState(null);
+  const [draft, setDraft] = useState(null);
+const [caption, setCaption] = useState("");
 
   useEffect(() => {
     if (!user) return;
@@ -275,21 +283,35 @@ function StoriesRow() {
     return groups;
   }, [stories]);
 
-  async function handleAddStory(e) {
+   function handleAddStory(e) {
     const file = e.target.files[0];
     e.target.value = "";
-    if (!file || !user) return;
+    if (!file) return;
+    setDraft({ file, preview: URL.createObjectURL(file) });
+    setCaption("");
+  }
+
+  function cancelDraft() {
+    if (draft) URL.revokeObjectURL(draft.preview);
+    setDraft(null);
+    setCaption("");
+  }
+
+  async function handleShareStory() {
+    if (!draft || !user) return;
 
     setUploading(true);
     try {
-      const imageUrl = await uploadToCloudinary(file);
+      const imageUrl = await uploadToCloudinary(draft.file);
       await addDoc(collection(db, "stories"), {
         authorId: user.uid,
         authorName: user.displayName || user.email.split("@")[0],
         imageUrl,
+        caption: caption.trim(),
         createdAt: serverTimestamp(),
         expiresAt: Timestamp.fromMillis(Date.now() + DAY),
       });
+      cancelDraft();
     } catch (err) {
       console.error("Failed to add story:", err);
       alert("Couldn't add your story. Check the console for details.");
@@ -297,7 +319,6 @@ function StoriesRow() {
       setUploading(false);
     }
   }
-
   if (!user) return null;
 
   const me = profiles[user.uid] || {
@@ -394,7 +415,51 @@ const viewingPerson = viewing === user.uid ? me : profiles[viewing];
           </span>
         </button>
       ))}
+      {draft && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-label="New story"
+        >
+          <div className="w-full max-w-[420px] overflow-hidden rounded-3xl bg-white dark:bg-[#0b1325]">
+            <img
+              src={draft.preview}
+              alt="Story preview"
+              className="max-h-[60vh] w-full bg-black object-contain"
+            />
 
+            <div className="p-4">
+              <input
+                type="text"
+                value={caption}
+                onChange={(e) => setCaption(e.target.value)}
+                maxLength={150}
+                placeholder="Add a caption..."
+                className="w-full rounded-full border border-[#8FB0A0] bg-white px-5 py-2.5 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC]"
+              />
+
+              <div className="mt-3 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={cancelDraft}
+                  disabled={uploading}
+                  className="rounded-full px-5 py-2.5 text-sm font-bold text-[#3E4B5C] hover:bg-[#EEF5F1] dark:text-[#9FB5AB] dark:hover:bg-[#16233B]"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleShareStory}
+                  disabled={uploading}
+                  className="rounded-full bg-[#f2b53a] px-6 py-2.5 text-sm font-bold text-[#0b1325] hover:brightness-95 disabled:opacity-50"
+                >
+                  {uploading ? "Sharing..." : "Share"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       {viewing && viewingStories.length > 0 && (
         <StoryViewer
           key={viewing}
