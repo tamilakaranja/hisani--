@@ -1,4 +1,7 @@
 import ImagePicker from "./ImagePicker";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../firebase";
+import { useAuth } from "../context/AuthContext";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -16,14 +19,41 @@ const field = "mb-4 w-full rounded-2xl border-2 border-[#C4DACE] bg-[#F7FBF9] px
 function CampaignModal({ onClose }) {
   const [category, setCategory] = useState("");
   const dialogRef = useRef(null);
+  const { user } = useAuth();
+const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!dialogRef.current.open) dialogRef.current.showModal();
   }, []);
 
-  function handleSubmit(event) {
-    event.preventDefault(); // saving comes later
+async function handleSubmit(event) {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+
+  const finalCategory =
+    formData.get("category") === "Other"
+      ? formData.get("otherCategory")
+      : formData.get("category");
+
+  setSaving(true);
+  try {
+    await addDoc(collection(db, "campaigns"), {
+      title: formData.get("title"),
+      category: finalCategory,
+      goal: Number(formData.get("goal")),
+      raised: 0,
+      story: formData.get("story"),
+      authorId: user.uid,
+      authorName: user.displayName,
+      createdAt: serverTimestamp(),
+    });
+    onClose();
+  } catch (error) {
+    console.error(error);
+    alert("Couldn't create the campaign. Try again.");
   }
+  setSaving(false);
+}
 
   return (
   <dialog ref={dialogRef} onClose={onClose} aria-labelledby="modal-title" className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-white text-[#0b1325] shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm dark:bg-[#0b1325] dark:text-[#E9F1EC]">
@@ -61,9 +91,9 @@ function CampaignModal({ onClose }) {
       <label htmlFor="story" className="font-bold">Your story</label>
       <textarea id="story" name="story" rows="4" placeholder="Who will this help, and how?" required className={field} />
 
-      <button type="submit" className="rounded-full bg-[#f2b53a] px-6 py-4 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]">
-        Launch campaign 
-      </button>
+      <button type="submit" disabled={saving} className="rounded-full bg-[#f2b53a] px-6 py-4 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F] disabled:opacity-50">
+  {saving ? "Launching..." : "Launch campaign "}
+</button>
     </form>
   </dialog>
 );
