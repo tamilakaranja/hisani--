@@ -20,14 +20,13 @@ function AlmostThereBanner({ campaign }) {
           {campaign.title}
         </h2>
         <p className="text-[#9FB5AB]">
-          {campaign.charity} · {campaign.donors} donors
+        {campaign.category} · {campaign.donors || 0} donors
         </p>
 
         <p className="mt-3.5">
-          KES {campaign.raised.toLocaleString()} raised of KES{" "}
-          {campaign.goal.toLocaleString()}. Only {campaign.daysLeft} days left
-          to close the gap.
-        </p>
+  KES {campaign.raised.toLocaleString()} raised of KES{" "}
+  {campaign.goal.toLocaleString()}.
+</p>
 
         <div className="mt-4 flex flex-wrap gap-3">
           <button
