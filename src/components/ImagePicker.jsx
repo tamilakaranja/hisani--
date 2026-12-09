@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import ImageCropper from "./ImageCropper";
 
 
@@ -9,9 +9,7 @@ function ImagePicker({ onImageChange }) {
   const inputRef = useRef(null);
 
 
-  useEffect(() => {
-    return () => URL.revokeObjectURL(preview);
-  }, [preview]);
+
 
   function handleChange(event) {
     const file = event.target.files[0];

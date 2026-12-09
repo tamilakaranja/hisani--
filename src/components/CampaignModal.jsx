@@ -46,6 +46,7 @@ async function handleSubmit(event) {
       goal: Number(formData.get("goal")),
       raised: 0,
       story: formData.get("story"),
+      imageURL,
       authorId: user.uid,
       authorName: user.displayName,
       createdAt: serverTimestamp(),
