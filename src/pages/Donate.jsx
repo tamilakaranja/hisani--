@@ -53,8 +53,8 @@ export default function Donate() {
       setStatus("Check your phone and enter your M-Pesa PIN.");
 
       // check the result every 4 seconds, for up to about 1 minute
-      for (let i = 0; i < 15; i++) {
-        await new Promise((r) => setTimeout(r, 4000));
+      for (let i = 0; i < 25; i++) {
+        await new Promise((r) => setTimeout(r, 6000));
         const s = await fetch("/api/mpesa-status", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
