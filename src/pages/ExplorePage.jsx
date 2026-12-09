@@ -6,13 +6,14 @@ import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CategoryChips from "../components/CategoryChips";
 import CampaignCard from "../components/CampaignCard";
-
+import PersonCard from "../components/PersonCard";
 
 
 function ExplorePage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
 const [campaigns, setCampaigns] = useState([]);
-
+const [search, setSearch] = useState("");
+const [people, setPeople] = useState([]);
 useEffect(() => {
   return onSnapshot(collection(db, "campaigns"), (snapshot) => {
     const time = (c) => c.createdAt?.seconds ?? Date.now() / 1000;
@@ -23,11 +24,27 @@ useEffect(() => {
     );
   });
 }, []);
-  const visibleCampaigns =
-    selectedCategory === "All"
-      ? campaigns
-      : campaigns.filter((campaign) => campaign.category === selectedCategory);
 
+useEffect(() => {
+  return onSnapshot(collection(db, "users"), (snapshot) => {
+    setPeople(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+  });
+}, []);
+ const term = search.trim().toLowerCase();
+
+const visibleCampaigns = campaigns.filter((campaign) => {
+  const matchesCategory =
+    selectedCategory === "All" || campaign.category === selectedCategory;
+  const matchesSearch =
+    !term ||
+    campaign.title?.toLowerCase().includes(term) ||
+    campaign.authorName?.toLowerCase().includes(term);
+  return matchesCategory && matchesSearch;
+});
+
+const matchingPeople = term
+  ? people.filter((person) => person.name?.toLowerCase().includes(term))
+  : [];
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
       <AppTopBar />
@@ -37,7 +54,22 @@ useEffect(() => {
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
           <h1 className="text-3xl font-bold">Explore causes</h1>
+<input
+  type="search"
+  aria-label="Search people and campaigns"
+  placeholder="Search people and campaigns"
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+/>
 
+{matchingPeople.length > 0 && (
+  <section aria-label="People">
+    <h2>People</h2>
+    {matchingPeople.map((person) => (
+      <PersonCard key={person.id} person={person} />
+    ))}
+  </section>
+)}
           <CategoryChips
             selected={selectedCategory}
             onSelect={setSelectedCategory}
