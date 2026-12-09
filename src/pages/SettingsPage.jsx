@@ -1,12 +1,25 @@
 import { useEffect, useState } from "react";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "../firebase";
+import { auth, db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
+import { signOut } from "firebase/auth";
+import { useNavigate } from "react-router-dom";
 
 function SettingsPage() {
   const { user } = useAuth();
+    const navigate = useNavigate();
+
+  async function handleLogout() {
+    try {
+      await signOut(auth);
+      navigate("/login");
+    } catch (err) {
+      console.error(err);
+      alert("Couldn't log out. Try again.");
+    }
+  }
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
@@ -171,6 +184,7 @@ function SettingsPage() {
 
             <button
               type="button"
+              onClick={handleLogout}
               className="mt-8 rounded-full border border-[#8FB0A0] px-6 py-3 font-bold text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
             >
               Log out
