@@ -20,14 +20,24 @@ export default function Donate() {
   };
 
   return (
-    <div>
+      <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
       <Navbar />
 
-      <main>
-        <h1>Donate</h1>
-        <p>You are giving to: {campaign}</p>
+      <main className="mx-auto max-w-xl px-4 py-8">
+        <h1 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+          Donate
+        </h1>
+        <p className="mt-2 text-[#3E4B5C] dark:text-[#9FB5AB]">
+          You are giving to:{" "}
+          <span className="font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+            {campaign}
+          </span>
+        </p>
 
-        <form onSubmit={handleSubmit}>
+        <form
+          onSubmit={handleSubmit}
+          className="mt-6 rounded-3xl border border-[#C4DACE] bg-white p-7 dark:border-[#1B2840] dark:bg-[#0b1325]"
+        >
           {/* amount buttons */}
           <div>
             <p>Choose an amount</p>
