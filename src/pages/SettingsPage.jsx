@@ -244,8 +244,22 @@ function SettingsPage() {
                 {updating ? "Updating..." : "Update password"}
               </button>
 
-              {pwError && <p>{pwError}</p>}
-              {pwDone && <p>Password updated</p>}
+              {pwError && (
+                <p
+                  role="alert"
+                  className="mt-3 text-sm font-bold text-red-700 dark:text-red-400"
+                >
+                  {pwError}
+                </p>
+              )}
+              {pwDone && (
+                <p
+                  role="status"
+                  className="mt-3 text-sm font-bold text-green-700 dark:text-green-400"
+                >
+                  Password updated
+                </p>
+              )}
             </form>   
 
             <button
