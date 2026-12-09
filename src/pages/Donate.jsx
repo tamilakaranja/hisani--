@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import AppTopBar from "../components/AppTopBar";
 
 const amounts = [100, 500, 1000, 5000];
 
