@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
-import cancerPatient from "../assets/CancerPatient.jpg";
+import CancerPatient from "../assets/CancerPatient.jpg";
 import hands from "../assets/hands.jpg";
 import kenyans from "../assets/kenyans.jpg";
 import kidsSmiling from "../assets/kids-smiling.jpg";
