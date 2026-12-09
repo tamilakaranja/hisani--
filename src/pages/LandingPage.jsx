@@ -206,6 +206,7 @@ export default function LandingPage() {
 
       </main>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }
