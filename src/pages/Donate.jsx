@@ -90,7 +90,7 @@ export default function Donate() {
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
-      <Navbar />
+   <AppTopBar />
 
       <main className="mx-auto max-w-xl px-4 py-8">
         <h1 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
