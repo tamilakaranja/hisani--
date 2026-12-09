@@ -6,7 +6,7 @@ import kenyans from "../assets/kenyans.jpg";
 import kidsSmiling from "../assets/kids-smiling.jpg";
 
 const slides = [
-  { src: cancerPatient, caption: "Supporting patients" },
+  { src: CancerPatient, caption: "Supporting patients" },
   { src: hands, caption: "Helping hands" },
   { src: kenyans, caption: "Kenyans giving together" },
   { src: kidsSmiling, caption: "Smiling kids" },
