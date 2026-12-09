@@ -13,11 +13,6 @@ const user = useAuthUser();
     <header className="flex items-center gap-4 border-b border-[#C4DACE] bg-white px-4 py-3 md:px-12 dark:border-[#1B2840] dark:bg-[#0b1325]">
     <a href="/home" className="text-2xl font-bold text-[#0b1325] dark:text-[#a9cdbe]">Hisani</a>
 
-      <input
-        type="search"
-        aria-label="Search"
-        placeholder="Search people, charities and causes" className="hidden max-w-lg flex-1 rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none md:block dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC] dark:placeholder-gray-400"
-      />
          <span className="flex-1" /> 
 
          <button

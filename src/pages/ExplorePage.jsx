@@ -60,14 +60,17 @@ const matchingPeople = term
   placeholder="Search people and campaigns"
   value={search}
   onChange={(e) => setSearch(e.target.value)}
+  className="mt-4 w-full rounded-full border border-[#8FB0A0] bg-white px-5 py-3 text-[#0b1325] placeholder-gray-500 focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black dark:text-[#E9F1EC] dark:placeholder-gray-400"
 />
 
 {matchingPeople.length > 0 && (
-  <section aria-label="People">
-    <h2>People</h2>
-    {matchingPeople.map((person) => (
-      <PersonCard key={person.id} person={person} />
-    ))}
+  <section aria-label="People" className="mt-5">
+    <h2 className="mb-3 text-xl font-bold">People</h2>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {matchingPeople.map((person) => (
+        <PersonCard key={person.id} person={person} />
+      ))}
+    </div>
   </section>
 )}
           <CategoryChips
@@ -77,7 +80,7 @@ const matchingPeople = term
 
           {visibleCampaigns.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-[#8FB0A0] bg-white px-6 py-12 text-center dark:border-[#2A3A55] dark:bg-[#0b1325]">
-  No campaigns yet.
+ No accounts or campaigns found
 </p>
           ) : (
             <section aria-label="Campaigns" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
