@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { collection, doc, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import CampaignRow from "../components/CampaignRow";
@@ -10,42 +10,47 @@ import StatsStrip from "../components/StatsStrip";
 import AlmostThereBanner from "../components/AlmostThereBanner";
 
 
-const campaigns = [
-  { id: 1, title: "Meals for families", charity: "Kijani Youth", raised: 170000, goal: 200000, daysLeft: 3, donors: 142 },
-  { id: 2, title: "Clean water for Turkana", charity: "Hope Springs", raised: 360000, goal: 500000, daysLeft: 8, donors: 214 },
-  { id: 3, title: "Tree planting in Kisumu", charity: "Kijani Youth", raised: 110000, goal: 200000, daysLeft: 14, donors: 96 },
-  { id: 4, title: "Books for Kibera", charity: "Mama's Hands Foundation", raised: 340000, goal: 500000, daysLeft: 21, donors: 305 },
-  { id: 5, title: "School feeding programme", charity: "Mama's Hands Foundation", raised: 200000, goal: 500000, daysLeft: 30, donors: 128 },
-];
 
 function CampaignsPage() {
   const { user } = useAuth();
   const [selectedTab, setSelectedTab] = useState("Active");
   const [campaigns, setCampaigns] = useState([]);
+  const [following, setFollowing] = useState([]);
 
-  useEffect(() => {
-    if (!user) return;
+ useEffect(() => {
+  return onSnapshot(collection(db, "campaigns"), (snapshot) => {
+    const time = (c) => c.createdAt?.seconds ?? Date.now() / 1000;
+    setCampaigns(
+      snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => time(b) - time(a))
+    );
+  });
+}, []);
 
-    const q = query(collection(db, "campaigns"), where("authorId", "==", user.uid));
+useEffect(() => {
+  if (!user) return;
 
-    return onSnapshot(q, (snapshot) => {
-      const time = (c) => c.createdAt?.seconds ?? Date.now() / 1000;
-      setCampaigns(
-        snapshot.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => time(b) - time(a))
-      );
-    });
-  }, [user]);
+  return onSnapshot(doc(db, "users", user.uid), (snap) => {
+    setFollowing(snap.data()?.following || []);
+  });
+}, [user]);
 
   const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
 
-  const featured = campaigns.length
-    ? campaigns.reduce((best, c) => (percentOf(c) > percentOf(best) ? c : best))
-    : null;
+  const myCampaigns = campaigns.filter((c) => c.authorId === user?.uid);
 
-  const others = campaigns.filter((c) => c.id !== featured?.id);
+const visibleCampaigns = campaigns.filter((c) => {
+  if (selectedTab === "My campaigns") return c.authorId === user?.uid;
+  if (selectedTab === "Following") return following.includes(c.authorId);
+  return c.raised < c.goal;
+});
 
+const featured = visibleCampaigns.length
+  ? visibleCampaigns.reduce((best, c) => (percentOf(c) > percentOf(best) ? c : best))
+  : null;
+
+const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
@@ -59,18 +64,23 @@ function CampaignsPage() {
 
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
-         <StatsStrip campaigns={campaigns} />  
-{campaigns.length === 0 && (
-  <p>You haven't started a campaign yet.</p>
+         <StatsStrip campaigns={myCampaigns} />  
+
+ {visibleCampaigns.length === 0 && (
+  <p>
+    {selectedTab === "Following"
+      ? "Campaigns from people you follow will show here."
+      : selectedTab === "My campaigns"
+      ? "You haven't started a campaign yet."
+      : "No active campaigns yet."}
+  </p>
 )}
 
 {featured && <AlmostThereBanner campaign={featured} />}
 
 {others.length > 0 && (
   <section aria-label="Your campaigns">
-    <h2>Your campaigns</h2>
-    <p>Newest first</p>
-
+   
     {others.map((campaign) => (
       <CampaignRow key={campaign.id} campaign={campaign} />
     ))}

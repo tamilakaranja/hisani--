@@ -13,7 +13,7 @@ function AlmostThereBanner({ campaign }) {
     >
       <div>
         <span className="inline-block rounded-full bg-[#f2b53a] px-3 py-1 text-xs font-bold text-[#0b1325]">
-          Almost there
+         Top campaign
         </span>
 
         <h2 className="mb-1.5 mt-3.5 text-3xl font-bold text-[#a9cdbe]">
