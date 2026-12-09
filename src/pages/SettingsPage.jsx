@@ -111,6 +111,39 @@ function SettingsPage() {
               )}
             </form>
           </section>
+                    <section>
+            <h2>Account &amp; security</h2>
+            <p>Keep your account safe.</p>
+
+            <div>
+              <label>
+                Email
+                <input type="email" value={user?.email || ""} readOnly />
+              </label>
+              {user?.emailVerified && <span>Verified</span>}
+            </div>
+
+            <form>
+              <label>
+                Current password
+                <input type="password" />
+              </label>
+
+              <label>
+                New password
+                <input type="password" />
+              </label>
+
+              <label>
+                Confirm new password
+                <input type="password" />
+              </label>
+
+              <button type="submit">Update password</button>
+            </form>
+
+            <button type="button">Log out</button>
+          </section>
         </main>
       </div>
     </div>
