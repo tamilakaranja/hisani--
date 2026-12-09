@@ -1,15 +1,28 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import { collection, onSnapshot } from "firebase/firestore";
+import { db } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CategoryChips from "../components/CategoryChips";
 import CampaignCard from "../components/CampaignCard";
 
 
-const campaigns = [];
 
 function ExplorePage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+const [campaigns, setCampaigns] = useState([]);
 
+useEffect(() => {
+  return onSnapshot(collection(db, "campaigns"), (snapshot) => {
+    const time = (c) => c.createdAt?.seconds ?? Date.now() / 1000;
+    setCampaigns(
+      snapshot.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => time(b) - time(a))
+    );
+  });
+}, []);
   const visibleCampaigns =
     selectedCategory === "All"
       ? campaigns
