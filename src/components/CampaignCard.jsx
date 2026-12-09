@@ -1,4 +1,8 @@
+import { useState } from "react";
+import CampaignDetailsModal from "./CampaignDetailsModal";
+
 function CampaignCard({ campaign }) {
+  const [showDetails, setShowDetails] = useState(false);
   const percent = Math.min(100, Math.round((campaign.raised / campaign.goal) * 100));
   return (
     <article className="rounded-3xl border border-[#C4DACE] bg-white p-4 dark:border-[#1B2840] dark:bg-[#0b1325]">
@@ -30,6 +34,11 @@ function CampaignCard({ campaign }) {
         className="mt-3.5 w-full rounded-full bg-[#f2b53a] py-3 font-bold text-[#0b1325] hover:opacity-90"
       >
         Donate</button>
+        <button type="button" onClick={() => setShowDetails(true)}>Learn more</button>
+
+{showDetails && (
+  <CampaignDetailsModal campaign={campaign} onClose={() => setShowDetails(false)} />
+)}
     </article>
   );
 }
