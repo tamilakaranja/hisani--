@@ -7,6 +7,7 @@ import { useState } from "react";
 import CommentSection from "./CommentSection";
 import { doc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 import { notify, removeNotification } from "../utils/notifications";
+import ProfileAvatar from "./ProfileAvatar";
 
 function PostCard({ post }) {
  const percent = post.goal ? Math.round((post.raised / post.goal) * 100) : 0;
@@ -89,9 +90,8 @@ async function handleDelete() {
   return (
        <article className="mt-5 rounded-3xl border border-[#C4DACE] bg-white p-6 dark:border-[#1B2840] dark:bg-[#0b1325]">
    <div className="flex items-center gap-3.5">
-  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b1325] font-bold text-white dark:bg-[#a9cdbe] dark:text-[#0b1325]">
-    {post.authorName?.slice(0, 2).toUpperCase()}
-  </div>
+<ProfileAvatar userId={post.authorId} fallbackName={post.authorName} />
+
 
   <div className="min-w-0 flex-1">
     <b className="text-[#0b1325] dark:text-[#E9F1EC]">{post.authorName}</b>

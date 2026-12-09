@@ -1,7 +1,10 @@
+import ProfileAvatar from "./ProfileAvatar";
+
 import { useEffect, useRef, useState } from "react";
 import EmojiPicker from "emoji-picker-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import { useAuth } from "../context/AuthContext";
 
 const MAX_CHARS = 500;
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
@@ -24,6 +27,7 @@ async function uploadToCloudinary(file) {
   return data.secure_url;
 }
 function PhotoIcon() {
+  const { user } = useAuth();
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="3" y="4" width="18" height="16" rx="3" />
@@ -140,12 +144,7 @@ function CreatePost() {
     >
       {/* Writing area */}
       <div className="flex gap-3">
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#f2b53a] text-lg font-bold text-[#0b1325]"
-          aria-hidden="true"
-        >
-          {initial}
-        </div>
+      <ProfileAvatar userId={user?.uid} fallbackName={name} />
 
         <textarea
           ref={textareaRef}
