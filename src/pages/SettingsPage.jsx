@@ -1,5 +1,24 @@
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
+import { useEffect, useState } from "react";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase";
+import { useAuth } from "../context/AuthContext";
+  const { user } = useAuth();
+  const [name, setName] = useState("");
+  const [location, setLocation] = useState("");
+  const [bio, setBio] = useState("");
+
+  useEffect(() => {
+    if (!user) return;
+    getDoc(doc(db, "users", user.uid)).then((snap) => {
+      const data = snap.data() || {};
+      setName(data.name || user.displayName || "");
+      setLocation(data.location || "");
+      setBio(data.bio || "");
+    });
+  }, [user]);
+
 
 function SettingsPage() {
    return (
@@ -24,25 +43,20 @@ function SettingsPage() {
             <form>
               <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 Display name
-                <input
-                  type="text"
-                  className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base font-normal text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
-                />
+              value={name}
+onChange={(e) => setName(e.target.value)}
               </label>
 
               <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 Location
-                <input
-                  type="text"
-                  className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base font-normal text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
-                />
+              value={location}
+onChange={(e) => setLocation(e.target.value)}
               </label>
 
               <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 Bio
-                <textarea
-                  className="mt-2 h-24 w-full resize-none rounded-2xl border border-[#C4DACE] bg-white px-4 py-3 text-base font-normal text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
-                />
+               value={bio}
+onChange={(e) => setBio(e.target.value)}
               </label>
 
               <button
