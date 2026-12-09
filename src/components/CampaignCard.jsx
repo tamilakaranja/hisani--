@@ -29,12 +29,23 @@ function CampaignCard({ campaign }) {
         KES {campaign.raised.toLocaleString()} of KES {campaign.goal.toLocaleString()}
       </p>
 
-      <button
-        type="button"
-        className="mt-3.5 w-full rounded-full bg-[#f2b53a] py-3 font-bold text-[#0b1325] hover:opacity-90"
-      >
-        Donate</button>
-        <button type="button" onClick={() => setShowDetails(true)}>Learn more</button>
+     <div className="mt-4 flex flex-col gap-2">
+  <button
+    type="button"
+    className="w-full rounded-full bg-[#f2b53a] py-3 font-bold text-[#0b1325] transition hover:bg-[#F7D98F]"
+  >
+    Donate
+  </button>
+
+  <button
+    type="button"
+    onClick={() => setShowDetails(true)}
+    className="w-full rounded-full py-2 font-semibold text-[#3E4B5C] underline-offset-4 transition hover:text-[#0b1325] hover:underline dark:text-[#a9cdbe] dark:hover:text-[#E9F1EC]"
+  >
+    Learn more
+  </button>
+</div>
+
 
 {showDetails && (
   <CampaignDetailsModal campaign={campaign} onClose={() => setShowDetails(false)} />
