@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
 
 const amounts = [100, 500, 1000, 5000];
 
 export default function Donate() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const campaign = params.get("campaign") || "Hisani";
 
   const [amount, setAmount] = useState(500);
@@ -14,6 +17,16 @@ export default function Donate() {
   const [status, setStatus] = useState("");
   const [statusType, setStatusType] = useState("info"); // info | success | error
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(true);
+
+  // only logged-in users can see this page
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      if (!user) navigate("/login");
+      else setChecking(false);
+    });
+    return unsub;
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -72,6 +85,8 @@ export default function Donate() {
     }
     setBusy(false);
   };
+
+  if (checking) return null;
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
