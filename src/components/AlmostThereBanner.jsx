@@ -1,11 +1,32 @@
+import { deleteDoc, doc } from "firebase/firestore";
+import { db } from "../firebase";
+import { useAuth } from "../context/AuthContext";
+import { useState } from "react";
+import CampaignModal from "./CampaignModal";
+import CampaignDetailsModal from "./CampaignDetailsModal";
 
-function AlmostThereBanner({ campaign }) {
+function AlmostThereBanner({ campaign, showActions }) {
   const percent = Math.round((campaign.raised / campaign.goal) * 100);
 
   const radius = 54;
   const circumference = 2 * Math.PI * radius;
   const filled = (percent / 100) * circumference;
+const { user } = useAuth();
+const isOwner = showActions && user?.uid === campaign.authorId;
 
+async function handleDelete() {
+  if (!window.confirm("Delete this campaign? This can't be undone.")) return;
+
+  try {
+    await deleteDoc(doc(db, "campaigns", campaign.id));
+  } catch (error) {
+    console.error(error);
+    alert("Couldn't delete the campaign. Try again.");
+  }
+}
+
+const [showEdit, setShowEdit] = useState(false);
+const [showDetails, setShowDetails] = useState(false);
   return (
     <section
       aria-label="Almost there"
@@ -35,12 +56,30 @@ function AlmostThereBanner({ campaign }) {
           >
             Donate now
           </button>
-          <button
-            type="button"
-            className="rounded-full border border-[#8FB0A0] px-6 py-3 font-semibold text-[#E9F1EC] hover:bg-[#16233B]"
-          >
-            Learn more
-          </button>
+         <button
+  type="button"
+  onClick={() => setShowDetails(true)}
+  className="rounded-full border border-[#8FB0A0] px-6 py-3 font-semibold text-[#E9F1EC] hover:bg-[#16233B]"
+>
+  Learn more
+</button>
+          {isOwner && (
+  <button
+    type="button"
+    onClick={() => setShowEdit(true)}
+    className="rounded-full border border-[#a9cdbe] px-6 py-3 font-semibold text-[#a9cdbe] transition hover:bg-[#16233B]"
+  >
+    Edit
+  </button>
+)}          {isOwner && (
+  <button
+    type="button"
+    onClick={handleDelete}
+    className="rounded-full border border-red-400 px-6 py-3 font-semibold text-red-400 transition hover:bg-red-500 hover:text-white"
+  >
+    Delete
+  </button>
+)}
         </div>
       </div>
 
@@ -65,6 +104,13 @@ function AlmostThereBanner({ campaign }) {
           <small className="text-xs text-[#a9cdbe]">funded</small>
         </div>
       </div>
+      {showEdit && (
+  <CampaignModal campaign={campaign} onClose={() => setShowEdit(false)} />
+)}
+
+{showDetails && (
+  <CampaignDetailsModal campaign={campaign} onClose={() => setShowDetails(false)} />
+)}
     </section>
   );
 }

@@ -3,8 +3,8 @@ import ImageCropper from "./ImageCropper";
 
 
 
-function ImagePicker({ onImageChange }) {
-  const [preview, setPreview] = useState("");
+function ImagePicker({ onImageChange, initialImage = "" }) {
+  const [preview, setPreview] = useState(initialImage);
   const [isCropping, setIsCropping] = useState(false);
   const inputRef = useRef(null);
 
@@ -65,7 +65,7 @@ function ImagePicker({ onImageChange }) {
         </div>
       )}
 
-      {preview && !isCropping && (
+      {preview.startsWith("blob:") && !isCropping && (
         <button
           type="button"
           onClick={() => setIsCropping(true)}

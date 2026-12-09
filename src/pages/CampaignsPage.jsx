@@ -6,7 +6,7 @@ import CampaignRow from "../components/CampaignRow";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CampaignTabs from "../components/CampaignTabs";
-import StatsStrip from "../components/StatsStrip";
+
 import AlmostThereBanner from "../components/AlmostThereBanner";
 
 
@@ -38,7 +38,7 @@ useEffect(() => {
 
   const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
 
-  const myCampaigns = campaigns.filter((c) => c.authorId === user?.uid);
+  
 
 const visibleCampaigns = campaigns.filter((c) => {
   if (selectedTab === "My campaigns") return c.authorId === user?.uid;
@@ -64,7 +64,7 @@ const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
 
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
-         <StatsStrip campaigns={myCampaigns} />  
+        
 
  {visibleCampaigns.length === 0 && (
   <p>
@@ -76,13 +76,19 @@ const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
   </p>
 )}
 
-{featured && <AlmostThereBanner campaign={featured} />}
+{featured && (
+  <AlmostThereBanner campaign={featured} showActions={selectedTab === "My campaigns"} />
+)}
 
 {others.length > 0 && (
   <section aria-label="Your campaigns">
    
     {others.map((campaign) => (
-      <CampaignRow key={campaign.id} campaign={campaign} />
+      <CampaignRow
+  key={campaign.id}
+  campaign={campaign}
+  showActions={selectedTab === "My campaigns"}
+/>
     ))}
   </section>
 )}

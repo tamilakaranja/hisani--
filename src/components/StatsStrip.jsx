@@ -1,7 +1,7 @@
 function StatsStrip({ campaigns }) {
-  const activeCount = campaigns.length;
+  const activeCount = campaigns.filter((c) => c.raised < c.goal).length;
   const totalRaised = campaigns.reduce((sum, c) => sum + c.raised, 0);
-  const nextDeadline = Math.min(...campaigns.map((c) => c.daysLeft));
+  const totalGoal = campaigns.reduce((sum, c) => sum + c.goal, 0);
  
  
   const tileClass =
@@ -29,10 +29,10 @@ function StatsStrip({ campaigns }) {
         <span className={labelClass}>raised so far</span>
       </div>
 
-    <div className={tileClass}>
-        <b className={numberClass}>{nextDeadline} days</b>
-        <span className={labelClass}>to the next deadline</span>
-      </div>
+<div className={tileClass}>
+  <b className={numberClass}>KES {totalGoal.toLocaleString()}</b>
+  <span className={labelClass}>total goal</span>
+</div>
     </section>
   );
 }
