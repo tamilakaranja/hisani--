@@ -8,25 +8,37 @@ function CampaignDetailsModal({ campaign, onClose }) {
     if (!dialogRef.current.open) dialogRef.current.showModal();
   }, []);
 
-  return (
-    <dialog ref={dialogRef} onClose={onClose} aria-labelledby="details-title">
-      <button type="button" onClick={onClose} aria-label="Close">✕</button>
+ return (
+  <dialog ref={dialogRef} onClose={onClose} aria-labelledby="details-title" className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-3xl bg-white text-[#0b1325] shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm dark:bg-[#0b1325] dark:text-[#E9F1EC]">
+    <div className="relative h-56 bg-gradient-to-r from-[#f2b53a] via-[#F7D98F] to-[#A9CDBE]">
+      {campaign.imageURL && (
+        <img src={campaign.imageURL} alt="" className="h-full w-full object-cover" />
+      )}
+      <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 h-10 w-10 rounded-full bg-white/80 font-bold text-[#0b1325] hover:bg-white">✕</button>
+    </div>
 
-      {campaign.imageURL && <img src={campaign.imageURL} alt="" />}
-
-      <h2 id="details-title">{campaign.title}</h2>
-      <p>{campaign.authorName} · {campaign.category}</p>
-
-      <p>{campaign.story}</p>
-
-      <progress value={percent} max="100" />
-      <p>
-        KES {campaign.raised.toLocaleString()} of KES {campaign.goal.toLocaleString()} · {percent}%
+    <div className="p-6">
+      <h2 id="details-title" className="text-2xl font-extrabold">{campaign.title}</h2>
+      <p className="mt-1 text-sm text-[#3E4B5C] dark:text-[#a9cdbe]">
+        {campaign.authorName} · {campaign.category}
       </p>
 
-      <button type="button">Donate</button>
-    </dialog>
-  );
+      <p className="mt-4 whitespace-pre-line">{campaign.story}</p>
+
+      <div className="mb-1.5 mt-5 h-3 rounded-full bg-[#D3E5DC] dark:bg-[#16233B]">
+        <div className="h-full rounded-full bg-[#f2b53a]" style={{ width: `${percent}%` }} />
+      </div>
+      <p className="text-sm text-[#3E4B5C] dark:text-[#a9cdbe]">
+        KES {campaign.raised.toLocaleString()} of KES {campaign.goal.toLocaleString()} ·{" "}
+        <b className="text-[#0b1325] dark:text-[#E9F1EC]">{percent}%</b>
+      </p>
+
+      <button type="button" className="mt-5 w-full rounded-full bg-[#f2b53a] py-3 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]">
+        Donate
+      </button>
+    </div>
+  </dialog>
+);
 }
 
 export default CampaignDetailsModal;
