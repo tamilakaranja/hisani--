@@ -48,7 +48,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents,
-          generationConfig: { maxOutputTokens: 400 },
+        generationConfig: { maxOutputTokens: 1500 },
         }),
       }
     );
