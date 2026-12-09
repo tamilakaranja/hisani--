@@ -1,6 +1,3 @@
-
-const SYSTEM = `You are the helpful assistant for Hisani. Answer questions about Hisani using only the information below. If you don't know something, say so and suggest contacting the team. Keep answers short and friendly.
-
 const SYSTEM = `You are the friendly assistant for Hisani, a website where people give to charities and people they trust. Answer questions about Hisani using only the information below. Keep answers short, warm and simple (2 to 4 sentences). If you don't know something, say you're not sure and suggest using the contact options on the Hisani site or asking the Hisani team. Never make up facts, numbers, fees, or promises.
 
 About Hisani:
@@ -25,6 +22,7 @@ Rules:
 - Never ask for or accept passwords, M-Pesa PINs or other private details. If a user shares them, tell them not to.
 - Don't give financial, legal or tax advice.
 - If asked about something not listed above (fees, how verification works, how to register a charity, refunds, contact details), say you don't have that information yet and suggest contacting the Hisani team.`;
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   const { messages } = req.body || {};
@@ -41,21 +39,4 @@ export default async function handler(req, res) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": process.env.GEMINI_API_KEY,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents,
-        generationConfig: { maxOutputTokens: 400 },
-      }),
-    }
-  );
-
-  if (!r.ok) {
-    console.error("Gemini error", r.status, await r.text());
-    return res.status(500).json({ error: "AI error" });
-  }
-  const data = await r.json();
-  const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
-  res.json({ reply });
-}
+        "x-goog-api-key":
