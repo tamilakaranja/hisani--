@@ -96,12 +96,19 @@ function SettingsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-6 rounded-full bg-[#f2b53a] px-6 py-3 font-bold text-[#0b1325] hover:brightness-95"
+                className="mt-6 rounded-full bg-[#f2b53a] px-6 py-3 font-bold text-[#0b1325] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving ? "Saving..." : "Save changes"}
               </button>
 
-              {saved && <p>Saved</p>}
+              {saved && (
+                <p
+                  role="status"
+                  className="mt-3 text-sm font-bold text-green-700 dark:text-green-400"
+                >
+                  Saved
+                </p>
+              )}
             </form>
           </section>
         </main>
