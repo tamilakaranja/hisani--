@@ -111,39 +111,71 @@ function SettingsPage() {
               )}
             </form>
           </section>
-                    <section>
-            <h2>Account &amp; security</h2>
-            <p>Keep your account safe.</p>
+                       <section className="mt-5 rounded-3xl border border-[#C4DACE] bg-white p-7 dark:border-[#1B2840] dark:bg-[#0b1325]">
+            <h2 className="font-serif text-2xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+              Account &amp; security
+            </h2>
+            <p className="mt-1 text-[#3E4B5C] dark:text-[#9FB5AB]">
+              Keep your account safe.
+            </p>
 
             <div>
-              <label>
+              <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 Email
-                <input type="email" value={user?.email || ""} readOnly />
+                <input
+                  type="email"
+                  value={user?.email || ""}
+                  readOnly
+                  className="mt-2 h-12 w-full cursor-not-allowed rounded-2xl border border-[#C4DACE] bg-white px-4 text-base font-normal text-[#3E4B5C] focus:outline-none dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#9FB5AB]"
+                />
               </label>
-              {user?.emailVerified && <span>Verified</span>}
+              {user?.emailVerified && (
+                <span className="mt-2 inline-block rounded-full bg-[#D3E5DC] px-3 py-1 text-xs font-bold text-[#0b1325] dark:bg-[#16233B] dark:text-[#E9F1EC]">
+                  Verified
+                </span>
+              )}
             </div>
 
             <form>
-              <label>
+              <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 Current password
-                <input type="password" />
+                <input
+                  type="password"
+                  className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base font-normal text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
+                />
               </label>
 
-              <label>
+              <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 New password
-                <input type="password" />
+                <input
+                  type="password"
+                  className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base font-normal text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
+                />
               </label>
 
-              <label>
+              <label className="mt-5 block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
                 Confirm new password
-                <input type="password" />
+                <input
+                  type="password"
+                  className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base font-normal text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
+                />
               </label>
 
-              <button type="submit">Update password</button>
+              <button
+                type="submit"
+                className="mt-6 rounded-full bg-[#f2b53a] px-6 py-3 font-bold text-[#0b1325] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Update password
+              </button>
             </form>
 
-            <button type="button">Log out</button>
-          </section>
+            <button
+              type="button"
+              className="mt-8 rounded-full border border-[#8FB0A0] px-6 py-3 font-bold text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
+            >
+              Log out
+            </button>
+          </section>    
         </main>
       </div>
     </div>
