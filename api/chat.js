@@ -24,19 +24,45 @@ Rules:
 - If asked about something not listed above (fees, how verification works, how to register a charity, refunds, contact details), say you don't have that information yet and suggest contacting the Hisani team.`;
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).end();
-  const { messages } = req.body || {};
-  if (!Array.isArray(messages)) return res.status(400).json({ error: "Bad request" });
+  try {
+    if (req.method !== "POST") return res.status(405).end();
+    const { messages } = req.body || {};
+    if (!Array.isArray(messages)) return res.status(400).json({ error: "Bad request" });
 
-  const contents = messages.slice(-10).map((m) => ({
-    role: m.role === "assistant" ? "model" : "user",
-    parts: [{ text: String(m.content).slice(0, 1000) }],
-  }));
+    const key = (process.env.GEMINI_API_KEY || "").trim();
+    if (!key) return res.status(500).json({ error: "GEMINI_API_KEY is missing on the server" });
 
-  const r = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key":
+    const contents = messages.slice(-10).map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: String(m.content).slice(0, 1000) }],
+    }));
+
+    const r = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents,
+          generationConfig: { maxOutputTokens: 400 },
+        }),
+      }
+    );
+
+    if (!r.ok) {
+      const text = await r.text();
+      console.error("Gemini error", r.status, text);
+      return res.status(500).json({ error: "Gemini " + r.status, detail: text.slice(0, 300) });
+    }
+    const data = await r.json();
+    const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
+    res.json({ reply });
+  } catch (e) {
+    console.error("Crash", e);
+    res.status(500).json({ error: "Crash", detail: String(e).slice(0, 300) });
+  }
+}
