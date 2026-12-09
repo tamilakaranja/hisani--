@@ -20,7 +20,12 @@ function CampaignDetailsModal({ campaign, onClose }) {
     <div className="p-6">
       <h2 id="details-title" className="text-2xl font-extrabold">{campaign.title}</h2>
       <p className="mt-1 text-sm text-[#3E4B5C] dark:text-[#a9cdbe]">
-        <Link to={`/profile/${campaign.authorId}`}>{campaign.authorName}</Link> · {campaign.category}
+     <Link
+  to={`/profile/${campaign.authorId}`}
+  className="font-semibold text-[#0b1325] underline-offset-2 hover:text-[#8a5f00] hover:underline dark:text-[#E9F1EC] dark:hover:text-[#f2b53a]"
+>
+  {campaign.authorName}
+</Link> · {campaign.category}
       </p>
 
       <p className="mt-4 whitespace-pre-line">{campaign.story}</p>
@@ -36,6 +41,7 @@ function CampaignDetailsModal({ campaign, onClose }) {
       <button type="button" className="mt-5 w-full rounded-full bg-[#f2b53a] py-3 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]">
         Donate
       </button>
+      <Link to={`/profile/${campaign.authorId}`}>View profile</Link>
     </div>
   </dialog>
 );
