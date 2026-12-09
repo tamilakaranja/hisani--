@@ -110,6 +110,11 @@ async function handleDelete() {
     </button>
   )}
 </div> 
+{post.text && (
+  <p className="mt-4 whitespace-pre-wrap break-words text-base leading-relaxed text-[#0b1325] dark:text-[#E9F1EC]">
+    {post.text}
+  </p>
+)}
 {post.imageUrls?.length > 0 && (
   <div
     className={`mt-4 grid gap-2 overflow-hidden rounded-2xl ${
@@ -122,7 +127,7 @@ async function handleDelete() {
         src={url}
         alt="Post attachment"
         className={`w-full object-cover ${
-          post.imageUrls.length === 1 ? "max-h-[28rem]" : "aspect-square"
+          post.imageUrls.length === 1 ? "max-h-80" : "aspect-square"
         }`}
       />
     ))}
