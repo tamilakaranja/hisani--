@@ -20,13 +20,14 @@ export default async function handler(req, res) {
     });
 
     const data = await r.json().catch(() => ({}));
-    if (data.ResultCode !== undefined) {
-      return res.json({
-        status: String(data.ResultCode) === "0" ? "success" : "failed",
-        message: data.ResultDesc,
-      });
-    }
-    res.json({ status: "pending" });
+    console.log("STK query", JSON.stringify(data));
+
+    if (data.ResultCode === undefined) return res.json({ status: "pending" });
+
+    const code = String(data.ResultCode);
+    if (code === "0") return res.json({ status: "success" });
+    if (code === "4999") return res.json({ status: "pending" }); // still processing
+    return res.json({ status: "failed", message: data.ResultDesc });
   } catch (e) {
     console.error("Status crash", e);
     res.json({ status: "pending" });
