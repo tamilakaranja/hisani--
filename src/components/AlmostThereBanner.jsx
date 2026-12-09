@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 import CampaignModal from "./CampaignModal";
 import CampaignDetailsModal from "./CampaignDetailsModal";
+import { useNavigate } from "react-router-dom";
 
 function AlmostThereBanner({ campaign, showActions }) {
   const percent = Math.round((campaign.raised / campaign.goal) * 100);
@@ -12,6 +13,7 @@ function AlmostThereBanner({ campaign, showActions }) {
   const circumference = 2 * Math.PI * radius;
   const filled = (percent / 100) * circumference;
 const { user } = useAuth();
+const navigate = useNavigate();
 const isOwner = showActions && user?.uid === campaign.authorId;
 
 async function handleDelete() {
@@ -52,6 +54,9 @@ const [showDetails, setShowDetails] = useState(false);
         <div className="mt-4 flex flex-wrap gap-3">
           <button
             type="button"
+            onClick={() =>
+              navigate(`/donate?campaign=${encodeURIComponent(campaign.title)}`)
+            }
             className="rounded-full bg-[#f2b53a] px-6 py-3 font-bold text-[#0b1325] hover:opacity-90"
           >
             Donate now

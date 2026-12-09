@@ -38,12 +38,12 @@ function CampaignDetailsModal({ campaign, onClose }) {
         <b className="text-[#0b1325] dark:text-[#E9F1EC]">{percent}%</b>
       </p>
 <div className="mt-5 flex flex-col gap-2">
-  <button
-    type="button"
-    className="w-full rounded-full bg-[#f2b53a] py-3 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]"
+  <Link
+    to={`/donate?id=${campaign.id}&campaign=${encodeURIComponent(campaign.title)}`}
+    className="block w-full rounded-full bg-[#f2b53a] py-3 text-center text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]"
   >
     Donate
-  </button>
+  </Link>
 
   <Link
     to={`/profile/${campaign.authorId}`}

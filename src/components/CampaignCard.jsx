@@ -32,12 +32,12 @@ function CampaignCard({ campaign }) {
       </p>
 
      <div className="mt-4 flex flex-col gap-2">
-  <button
-    type="button"
-    className="w-full rounded-full bg-[#f2b53a] py-3 font-bold text-[#0b1325] transition hover:bg-[#F7D98F]"
+  <Link
+    to={`/donate?id=${campaign.id}&campaign=${encodeURIComponent(campaign.title)}`}
+    className="block w-full rounded-full bg-[#f2b53a] py-3 text-center font-bold text-[#0b1325] transition hover:bg-[#F7D98F]"
   >
     Donate
-  </button>
+  </Link>
 
   <button
     type="button"

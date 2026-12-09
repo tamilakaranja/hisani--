@@ -3,7 +3,7 @@ import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 import CampaignModal from "./CampaignModal";
-
+import { Link } from "react-router-dom";
 
 function CampaignRow({ campaign, showActions }) {
   const percent = Math.round((campaign.raised / campaign.goal) * 100);
@@ -63,12 +63,12 @@ const [showEdit, setShowEdit] = useState(false);
       </div>
 
      <div className="flex shrink-0 flex-col gap-2">
-  <button
-    type="button"
-    className="rounded-full border-2 border-[#0b1325] bg-white px-5 py-2.5 font-bold text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#a9cdbe] dark:bg-transparent dark:text-[#a9cdbe] dark:hover:bg-[#16233B]"
+  <Link
+    to={`/donate?id=${campaign.id}&campaign=${encodeURIComponent(campaign.title)}`}
+    className="rounded-full border-2 border-[#0b1325] bg-white px-5 py-2.5 text-center font-bold text-[#0b1325] hover:bg-[#D3E5DC] dark:border-[#a9cdbe] dark:bg-transparent dark:text-[#a9cdbe] dark:hover:bg-[#16233B]"
   >
     Donate
-  </button>
+  </Link>
 {isOwner && (
   <button
     type="button"

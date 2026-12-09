@@ -13,6 +13,7 @@ import MessagesPage from "./pages/MessagesPage.jsx";
 import NotificationsPage from "./pages/NotificationsPage";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
+import Donate from "./pages/Donate";
 
 
 
@@ -38,7 +39,7 @@ export default function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/:id" element={<ProfilePage />} />
     <Route path="/settings" element={<SettingsPage />} />
-
+<Route path="/donate" element={<Donate />} />
 
       </Routes>
 
