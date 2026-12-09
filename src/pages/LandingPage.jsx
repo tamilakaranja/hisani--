@@ -3,6 +3,7 @@ import heroImage from "../assets/man.jpg";
 import TrustStrip from "../components/TrustStrip";
 import Footer from "../components/Footer";
 
+import ChatWidget from "../components/ChatWidget";
 
 // how it works section 
 const steps = [
