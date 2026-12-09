@@ -12,7 +12,7 @@ import CampaignsPage from "./pages/CampaignsPage.jsx";
 import MessagesPage from "./pages/MessagesPage.jsx";
 import NotificationsPage from "./pages/NotificationsPage";
 import ProfilePage from "./pages/ProfilePage";
-
+import SettingsPage from "./pages/SettingsPage";
 
 
 
@@ -37,7 +37,7 @@ export default function App() {
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/:id" element={<ProfilePage />} />
-     
+    <Route path="/settings" element={<SettingsPage />} />
 
 
       </Routes>
