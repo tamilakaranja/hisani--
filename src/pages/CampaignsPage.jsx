@@ -1,11 +1,14 @@
+import { useEffect, useState } from "react";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { db } from "../firebase";
+import { useAuth } from "../context/AuthContext";
 import CampaignRow from "../components/CampaignRow";
-
-import { useState } from "react";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CampaignTabs from "../components/CampaignTabs";
 import StatsStrip from "../components/StatsStrip";
 import AlmostThereBanner from "../components/AlmostThereBanner";
+
 
 const campaigns = [
   { id: 1, title: "Meals for families", charity: "Kijani Youth", raised: 170000, goal: 200000, daysLeft: 3, donors: 142 },
@@ -16,19 +19,32 @@ const campaigns = [
 ];
 
 function CampaignsPage() {
-    const [selectedTab, setSelectedTab] = useState("Active");
+  const { user } = useAuth();
+  const [selectedTab, setSelectedTab] = useState("Active");
+  const [campaigns, setCampaigns] = useState([]);
 
+  useEffect(() => {
+    if (!user) return;
 
-const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
+    const q = query(collection(db, "campaigns"), where("authorId", "==", user.uid));
 
-const featured = campaigns.reduce((best, c) =>
-  percentOf(c) > percentOf(best) ? c : best
-);
+    return onSnapshot(q, (snapshot) => {
+      const time = (c) => c.createdAt?.seconds ?? Date.now() / 1000;
+      setCampaigns(
+        snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => time(b) - time(a))
+      );
+    });
+  }, [user]);
 
-const endingSoon = campaigns
-  .filter((c) => c.id !== featured.id)
-  .sort((a, b) => a.daysLeft - b.daysLeft);
+  const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
 
+  const featured = campaigns.length
+    ? campaigns.reduce((best, c) => (percentOf(c) > percentOf(best) ? c : best))
+    : null;
+
+  const others = campaigns.filter((c) => c.id !== featured?.id);
 
 
   return (
@@ -44,17 +60,22 @@ const endingSoon = campaigns
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
          <StatsStrip campaigns={campaigns} />  
- <AlmostThereBanner campaign={featured} />
+{campaigns.length === 0 && (
+  <p>You haven't started a campaign yet.</p>
+)}
 
+{featured && <AlmostThereBanner campaign={featured} />}
 
-           <section aria-label="Ending soon">
-    <h2>Ending soon</h2>
-    <p>Closest deadline first</p>
+{others.length > 0 && (
+  <section aria-label="Your campaigns">
+    <h2>Your campaigns</h2>
+    <p>Newest first</p>
 
-    {endingSoon.map((campaign) => (
+    {others.map((campaign) => (
       <CampaignRow key={campaign.id} campaign={campaign} />
     ))}
   </section>
+)}
         </main>
       </div>
     </div>
