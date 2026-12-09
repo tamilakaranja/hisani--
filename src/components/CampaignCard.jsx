@@ -1,5 +1,7 @@
 import { useState } from "react";
 import CampaignDetailsModal from "./CampaignDetailsModal";
+import { Link } from "react-router-dom";
+
 
 function CampaignCard({ campaign }) {
   const [showDetails, setShowDetails] = useState(false);
@@ -15,7 +17,7 @@ function CampaignCard({ campaign }) {
         {campaign.title}
       </h3>
       <p className="text-sm text-[#3E4B5C] dark:text-[#a9cdbe]">
-       {campaign.authorName} · {campaign.category}
+       <Link to={`/profile/${campaign.authorId}`}>{campaign.authorName}</Link> · {campaign.category}
       </p>
 
       <div className="mb-1.5 mt-3 h-2 rounded-full bg-[#D3E5DC] dark:bg-[#16233B]">

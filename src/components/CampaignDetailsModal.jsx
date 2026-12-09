@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-
+import { Link } from "react-router-dom";
 function CampaignDetailsModal({ campaign, onClose }) {
   const dialogRef = useRef(null);
   const percent = Math.min(100, Math.round((campaign.raised / campaign.goal) * 100));
@@ -20,7 +20,7 @@ function CampaignDetailsModal({ campaign, onClose }) {
     <div className="p-6">
       <h2 id="details-title" className="text-2xl font-extrabold">{campaign.title}</h2>
       <p className="mt-1 text-sm text-[#3E4B5C] dark:text-[#a9cdbe]">
-        {campaign.authorName} · {campaign.category}
+        <Link to={`/profile/${campaign.authorId}`}>{campaign.authorName}</Link> · {campaign.category}
       </p>
 
       <p className="mt-4 whitespace-pre-line">{campaign.story}</p>
