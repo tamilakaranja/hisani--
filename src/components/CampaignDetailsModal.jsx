@@ -37,11 +37,21 @@ function CampaignDetailsModal({ campaign, onClose }) {
         KES {campaign.raised.toLocaleString()} of KES {campaign.goal.toLocaleString()} ·{" "}
         <b className="text-[#0b1325] dark:text-[#E9F1EC]">{percent}%</b>
       </p>
+<div className="mt-5 flex flex-col gap-2">
+  <button
+    type="button"
+    className="w-full rounded-full bg-[#f2b53a] py-3 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]"
+  >
+    Donate
+  </button>
 
-      <button type="button" className="mt-5 w-full rounded-full bg-[#f2b53a] py-3 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F]">
-        Donate
-      </button>
-      <Link to={`/profile/${campaign.authorId}`}>View profile</Link>
+  <Link
+    to={`/profile/${campaign.authorId}`}
+    className="w-full rounded-full border-2 border-[#8FB0A0] py-2.5 text-center font-bold text-[#0b1325] transition hover:bg-[#D3E5DC] dark:border-[#2A3A55] dark:text-[#E9F1EC] dark:hover:bg-[#16233B]"
+  >
+    View profile
+  </Link>
+</div>
     </div>
   </dialog>
 );
