@@ -2,6 +2,7 @@ import ImagePicker from "./ImagePicker";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
+import { uploadToCloudinary } from "../utils/cloudinary";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -21,6 +22,7 @@ function CampaignModal({ onClose }) {
   const dialogRef = useRef(null);
   const { user } = useAuth();
 const [saving, setSaving] = useState(false);
+const [image, setImage] = useState(null);
 
   useEffect(() => {
     if (!dialogRef.current.open) dialogRef.current.showModal();
@@ -37,6 +39,7 @@ async function handleSubmit(event) {
 
   setSaving(true);
   try {
+    const imageURL = image ? await uploadToCloudinary(image) : "";
     await addDoc(collection(db, "campaigns"), {
       title: formData.get("title"),
       category: finalCategory,
@@ -63,7 +66,7 @@ async function handleSubmit(event) {
     </header>
 
     <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-6">
-     <ImagePicker />
+     <ImagePicker onImageChange={setImage} />
       <label htmlFor="title" className="font-bold">Give it a catchy title</label>
       <input id="title" name="title" type="text" placeholder="e.g. Books for Kibera" required className={field} />
 
