@@ -80,10 +80,14 @@ export default function Donate() {
               className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
             />
           </div> 
-
           {/* phone number */}
-          <div>
-            <label htmlFor="phone">M-Pesa phone number</label>
+          <div className="mt-5">
+            <label
+              htmlFor="phone"
+              className="block text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]"
+            >
+              M-Pesa phone number
+            </label>
             <input
               id="phone"
               type="tel"
@@ -91,27 +95,42 @@ export default function Donate() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
+              className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base text-[#0b1325] placeholder-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
             />
           </div>
 
           {/* anonymous */}
-          <label>
+          <label className="mt-5 flex cursor-pointer items-center gap-3 text-[#0b1325] dark:text-[#E9F1EC]">
             <input
               type="checkbox"
               checked={anonymous}
               onChange={(e) => setAnonymous(e.target.checked)}
+              className="h-5 w-5 accent-[#f2b53a]"
             />
             Donate anonymously
           </label>
 
-          <button type="submit">Donate KES {amount} with M-Pesa</button>
+          <button
+            type="submit"
+            className="mt-6 w-full rounded-full bg-[#f2b53a] px-6 py-3.5 text-base font-bold text-[#0b1325] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Donate KES {Number(amount).toLocaleString()} with M-Pesa
+          </button>
 
-          <p>
+          <p className="mt-4 text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
             You will get a prompt on your phone to enter your M-Pesa PIN.
             Nothing is taken until you confirm.
           </p>
 
-          {status && <p>{status}</p>}
+          {status && (
+            <p
+              role="status"
+              className="mt-3 text-sm font-bold text-green-700 dark:text-green-400"
+            >
+              {status}
+            </p>
+          )}
+        
         </form>
       </main>
     </div>
