@@ -7,6 +7,7 @@ import { auth, db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 
 const MAX_CHARS = 500;
+const MAX_IMAGES = 4;
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
@@ -83,14 +84,20 @@ function CreatePost() {
     return () => document.removeEventListener("mousedown", onClick);
   }, [showEmoji]);
 
-  function handleImageChange(e) {
-    const files = Array.from(e.target.files);
-    setImages((prev) => [
-      ...prev,
-      ...files.map((file) => ({ file, preview: URL.createObjectURL(file) })),
-    ]);
-    e.target.value = "";
+ function handleImageChange(e) {
+  const files = Array.from(e.target.files);
+  const space = MAX_IMAGES - images.length;
+
+  if (files.length > space) {
+    alert(`You can add up to ${MAX_IMAGES} images.`);
   }
+
+  setImages((prev) => [
+    ...prev,
+    ...files.slice(0, space).map((file) => ({ file, preview: URL.createObjectURL(file) })),
+  ]);
+  e.target.value = "";
+}
 
   function removeImage(index) {
     URL.revokeObjectURL(images[index].preview);
@@ -188,6 +195,7 @@ function CreatePost() {
               type="file"
               accept="image/*"
               multiple
+             disabled={images.length >= MAX_IMAGES} 
               onChange={handleImageChange}
               className="hidden"
             />
