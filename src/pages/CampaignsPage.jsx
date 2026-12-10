@@ -39,9 +39,11 @@ useEffect(() => {
   const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
 
   
-
 const visibleCampaigns = campaigns.filter((c) => {
   if (selectedTab === "My campaigns") return c.authorId === user?.uid;
+
+  if (c.status !== "approved") return false;
+
   if (selectedTab === "Following") return following.includes(c.authorId);
   return c.raised < c.goal;
 });
