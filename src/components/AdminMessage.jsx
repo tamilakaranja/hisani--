@@ -14,10 +14,10 @@ function AdminMessage({ campaign }) {
 
   if (campaign.status !== "needs_info") return null;
 
-  return (
-    <aside>
-      <h2>Hisani needs more info for "{campaign.title}"</h2>
-      <p>{note}</p>
+    return (
+    <aside className="my-4 rounded-3xl border-2 border-[#f2b53a] bg-[#F7D98F] p-5 text-[#0b1325]">
+      <h2 className="text-lg font-extrabold">Hisani needs more info for "{campaign.title}"</h2>
+      <p className="mt-2 rounded-2xl bg-white/70 p-3 font-semibold">{note}</p>
     </aside>
   );
 }
