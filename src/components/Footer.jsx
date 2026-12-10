@@ -15,31 +15,21 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-10">
+              <div className="grid grid-cols-2 gap-10">
           <div>
             <h4 className="text-sm font-medium">Get started</h4>
             <div className="mt-3 space-y-2">
-              <Link to="/join/seekers" className={linkClass}>
-               Features
-              </Link>
-              <Link to="/join/providers" className={linkClass}>
-               About Hisani
-              </Link>
-              <Link to="/career-guidance" className={linkClass}>
-              Contact us
-              </Link>
+        
+              <Link to="/about" className={linkClass}>About Hisani</Link>
+              <Link to="/contact" className={linkClass}>Contact us</Link>
             </div>
           </div>
 
           <div>
             <h4 className="text-sm font-medium">Account</h4>
             <div className="mt-3 space-y-2">
-              <Link to="/login" className={linkClass}>
-                Log in
-              </Link>
-              <Link to="/register" className={linkClass}>
-                Sign Up
-              </Link>
+              <Link to="/login" className={linkClass}>Log in</Link>
+              <Link to="/signup" className={linkClass}>Sign Up</Link>
             </div>
           </div>
         </div>
