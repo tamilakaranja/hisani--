@@ -377,28 +377,28 @@ hisani--/
 The screenshots below demonstrate the visual design and main features of Hisani.
 
 ### Landing Page
-![Landing Page](screenshots/landingpage.png)
+![Landing Page](./screenshots/landingpage.png)
 
 ### Home Feed
-![Home Feed](screenshots/homepage.png)
+![Home Feed](./screenshots/homepage.png)
 
 ### Explore Page
-![Explore Page](screenshots/explorepage.png)
+![Explore Page](./screenshots/explorepage.png)
 
 ### Campaigns
-![Campaigns](screenshots/campaignspage.png)
+![Campaigns](./screenshots/campaignspage.png)
 
 ### Messages
-![Messages](screenshots/messagespage.png)
+![Messages](./screenshots/messagespage.png)
 
 ### Notifications
-![Notifications](screenshots/notificationspage.png)
+![Notifications](./screenshots/notificationspage.png)
 
 ### User Profile
-![User Profile](screenshots/profilepage.png)
+![User Profile](./screenshots/profilepage.png)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/adminpage.png)
+![Admin Dashboard](./screenshots/adminpage.png)
 
 
 ## Future Improvements
