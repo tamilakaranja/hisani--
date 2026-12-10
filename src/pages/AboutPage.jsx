@@ -44,6 +44,37 @@ function AboutPage() {
             className="aspect-[4/3] w-full rounded-[32px] border border-[#C4DACE] object-cover dark:border-[#1B2840]"
           />
         </header>
+                <section className="mx-auto grid max-w-[1120px] gap-4 px-4 py-14 sm:px-10 md:grid-cols-[1fr_1.5fr] md:gap-14">
+          <h2 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+            Who we are
+          </h2>
+          <p className="text-lg leading-relaxed text-[#3E4B5C] dark:text-[#9FB5AB]">
+            Hisani is a social giving platform built in Kenya. We bring
+            verified charities, campaigns and the people who support them into
+            one place, so giving is simple, visible and shared.
+          </p>
+        </section>
+
+        <section className="mx-auto grid max-w-[1120px] gap-4 border-t border-[#C4DACE] px-4 py-14 sm:px-10 md:grid-cols-[1fr_1.5fr] md:gap-14 dark:border-[#1B2840]">
+          <h2 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+            Our mission
+          </h2>
+          <p className="text-lg leading-relaxed text-[#3E4B5C] dark:text-[#9FB5AB]">
+            To make giving easy and trusted for everyone in Kenya, by
+            connecting people to verified charities and letting them give in a
+            few taps with M-Pesa.
+          </p>
+        </section>
+
+        <section className="mx-auto grid max-w-[1120px] gap-4 border-t border-[#C4DACE] px-4 py-14 sm:px-10 md:grid-cols-[1fr_1.5fr] md:gap-14 dark:border-[#1B2840]">
+          <h2 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+            Our vision
+          </h2>
+          <p className="text-lg leading-relaxed text-[#3E4B5C] dark:text-[#9FB5AB]">
+            A Kenya where generosity is part of everyday life, and every
+            community has the support it needs to thrive.
+          </p>
+        </section>
       </main>
 
       <Footer />
