@@ -1,10 +1,10 @@
 import ImagePicker from "./ImagePicker";
-import { addDoc, updateDoc, doc, collection, serverTimestamp } from "firebase/firestore";
+import { writeBatch, updateDoc, doc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { uploadToCloudinary } from "../utils/cloudinary";
 import { useEffect, useRef, useState } from "react";
-
+import VerificationFields from "./VerificationFields";
 const categories = [
   { name: "Education" },
   { name: "Water" },
@@ -15,6 +15,15 @@ const categories = [
 ];
 
 const field = "mb-4 w-full rounded-2xl border-2 border-[#C4DACE] bg-[#F7FBF9] px-4 py-3 font-normal focus:border-[#f2b53a] focus:outline-none dark:border-[#2A3A55] dark:bg-black";
+
+
+const toDataURL = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 
 function CampaignModal({ onClose, campaign }) {
   const isEditing = Boolean(campaign);
@@ -41,6 +50,17 @@ function CampaignModal({ onClose, campaign }) {
         ? formData.get("otherCategory")
         : formData.get("category");
 
+const proof = formData.get("proof");
+if (!isEditing && proof.size > 700 * 1024) {
+  alert("Your proof file must be under 700KB.");
+  return;
+}
+const photos = formData.getAll("photos");
+if (!isEditing && photos.length < 10) {
+  alert("Please choose at least 10 photos.");
+  return;
+}
+
     setSaving(true);
     try {
       const imageURL = image
@@ -58,14 +78,27 @@ function CampaignModal({ onClose, campaign }) {
       if (isEditing) {
         await updateDoc(doc(db, "campaigns", campaign.id), data);
       } else {
-        await addDoc(collection(db, "campaigns"), {
-          ...data,
-          raised: 0,
-          authorId: user.uid,
-          authorName: user.displayName,
-          createdAt: serverTimestamp(),
-        });
-      }
+  const campaignRef = doc(collection(db, "campaigns"));
+  const batch = writeBatch(db);
+batch.set(doc(db, "campaignRequests", campaignRef.id), {
+  authorId: user.uid,
+  fullName: formData.get("fullName"),
+  phone: formData.get("phone"),
+  reason: formData.get("reason"),
+  social: formData.get("social"),
+  proof: await toDataURL(proof),
+  photos: await Promise.all(photos.map((photo) => uploadToCloudinary(photo))),
+});
+  // private details, kept separate from the public campaign
+  batch.set(doc(db, "campaignRequests", campaignRef.id), {
+    authorId: user.uid,
+    fullName: formData.get("fullName"),
+    phone: formData.get("phone"),
+    proof: await toDataURL(proof),
+  });
+
+  await batch.commit();
+}
       onClose();
     } catch (error) {
       console.error(error);
@@ -111,7 +144,7 @@ function CampaignModal({ onClose, campaign }) {
 
         <label htmlFor="story" className="font-bold">Your story</label>
         <textarea id="story" name="story" rows="4" defaultValue={campaign?.story} placeholder="Who will this help, and how?" required className={field} />
-
+{!isEditing && <VerificationFields />}
         <button type="submit" disabled={saving} className="rounded-full bg-[#f2b53a] px-6 py-4 text-lg font-extrabold text-[#0b1325] transition hover:bg-[#F7D98F] disabled:opacity-50">
           {saving ? "Saving..." : isEditing ? "Save changes" : "Launch campaign"}
         </button>
