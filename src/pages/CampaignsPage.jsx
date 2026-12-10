@@ -6,6 +6,7 @@ import CampaignRow from "../components/CampaignRow";
 import AppTopBar from "../components/AppTopBar";
 import AppSidebar from "../components/AppSidebar";
 import CampaignTabs from "../components/CampaignTabs";
+import AdminMessage from "../components/AdminMessage";
 
 import AlmostThereBanner from "../components/AlmostThereBanner";
 
@@ -63,9 +64,8 @@ const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
          <h1 className="text-4xl font-bold">Campaigns</h1>
-
-          <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
-
+{selectedTab === "My campaigns" &&
+  visibleCampaigns.map((c) => <AdminMessage key={c.id} campaign={c} />)}
         
 
  {visibleCampaigns.length === 0 && (
