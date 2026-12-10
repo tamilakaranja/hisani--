@@ -1,27 +1,96 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import { useState, useEffect } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "../firebase";
+import AppTopBar from "../components/AppTopBar";
 
 const amounts = [100, 500, 1000, 5000];
 
 export default function Donate() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const campaign = params.get("campaign") || "Hisani";
 
   const [amount, setAmount] = useState(500);
   const [phone, setPhone] = useState("");
   const [anonymous, setAnonymous] = useState(false);
   const [status, setStatus] = useState("");
+  const [statusType, setStatusType] = useState("info"); // info | success | error
+  const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(true);
 
-  const handleSubmit = (e) => {
+  // only logged-in users can see this page
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      if (!user) navigate("/login");
+      else setChecking(false);
+    });
+    return unsub;
+  }, [navigate]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // M-Pesa will be connected here in a later step
-    setStatus("M-Pesa payment will be connected next.");
+    if (busy) return;
+    setBusy(true);
+    setStatusType("info");
+    setStatus("Sending the request to M-Pesa...");
+
+    try {
+      const res = await fetch("/api/mpesa-stk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, amount, reference: campaign }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatusType("error");
+        setStatus(data.error || "Could not start the payment. Please try again.");
+        setBusy(false);
+        return;
+      }
+
+      setStatus("Check your phone and enter your M-Pesa PIN.");
+
+      // check the result every 4 seconds, for up to about 1 minute
+      for (let i = 0; i < 25; i++) {
+        await new Promise((r) => setTimeout(r, 6000));
+        const s = await fetch("/api/mpesa-status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ checkoutRequestId: data.checkoutRequestId }),
+        }).then((r) => r.json());
+
+        if (s.status === "success") {
+          setStatusType("success");
+          setStatus("Thank you! Your donation was received.");
+          setBusy(false);
+          return;
+        }
+        if (s.status === "failed") {
+          setStatusType("error");
+          setStatus(s.message || "The payment was not completed.");
+          setBusy(false);
+          return;
+        }
+      }
+
+      setStatusType("error");
+      setStatus(
+        "We didn't get a confirmation yet. If money left your account, please contact the Hisani team."
+      );
+    } catch {
+      setStatusType("error");
+      setStatus("Something went wrong. Please try again.");
+    }
+    setBusy(false);
   };
 
+  if (checking) return null;
+
   return (
-      <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
-      <Navbar />
+    <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
+   <AppTopBar />
 
       <main className="mx-auto max-w-xl px-4 py-8">
         <h1 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
@@ -38,7 +107,7 @@ export default function Donate() {
           onSubmit={handleSubmit}
           className="mt-6 rounded-3xl border border-[#C4DACE] bg-white p-7 dark:border-[#1B2840] dark:bg-[#0b1325]"
         >
-                  {/* amount buttons */}
+          {/* amount buttons */}
           <div>
             <p className="text-sm font-bold text-[#0b1325] dark:text-[#E9F1EC]">
               Choose an amount
@@ -50,6 +119,7 @@ export default function Donate() {
                   key={a}
                   aria-pressed={amount === a}
                   onClick={() => setAmount(a)}
+                  disabled={busy}
                   className={`rounded-full border px-5 py-2.5 text-sm font-bold transition ${
                     amount === a
                       ? "border-[#f2b53a] bg-[#f2b53a] text-[#0b1325]"
@@ -77,9 +147,11 @@ export default function Donate() {
               value={amount}
               onChange={(e) => setAmount(Number(e.target.value))}
               required
+              disabled={busy}
               className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base text-[#0b1325] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
             />
-          </div> 
+          </div>
+
           {/* phone number */}
           <div className="mt-5">
             <label
@@ -95,6 +167,7 @@ export default function Donate() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
+              disabled={busy}
               className="mt-2 h-12 w-full rounded-2xl border border-[#C4DACE] bg-white px-4 text-base text-[#0b1325] placeholder-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f2b53a] dark:border-[#1B2840] dark:bg-[#060d1c] dark:text-[#E9F1EC]"
             />
           </div>
@@ -112,9 +185,12 @@ export default function Donate() {
 
           <button
             type="submit"
+            disabled={busy}
             className="mt-6 w-full rounded-full bg-[#f2b53a] px-6 py-3.5 text-base font-bold text-[#0b1325] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Donate KES {Number(amount).toLocaleString()} with M-Pesa
+            {busy
+              ? "Waiting for M-Pesa..."
+              : `Donate KES ${Number(amount).toLocaleString()} with M-Pesa`}
           </button>
 
           <p className="mt-4 text-sm text-[#3E4B5C] dark:text-[#9FB5AB]">
@@ -125,12 +201,17 @@ export default function Donate() {
           {status && (
             <p
               role="status"
-              className="mt-3 text-sm font-bold text-green-700 dark:text-green-400"
+              className={`mt-3 text-sm font-bold ${
+                statusType === "error"
+                  ? "text-red-600 dark:text-red-400"
+                  : statusType === "success"
+                  ? "text-green-700 dark:text-green-400"
+                  : "text-[#3E4B5C] dark:text-[#9FB5AB]"
+              }`}
             >
               {status}
             </p>
           )}
-        
         </form>
       </main>
     </div>
