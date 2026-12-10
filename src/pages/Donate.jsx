@@ -61,9 +61,11 @@ export default function Donate() {
           body: JSON.stringify({ checkoutRequestId: data.checkoutRequestId }),
         }).then((r) => r.json());
 
-        if (s.status === "success") {
+      
+                if (s.status === "success") {
           setStatusType("success");
           setStatus("Thank you! Your donation was received.");
+          setTimeout(() => navigate("/campaigns"), 2000);
           setBusy(false);
           return;
         }
