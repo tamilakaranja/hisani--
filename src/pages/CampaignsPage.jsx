@@ -44,7 +44,11 @@ useEffect(() => {
   const isMine = selectedTab === "My campaigns" || Boolean(status);
 
   const visibleCampaigns = campaigns.filter((c) => {
-    if (isMine) return c.authorId === user?.uid && (!status || c.status === status);
+    if (isMine) {
+  if (c.authorId !== user?.uid) return false;
+  if (status) return c.status === status;
+  return c.status === "approved" && c.raised < c.goal;
+}
     if (c.status !== "approved") return false;
     if (selectedTab === "Following") return following.includes(c.authorId);
     return c.raised < c.goal;
@@ -68,7 +72,7 @@ useEffect(() => {
 
           <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
-          {isMine && visibleCampaigns.map((c) => <AdminMessage key={c.id} campaign={c} />)}
+          {status && visibleCampaigns.map((c) => <AdminMessage key={c.id} campaign={c} />)}
 
           {visibleCampaigns.length === 0 && <p>No campaigns here yet.</p>}
 

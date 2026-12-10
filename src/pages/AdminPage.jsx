@@ -1,17 +1,25 @@
 import { useEffect, useState } from "react";
-import { collection, doc, getDoc, onSnapshot, query, updateDoc, where } from "firebase/firestore";
-import { db } from "../firebase";
+import { collection, doc, getDoc, onSnapshot, updateDoc } from "firebase/firestore";
+import { signOut } from "firebase/auth";
+import { auth, db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { ADMIN_EMAIL } from "../utils/admin";
 
 const button = "rounded-full px-5 py-2 font-extrabold transition hover:opacity-80";
 const link = "rounded-full border-2 border-[#A9CDBE] px-4 py-2 font-bold";
+const page = "min-h-screen bg-[#EEF5F1] px-4 py-8 text-[#0b1325] dark:bg-black dark:text-[#E9F1EC]";
+
+const tabs = {
+  Waiting: ["pending", "needs_info"],
+  Approved: ["approved"],
+  Rejected: ["rejected"],
+};
 
 function RequestCard({ campaign }) {
   const [details, setDetails] = useState(null);
 
   useEffect(() => {
-    getDoc(doc(db, "campaignRequests", campaign.id)).then((snap) => setDetails(snap.data()));
+    return onSnapshot(doc(db, "campaignRequests", campaign.id), (snap) => setDetails(snap.data()));
   }, [campaign.id]);
 
   const setStatus = (status) => updateDoc(doc(db, "campaigns", campaign.id), { status });
@@ -53,36 +61,63 @@ function RequestCard({ campaign }) {
       )}
 
       <div className="flex flex-wrap gap-3 pt-2">
-        <button onClick={() => setStatus("approved")} className={`${button} bg-[#A9CDBE] text-[#0b1325]`}>Approve</button>
+        {campaign.status !== "approved" && (
+          <button onClick={() => setStatus("approved")} className={`${button} bg-[#A9CDBE] text-[#0b1325]`}>Approve</button>
+        )}
         <button onClick={askForMore} className={`${button} bg-[#f2b53a] text-[#0b1325]`}>Ask for more</button>
-        <button onClick={() => setStatus("rejected")} className={`${button} bg-red-600 text-white`}>Reject</button>
+        {campaign.status !== "rejected" && (
+          <button onClick={() => setStatus("rejected")} className={`${button} bg-red-600 text-white`}>Reject</button>
+        )}
       </div>
     </article>
   );
 }
+
 function AdminPage() {
   const { user } = useAuth();
   const isAdmin = user?.email === ADMIN_EMAIL;
-  const [requests, setRequests] = useState([]);
+  const [campaigns, setCampaigns] = useState([]);
+  const [selected, setSelected] = useState("Waiting");
 
   useEffect(() => {
     if (!isAdmin) return;
-    const waiting = query(collection(db, "campaigns"), where("status", "in", ["pending", "needs_info"]));
-    return onSnapshot(waiting, (snapshot) =>
-      setRequests(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })))
+    return onSnapshot(collection(db, "campaigns"), (snapshot) =>
+      setCampaigns(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })))
     );
   }, [isAdmin]);
 
-  const page = "min-h-screen bg-[#EEF5F1] px-4 py-8 text-[#0b1325] dark:bg-black dark:text-[#E9F1EC]";
-
   if (!isAdmin) return <p className={page}>Admins only.</p>;
+
+  const inTab = (name) => campaigns.filter((c) => tabs[name].includes(c.status));
+  const visible = inTab(selected);
 
   return (
     <main className={page}>
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
-        <h1 className="text-4xl font-bold">Campaign requests</h1>
-        {requests.length === 0 && <p>No requests waiting.</p>}
-        {requests.map((campaign) => (
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-4xl font-bold">Admin dashboard</h1>
+          <button onClick={() => signOut(auth).then(() => window.location.assign("/login"))} className={`${button} bg-[#A9CDBE] text-[#0b1325]`}>
+            Log out
+          </button>
+        </header>
+
+        <nav className="flex flex-wrap gap-3">
+          {Object.keys(tabs).map((name) => (
+            <button
+              key={name}
+              onClick={() => setSelected(name)}
+              aria-pressed={selected === name}
+              className={`${button} border-2 ${
+                selected === name ? "border-[#f2b53a] bg-[#f2b53a] text-[#0b1325]" : "border-[#A9CDBE]"
+              }`}
+            >
+              {name} ({inTab(name).length})
+            </button>
+          ))}
+        </nav>
+
+        {visible.length === 0 && <p>Nothing here yet.</p>}
+        {visible.map((campaign) => (
           <RequestCard key={campaign.id} campaign={campaign} />
         ))}
       </div>
