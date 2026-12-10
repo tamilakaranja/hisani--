@@ -22,7 +22,7 @@ function VerificationFields() {
       <label htmlFor="proof" className="font-bold">Document proving your organisation exists (under 700KB)</label>
       <input id="proof" name="proof" type="file" accept="image/*,.pdf" required className={fileField} />
 
-      <label htmlFor="photos" className="font-bold">Photos of your work (at least 10)</label>
+     <label htmlFor="photos" className="font-bold">Photos of your work (at least 2)</label>
       <input id="photos" name="photos" type="file" accept="image/*" multiple required className={fileField} />
 
       <label className="flex items-start gap-3 rounded-2xl bg-[#F7D98F] p-4 font-semibold text-[#0b1325]">

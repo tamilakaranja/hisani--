@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { collection, doc, getDoc, onSnapshot, query, updateDoc, where } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
+import { ADMIN_EMAIL } from "../utils/admin";
 
 const button = "rounded-full px-5 py-2 font-extrabold transition hover:opacity-80";
 const link = "rounded-full border-2 border-[#A9CDBE] px-4 py-2 font-bold";
@@ -58,16 +59,10 @@ function RequestCard({ campaign }) {
     </article>
   );
 }
-
 function AdminPage() {
   const { user } = useAuth();
-  const [isAdmin, setIsAdmin] = useState(false);
+  const isAdmin = user?.email === ADMIN_EMAIL;
   const [requests, setRequests] = useState([]);
-
-  useEffect(() => {
-    if (!user) return;
-    return onSnapshot(doc(db, "users", user.uid), (snap) => setIsAdmin(snap.data()?.role === "admin"));
-  }, [user]);
 
   useEffect(() => {
     if (!isAdmin) return;

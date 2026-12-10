@@ -14,6 +14,7 @@ import NotificationsPage from "./pages/NotificationsPage";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
 import Donate from "./pages/Donate";
+import AdminPage from "./pages/AdminPage";
 
 
 
@@ -40,7 +41,7 @@ export default function App() {
         <Route path="/profile/:id" element={<ProfilePage />} />
     <Route path="/settings" element={<SettingsPage />} />
 <Route path="/donate" element={<Donate />} />
-
+<Route path="/admin" element={<AdminPage />} />
       </Routes>
 
     </BrowserRouter>

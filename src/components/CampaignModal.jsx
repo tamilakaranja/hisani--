@@ -24,6 +24,17 @@ const toDataURL = (file) =>
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width * scale;
+  canvas.height = img.height * scale;
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  return new Promise((resolve) =>
+    canvas.toBlob((blob) => resolve(new File([blob], "photo.jpg", { type: "image/jpeg" })), "image/jpeg", 0.8)
+  );
+}
 
 function CampaignModal({ onClose, campaign }) {
   const isEditing = Boolean(campaign);
@@ -50,21 +61,22 @@ function CampaignModal({ onClose, campaign }) {
         ? formData.get("otherCategory")
         : formData.get("category");
 
-const proof = formData.get("proof");
-if (!isEditing && proof.size > 700 * 1024) {
-  alert("Your proof file must be under 700KB.");
-  return;
-}
-const photos = formData.getAll("photos");
-if (!isEditing && photos.length < 10) {
-  alert("Please choose at least 10 photos.");
-  return;
-}
+    const proof = formData.get("proof");
+    if (!isEditing && proof.size > 700 * 1024) {
+      alert("Your proof file must be under 700KB.");
+      return;
+    }
+
+    const photos = formData.getAll("photos");
+    if (!isEditing && photos.length < 2) {
+      alert("Please choose at least 2 photos.");
+      return;
+    }
 
     setSaving(true);
     try {
       const imageURL = image
-        ? await uploadToCloudinary(image)
+        ? await uploadToCloudinary(await shrink(image))
         : campaign?.imageURL || "";
 
       const data = {
@@ -78,27 +90,34 @@ if (!isEditing && photos.length < 10) {
       if (isEditing) {
         await updateDoc(doc(db, "campaigns", campaign.id), data);
       } else {
-  const campaignRef = doc(collection(db, "campaigns"));
-  const batch = writeBatch(db);
-batch.set(doc(db, "campaignRequests", campaignRef.id), {
-  authorId: user.uid,
-  fullName: formData.get("fullName"),
-  phone: formData.get("phone"),
-  reason: formData.get("reason"),
-  social: formData.get("social"),
-  proof: await toDataURL(proof),
-  photos: await Promise.all(photos.map((photo) => uploadToCloudinary(photo))),
-});
-  // private details, kept separate from the public campaign
-  batch.set(doc(db, "campaignRequests", campaignRef.id), {
-    authorId: user.uid,
-    fullName: formData.get("fullName"),
-    phone: formData.get("phone"),
-    proof: await toDataURL(proof),
-  });
+        const campaignRef = doc(collection(db, "campaigns"));
+        const batch = writeBatch(db);
 
-  await batch.commit();
-}
+        // public campaign
+        batch.set(campaignRef, {
+          ...data,
+          raised: 0,
+          status: "pending",
+          authorId: user.uid,
+          authorName: user.displayName,
+          createdAt: serverTimestamp(),
+        });
+
+        // private details for the admin
+        batch.set(doc(db, "campaignRequests", campaignRef.id), {
+          authorId: user.uid,
+          fullName: formData.get("fullName"),
+          phone: formData.get("phone"),
+          reason: formData.get("reason"),
+          social: formData.get("social"),
+          proof: await toDataURL(proof),
+          photos: await Promise.all(
+            photos.map(async (photo) => uploadToCloudinary(await shrink(photo)))
+          ),
+        });
+
+        await batch.commit();
+      }
       onClose();
     } catch (error) {
       console.error(error);

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import logo from "../assets/logo.png";
+import { ADMIN_EMAIL } from "../utils/admin";
 
 
 
@@ -22,11 +23,11 @@ function LoginPage() {
   setMessage("");
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+    const { user } = await signInWithEmailAndPassword(auth, email, password);
 
     setIsError(false);
     setMessage("Login successful! Redirecting...");
-    setTimeout(() => navigate("/home"), 1000);
+    setTimeout(() => navigate(user.email === ADMIN_EMAIL ? "/admin" : "/home"), 1000);
   } catch (error) {
     setIsError(true);
     if (
