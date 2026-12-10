@@ -299,3 +299,31 @@ Visit Hisani here:
 ├── .env.local
 ├── .gitignore
 └── eslint.config.js
+
+## Screenshots
+
+The screenshots below demonstrate the visual design and main features of Hisani.
+
+### Landing Page
+![Landing Page](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/landingpage.png)
+
+### Home Feed
+![Home Feed](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/homepage.png)
+
+### Explore Page
+![Explore Page](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/explorepage.png)
+
+### Campaigns
+![Campaigns](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/campaignspage.png)
+
+### Messages
+![Messages](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/messagespage.png)
+
+### Notifications
+![Notifications](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/notificationspage.png)
+
+### User Profile
+![User Profile](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/profilepage.png)
+
+### Admin Dashboard
+![Admin Dashboard](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/adminpage.png)
