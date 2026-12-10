@@ -115,25 +115,25 @@ async function handleDelete() {
     {post.text}
   </p>
 )}
+
 {post.imageUrls?.length > 0 && (
   <div
-    className={`mt-4 grid gap-2 overflow-hidden rounded-2xl ${
+    className={`mt-4 grid max-w-md gap-2 ${
       post.imageUrls.length === 1 ? "grid-cols-1" : "grid-cols-2"
     }`}
   >
-    {post.imageUrls.map((url) => (
+    {post.imageUrls.slice(0, 4).map((url, index) => (
       <img
         key={url}
         src={url}
         alt="Post attachment"
-        className={`w-full object-cover ${
-          post.imageUrls.length === 1 ? "max-h-80" : "aspect-square"
-        }`}
+        className={`w-full rounded-2xl object-cover ${
+          post.imageUrls.length === 1 ? "max-h-72" : "h-40"
+        } ${post.imageUrls.length === 3 && index === 0 ? "col-span-2" : ""}`}
       />
     ))}
   </div>
 )}
-
 
 {post.charityName && (
       <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-[#C4DACE] p-3.5 dark:border-[#1B2840]">
