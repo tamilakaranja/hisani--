@@ -75,6 +75,43 @@ function AboutPage() {
             community has the support it needs to thrive.
           </p>
         </section>
+               <section className="mx-auto max-w-[1120px] border-t border-[#C4DACE] px-4 py-14 sm:px-10 dark:border-[#1B2840]">
+          <h2 className="font-serif text-4xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+            What we stand for
+          </h2>
+
+          <div className="mt-7 grid gap-5 md:grid-cols-3">
+            <div className="rounded-[28px] border border-[#C4DACE] bg-white p-7 dark:border-[#1B2840] dark:bg-[#0b1325]">
+              <h3 className="font-serif text-2xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+                Trust
+              </h3>
+              <p className="mt-2 leading-relaxed text-[#3E4B5C] dark:text-[#9FB5AB]">
+                Charities carry a Verified badge, so you know who you are
+                giving to.
+              </p>
+            </div>
+
+            <div className="rounded-[28px] border border-[#C4DACE] bg-white p-7 dark:border-[#1B2840] dark:bg-[#0b1325]">
+              <h3 className="font-serif text-2xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+                Community
+              </h3>
+              <p className="mt-2 leading-relaxed text-[#3E4B5C] dark:text-[#9FB5AB]">
+                Giving is better together. Follow friends, share campaigns and
+                cheer each other on.
+              </p>
+            </div>
+
+            <div className="rounded-[28px] border border-[#C4DACE] bg-white p-7 dark:border-[#1B2840] dark:bg-[#0b1325]">
+              <h3 className="font-serif text-2xl font-bold text-[#0b1325] dark:text-[#E9F1EC]">
+                Clarity
+              </h3>
+              <p className="mt-2 leading-relaxed text-[#3E4B5C] dark:text-[#9FB5AB]">
+                Progress bars and goals show where every campaign stands, in
+                plain Kenyan shillings.
+              </p>
+            </div>
+          </div>
+        </section> 
       </main>
 
       <Footer />
