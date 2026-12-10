@@ -409,7 +409,6 @@ The screenshots below demonstrate the visual design and main features of Hisani.
 - Enhance the Hisani AI Assistant with more advanced responses and capabilities.
 - Expand messaging functionality and introduce additional communication features.
 - Introduce more advanced search and filtering options.
-- Improve mobile responsiveness and accessibility.
 - Enhance user notifications and account security.
 - Expand analytics and reporting for administrators.
 - Introduce additional community engagement features.
