@@ -37,23 +37,24 @@ useEffect(() => {
   });
 }, [user]);
 
-  const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
+   const percentOf = (c) => Math.round((c.raised / c.goal) * 100);
 
-  
-const visibleCampaigns = campaigns.filter((c) => {
-  if (selectedTab === "My campaigns") return c.authorId === user?.uid;
+  const statusTabs = { Pending: "pending", Approved: "approved", Rejected: "rejected", Questions: "needs_info" };
+  const status = statusTabs[selectedTab];
+  const isMine = selectedTab === "My campaigns" || Boolean(status);
 
-  if (c.status !== "approved") return false;
+  const visibleCampaigns = campaigns.filter((c) => {
+    if (isMine) return c.authorId === user?.uid && (!status || c.status === status);
+    if (c.status !== "approved") return false;
+    if (selectedTab === "Following") return following.includes(c.authorId);
+    return c.raised < c.goal;
+  });
 
-  if (selectedTab === "Following") return following.includes(c.authorId);
-  return c.raised < c.goal;
-});
+  const featured = !status && visibleCampaigns.length
+    ? visibleCampaigns.reduce((best, c) => (percentOf(c) > percentOf(best) ? c : best))
+    : null;
 
-const featured = visibleCampaigns.length
-  ? visibleCampaigns.reduce((best, c) => (percentOf(c) > percentOf(best) ? c : best))
-  : null;
-
-const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
+  const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
 
   return (
     <div className="min-h-screen bg-[#EEF5F1] dark:bg-black">
@@ -63,37 +64,23 @@ const others = visibleCampaigns.filter((c) => c.id !== featured?.id);
         <AppSidebar />
 
         <main className="text-[#0b1325] dark:text-[#E9F1EC]">
-         <h1 className="text-4xl font-bold">Campaigns</h1>
-{selectedTab === "My campaigns" &&
-  visibleCampaigns.map((c) => <AdminMessage key={c.id} campaign={c} />)}
-        
+          <h1 className="text-4xl font-bold">Campaigns</h1>
 
- {visibleCampaigns.length === 0 && (
-  <p>
-    {selectedTab === "Following"
-      ? "Campaigns from people you follow will show here."
-      : selectedTab === "My campaigns"
-      ? "You haven't started a campaign yet."
-      : "No active campaigns yet."}
-  </p>
-)}
+          <CampaignTabs selected={selectedTab} onSelect={setSelectedTab} />
 
-{featured && (
-  <AlmostThereBanner campaign={featured} showActions={selectedTab === "My campaigns"} />
-)}
+          {isMine && visibleCampaigns.map((c) => <AdminMessage key={c.id} campaign={c} />)}
 
-{others.length > 0 && (
-  <section aria-label="Your campaigns">
-   
-    {others.map((campaign) => (
-      <CampaignRow
-  key={campaign.id}
-  campaign={campaign}
-  showActions={selectedTab === "My campaigns"}
-/>
-    ))}
-  </section>
-)}
+          {visibleCampaigns.length === 0 && <p>No campaigns here yet.</p>}
+
+          {featured && <AlmostThereBanner campaign={featured} showActions={isMine} />}
+
+          {others.length > 0 && (
+            <section aria-label="Campaigns">
+              {others.map((campaign) => (
+                <CampaignRow key={campaign.id} campaign={campaign} showActions={isMine} />
+              ))}
+            </section>
+          )}
         </main>
       </div>
     </div>

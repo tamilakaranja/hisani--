@@ -37,6 +37,7 @@ function RequestCard({ campaign }) {
           <p>Organisation: {details.fullName}</p>
           <p>M-Pesa: {details.phone}</p>
           <p>Reason: {details.reason}</p>
+          {details.reply && <p className="font-bold">Reply: {details.reply}</p>}
           <div className="flex flex-wrap gap-3">
             <a href={details.social} target="_blank" rel="noreferrer" className={link}>View social media</a>
             <a href={details.proof} download="proof" className={link}>Download document</a>
