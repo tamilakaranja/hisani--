@@ -5,6 +5,7 @@ import { useState } from "react";
 import CampaignModal from "./CampaignModal";
 import { Link } from "react-router-dom";
 
+
 function CampaignRow({ campaign, showActions }) {
   const percent = Math.round((campaign.raised / campaign.goal) * 100);
   const filledSegments = Math.round(percent / 10);

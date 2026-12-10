@@ -54,8 +54,10 @@ const [showDetails, setShowDetails] = useState(false);
         <div className="mt-4 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() =>
-              navigate(`/donate?campaign=${encodeURIComponent(campaign.title)}`)
+                       onClick={() =>
+              navigate(
+                `/donate?campaign=${encodeURIComponent(campaign.title)}&id=${campaign.id}`
+              )
             }
             className="rounded-full bg-[#f2b53a] px-6 py-3 font-bold text-[#0b1325] hover:opacity-90"
           >

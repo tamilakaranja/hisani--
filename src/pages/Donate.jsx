@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../firebase";
+import { auth, db } from "../firebase";
 import AppTopBar from "../components/AppTopBar";
-
+import { doc, updateDoc, increment } from "firebase/firestore";
 const amounts = [100, 500, 1000, 5000];
 
 export default function Donate() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const campaign = params.get("campaign") || "Hisani";
+    const campaignId = params.get("id");
 
   const [amount, setAmount] = useState(500);
   const [phone, setPhone] = useState("");
@@ -63,6 +64,16 @@ export default function Donate() {
 
       
                 if (s.status === "success") {
+          try {
+            if (campaignId) {
+              await updateDoc(doc(db, "campaigns", campaignId), {
+                raised: increment(Number(amount)),
+                donors: increment(1),
+              });
+            }
+          } catch (err) {
+            console.error("Couldn't update the campaign:", err);
+          }
           setStatusType("success");
           setStatus("Thank you! Your donation was received.");
           setTimeout(() => navigate("/campaigns"), 2000);
