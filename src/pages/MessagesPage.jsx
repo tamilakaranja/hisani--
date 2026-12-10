@@ -4,14 +4,17 @@ import AppSidebar from "../components/AppSidebar";
 import ConversationList from "../components/ConversationList";
 import ChatPanel from "../components/ChatPanel";
 import { useAuth } from "../context/AuthContext";
-import { doc, onSnapshot } from "firebase/firestore";
+
 import { db } from "../firebase";
+
 import {
   subscribeToChats,
   subscribeToMessages,
   sendMessage,
   markChatRead,
 } from "../utils/messages";
+import { useLocation } from "react-router-dom";
+import { doc, onSnapshot, setDoc, serverTimestamp } from "firebase/firestore";
 
 function getInitials(name = "") {
   return (
@@ -38,12 +41,40 @@ function MessagesPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [profiles, setProfiles] = useState({});
+  const { state } = useLocation();
+const [loaded, setLoaded] = useState(false);
 
   // Live list of my chats
-  useEffect(() => {
-    if (!user) return;
-    return subscribeToChats(user.uid, setChats);
-  }, [user]);
+ // Live list of my chats
+useEffect(() => {
+  if (!user) return;
+  return subscribeToChats(user.uid, (list) => {
+    setChats(list);
+    setLoaded(true);
+  });
+}, [user]);
+
+// Open the chat with the person whose Message button I clicked
+useEffect(() => {
+  const otherId = state?.userId;
+  if (!otherId || !loaded) return;
+
+  const existing = chats.find((c) => c.members.includes(otherId));
+  if (existing) {
+    setSelectedId(existing.id);
+    return;
+  }
+
+  const chatId = [user.uid, otherId].sort().join("_");
+  setDoc(doc(db, "chats", chatId), {
+    members: [user.uid, otherId],
+    memberNames: { [user.uid]: user.displayName || "Hisani member" },
+    lastMessage: "",
+    updatedAt: serverTimestamp(),
+  })
+    .then(() => setSelectedId(chatId))
+    .catch((error) => console.error(error));
+}, [state?.userId, loaded]);
 // Live profile (name + photo) of the person on the other side of each chat
 const otherIdsKey = chats
   .map((c) => c.members.find((m) => m !== user?.uid))
@@ -81,11 +112,17 @@ return {
     };
   });
 
-  const activeId = selectedId ?? conversations[0]?.id;
+  const activeId = selectedId;
+const firstId = chats[0]?.id;
+
+useEffect(() => {
+  if (!selectedId && !state?.userId && firstId) setSelectedId(firstId);
+}, [selectedId, firstId, state?.userId]);
   const selected = conversations.find((c) => c.id === activeId);
 
   // Live messages for the open chat
   useEffect(() => {
+    setMessages([]);
     if (!activeId) return;
     return subscribeToMessages(activeId, (list) => {
       setMessages(
@@ -136,11 +173,11 @@ return {
                 onSelect={setSelectedId}
               />
 
-              <ChatPanel
-                chat={selected}
-                messages={messages}
-                onSend={handleSend}
-              />
+             {selected ? (
+  <ChatPanel key={activeId} chat={selected} messages={messages} onSend={handleSend} />
+) : (
+  <p className="p-10 text-center">Pick a chat to start.</p>
+)}
             </div>
           )}
         </main>

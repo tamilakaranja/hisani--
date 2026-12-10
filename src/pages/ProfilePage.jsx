@@ -266,6 +266,11 @@ useEffect(() => {
 </button>
                   </div>
                   )}
+                  {!isOwn && (
+  <Link to="/messages" state={{ userId: profileId }}>
+    Message
+  </Link>
+)}
                                   {!isOwn && (
                   <button
                     type="button"
