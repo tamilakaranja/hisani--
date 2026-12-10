@@ -327,3 +327,42 @@ The screenshots below demonstrate the visual design and main features of Hisani.
 
 ### Admin Dashboard
 ![Admin Dashboard](https://raw.githubusercontent.com/tamilakaranja/hisani--/main/screenshots/adminpage.png)
+
+
+## Future Improvements
+
+- Expand campaign verification with additional validation measures.
+- Implement live M-Pesa transactions beyond the sandbox environment.
+- Improve campaign tracking and donation transparency.
+- Enhance the Hisani AI Assistant with more advanced responses and capabilities.
+- Expand messaging functionality and introduce additional communication features.
+- Introduce more advanced search and filtering options.
+- Enhance user notifications and account security.
+- Expand analytics and reporting for administrators.
+- Introduce additional community engagement features.
+
+## Target Audience
+
+Hisani is designed for:
+- Individuals who want to support charitable causes.
+- Organisations seeking to raise funds for their initiatives.
+- Communities looking to connect through charitable giving.
+- People who want a more social and accessible way to discover and support fundraising campaigns.
+
+## Project Purpose
+
+Hisani was developed to explore how social networking and technology can be used to encourage charitable giving while improving the way fundraising campaigns are shared, discovered, and reviewed.
+
+The project combines social interaction, campaign management, and digital payment integration into one platform, with a focus on the Kenyan community.
+
+## Author
+
+**Tamila Karanja – Zindua School**
+
+Developed as a frontend project using React, Firebase, and modern web technologies.
+
+Hosted on Vercel.
+
+**Live Website:** https://hisanii.vercel.app
+
+**GitHub Repository:** https://github.com/tamilakaranja/hisani--
