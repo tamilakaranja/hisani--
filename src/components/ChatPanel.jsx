@@ -143,13 +143,7 @@ function ChatPanel({ chat, messages, onSend }) {
         onSubmit={handleSubmit}
         className="flex items-center gap-3 border-t border-[#C4DACE] bg-white p-4 dark:border-[#1B2840] dark:bg-[#0b1325]"
       >
-        <button
-          type="button"
-          aria-label="Attach a file"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#8FB0A0] text-[#0b1325] dark:border-[#2A3A55] dark:text-[#E9F1EC]"
-        >
-          📎
-        </button>
+    
         <input
           type="text"
           aria-label="Write a message"
