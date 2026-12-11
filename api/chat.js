@@ -38,7 +38,7 @@ export default async function handler(req, res) {
     }));
 
     const r = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -51,7 +51,7 @@ export default async function handler(req, res) {
           contents,
           generationConfig: {
             maxOutputTokens: 1500,
-            thinkingConfig: { thinkingLevel: "low" },
+            thinkingConfig: { thinkingLevel: "minimal" },
           },
         }),
       }
