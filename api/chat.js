@@ -44,14 +44,19 @@ export default async function handler(req, res) {
         headers: {
           "Content-Type": "application/json",
           "x-goog-api-key": key,
-        },
-        body: JSON.stringify({
+          },
+
+           body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents,
-        generationConfig: { maxOutputTokens: 1500 },
+          generationConfig: {
+            maxOutputTokens: 1500,
+            thinkingConfig: { thinkingLevel: "low" },
+          },
         }),
       }
     );
+
 
     if (!r.ok) {
       const text = await r.text();
